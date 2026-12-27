@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders Linkleri</title>
+<script>/* Kayıtlı tema ilk boyamadan önce uygulanır, karanlıkta beyaz parlama olmasın */
+try{const t=(JSON.parse(localStorage.getItem('ders-linkleri-v1-gorunum'))||{}).theme,h=new Date().getHours();if(['dark','light','night'].includes(t))document.documentElement.style.colorScheme=t==='dark'||t==='night'&&(h>=19||h<7)?'dark':'light';}catch{}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --al:#3a64a3;--ad:#b5d0f7; /* yazı rengi: açık ve koyu tema için */
+  --hl:#d9e8fb;--hd:#2d3c55; /* karakterin arkasındaki renk */
+  --fl:#b3d1f5; /* düğmelerin pastel rengi */
+  --fill:light-dark(var(--fl),color-mix(in srgb,var(--ad) 30%,#1b2129));
+  --bg:light-dark(color-mix(in srgb,var(--hl) 78%,#fff),color-mix(in srgb,var(--hd) 40%,#14171c));
+  --page:light-dark(color-mix(in srgb,var(--hl) 36%,#fff),color-mix(in srgb,var(--hd) 50%,#1a1e24));
+  --surface:light-dark(#fff,color-mix(in srgb,var(--hd) 60%,#1b2129));
+  --hero:light-dark(var(--hl),var(--hd));
+  --ink:light-dark(#15242d,#e4edf1);
+  --muted:light-dark(#4b5b66,#a9b9c4);
+  --line:light-dark(color-mix(in srgb,var(--al) 22%,#fff),color-mix(in srgb,var(--ad) 24%,#1b2129));
+  --accent:light-dark(var(--al),var(--ad));
+  --on-fill:light-dark(#26303a,#f0f5f8);
+  --danger:light-dark(#a8263a,#ff9aa8);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font,"Segoe UI",system-ui,sans-serif)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;border-radius:6px;padding:7px 12px}
+button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--fill);color:var(--on-fill);font-weight:600}
+.primary:hover{background:color-mix(in srgb,var(--fill) 88%,#26303a)}
+input,textarea,select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{resize:vertical;display:block}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+aside{padding:24px 0 20px 20px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.brand{font-size:20px;font-weight:700;margin:0 0 0 12px}
+nav{overflow:auto;flex:0 1 auto;min-height:0;padding:3px 0 3px 3px}
+/* Dersler, defter ayracı gibi sayfaya bağlanır */
+.tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:8px 0 0 8px;padding:9px 14px 9px 12px;margin-bottom:3px;border-left:5px solid var(--c,var(--line))}
+.tab span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .n{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.tab[aria-current=true]{background:var(--page);font-weight:600}
+.side-foot{display:flex;flex-wrap:wrap;gap:2px;font-size:14px;color:var(--muted)}
+.side-foot button{padding:7px 9px}
+main{background:var(--page);padding:28px clamp(16px,4vw,52px) 80px;border-left:1px solid var(--line);min-width:0}
+.wrap{max-width:860px}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:30px;line-height:1.2;margin:0;flex:1 1 220px;overflow-wrap:anywhere;text-wrap:balance}
+.search{flex:0 1 250px}
+.composer{background:var(--bg);border-radius:10px;padding:14px;margin-bottom:30px}
+.modes{display:flex;gap:4px;margin-bottom:10px}
+.modes button[aria-pressed=true]{background:var(--surface);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.composer-foot{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.composer-foot select{flex:1 1 200px;width:auto;min-width:0}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+h2{font-size:17px;margin:28px 0 4px}
+input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);cursor:pointer;flex:none}
+.done a,.done strong{text-decoration:line-through}
+.done>:nth-child(2){opacity:.65}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin:0;cursor:pointer;color:var(--muted)}
+.check input{margin:0}
+.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fields label{margin:0;flex:1 1 130px;min-width:0}
+.fields label.wide{flex:2 1 220px}
+.nav-gap{height:14px;width:14px;flex:none}
+.meta{font-size:14px;color:var(--muted)}
+.left{font-weight:600;white-space:nowrap;padding:6px 8px}
+.soon{color:var(--danger)}
+.lesson{display:flex;gap:14px;align-items:baseline;border-left:5px solid var(--c);padding:8px 14px;margin-top:8px;background:var(--bg);border-radius:0 8px 8px 0}
+.lesson time{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.lesson strong{overflow-wrap:anywhere;min-width:0}
+.lesson .now{margin-left:auto;color:var(--accent);font-weight:600;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+.timetable{border-collapse:separate;border-spacing:4px;width:100%;margin-left:-4px}
+.timetable th{text-align:left;font-size:14px;padding:4px 6px;white-space:nowrap}
+.timetable tbody th span{display:block;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.timetable td{min-width:112px;padding:0}
+.timetable select{border-left:5px solid var(--c,var(--line));background:var(--bg);padding:10px 4px 10px 6px}
+.warn{border:2px solid var(--danger);border-radius:8px;padding:10px 14px;margin:0 0 20px}
+.warn strong{color:var(--danger)}
+#dayNav{margin-bottom:16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.days button{padding:8px 2px;text-align:center;line-height:1.3;font-size:14px;color:var(--muted)}
+.days b{display:block;font-size:17px;color:var(--ink)}
+.days [aria-current=date] b{text-decoration:underline;text-underline-offset:4px}
+.days [aria-pressed=true],.days [aria-pressed=true] b{background:var(--fill);color:var(--on-fill)}
+.week-nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.week-nav strong{flex:1 1 200px}
+progress{width:100%;height:10px;accent-color:var(--accent);display:block;margin:6px 0 4px}
+button:disabled{opacity:.4;cursor:default;background:none}
+.total{font-size:32px;font-weight:700;line-height:1.2;margin:22px 0 2px}
+.bars{margin:26px 0 14px;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 190px;gap:4px 14px;align-items:center;padding:9px 0}
+.bars .name{overflow-wrap:anywhere;font-weight:600}
+.bars .time{font-size:14px;color:var(--muted)}
+.bars .time strong{color:var(--ink)}
+.track{height:16px;min-width:3px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--accent) 25%,var(--surface))}
+.track div{height:100%;border-radius:inherit;background:var(--accent)}
+/* Karakter */
+.buddy{display:flex;align-items:center;gap:8px 22px;background:var(--hero);border-radius:18px;padding:12px 22px 12px 16px;margin:0 0 24px}
+.buddy .pic{flex:none;padding:0;border-radius:12px;background:none}
+.buddy svg{display:block;width:184px;height:156px;overflow:visible}
+.buddy svg.ride{width:300px;height:158px;overflow:hidden;border-radius:12px}
+.buddy .say{flex:1;min-width:0}
+.buddy:has(.ride){flex-wrap:wrap}
+.buddy:has(.ride) .say{flex:1 1 280px}
+.buddy p{margin:0;font-size:15px;line-height:1.4;max-width:38ch}
+.buddy .big{font-size:21px;font-weight:700;line-height:1.25;text-wrap:balance}
+.buddy .name{font-size:14px;color:var(--muted)}
+.buddy .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.buddy .go select{flex:1 1 170px;width:auto;min-width:0}
+.clock{font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.ink{fill:none;stroke:#4a3a33;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.arm{fill:none;stroke:#c4965a;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+/* Süreli yol ve çay molası */
+.buddy .opt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;flex:1 1 100%;min-width:0;font-size:14px}
+.buddy .opt button{font-size:16px}
+.buddy .opt input{width:76px;font-size:16px}
+.buddy .opt .meta{flex-basis:100%}
+.route{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px;max-width:420px}
+.route div{flex:1;min-width:40px;position:relative;height:8px;border-radius:4px;background:var(--surface)}
+.route i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.route b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--fill);border:3px solid var(--accent)}
+.buddy .bubble{display:block;position:relative;max-width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin:0 0 12px;overflow-wrap:anywhere;line-height:1.4}
+.buddy .bubble:hover{border-color:var(--accent)}
+.bubble::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bubble span{display:block;font-weight:600}
+.bubble small{display:block;font-size:14px;color:var(--muted)}
+/* Nereye seçimi, mola sebepleri ve kedinin cevabı */
+.buddy .opt label{display:flex;gap:8px;align-items:center;flex:1 1 100%;min-width:0;margin:0}
+.buddy .opt label select{flex:1;min-width:0;margin:0}
+.buddy .why{margin-top:12px}
+.buddy .why strong{display:block;margin-bottom:6px}
+.buddy .why div{display:flex;flex-wrap:wrap;gap:6px}
+.buddy .why button{background:var(--surface);border:1px solid var(--line);font-size:14px;min-height:36px}
+.buddy .why button:hover{border-color:var(--accent)}
+.buddy .why .keep{background:var(--fill);color:var(--on-fill);font-weight:600}
+.buddy .reply.bubble:hover{border-color:var(--line)}
+.buddy p.reply{margin-bottom:10px}
+.buddy .reply button{display:block;margin-top:8px}
+/* Ders kartları */
+.back{margin:0 0 8px -10px;color:var(--accent);font-weight:600}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.course{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px;min-width:0;text-align:left;padding:12px 14px;border-radius:12px;border-top:6px solid var(--c,var(--line));background:light-dark(color-mix(in srgb,var(--c,var(--line)) 30%,var(--surface)),color-mix(in srgb,var(--c,var(--line)) 18%,var(--surface)))}
+.course:hover{background:light-dark(color-mix(in srgb,var(--c,var(--line)) 48%,var(--surface)),color-mix(in srgb,var(--c,var(--line)) 28%,var(--surface)))}
+.course strong{overflow-wrap:anywhere;line-height:1.3}
+.course span{font-size:14px;color:light-dark(var(--muted),#c6d2db)}
+.course.new{border:2px dashed var(--muted);background:none;justify-content:center;align-items:center;font-weight:600}
+.flame{animation:flame .5s ease-in-out infinite}
+.stir{animation:stir 1.4s ease-in-out infinite}
+.lid{animation:lid 3s ease-in-out infinite}
+.bite{animation:bite 4s ease-in-out infinite}
+.fal1{opacity:0;animation:fal1 3s both}
+.fal2{animation:fal2 3s both}
+@keyframes flame{50%{transform:translateY(2px);opacity:.75}}
+@keyframes stir{0%,100%{transform:translate(-4px,1px)}50%{transform:translate(4px,-1px)}}
+@keyframes lid{0%,35%,85%,100%{transform:none}55%,70%{transform:translateY(-9px)}}
+@keyframes bite{0%,30%,80%,100%{transform:none}45%,65%{transform:translate(-2px,-12px)}}
+@keyframes fal1{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes fal2{0%,85%{opacity:0}100%{opacity:1}}
+.cat,.head,.tap,.wave,.tail,.sip-arm,.sip-glass{transform-box:view-box}
+.sip-arm{transform-origin:142px 134px;transform:rotate(-25deg);animation:siparm 4.5s ease-in-out infinite}
+.sip-glass{transform-origin:178px 94px;animation:sipglass 4.5s ease-in-out infinite}
+.cat{transform-origin:100px 185px}
+.head{transform-origin:100px 112px}
+.tail{transform-origin:140px 165px;animation:wag 3s ease-in-out infinite}
+.cat{animation:breathe 3.6s ease-in-out infinite}
+.happy .cat{animation:hop 1.1s ease-in-out infinite}
+.party .cat{animation:halay 1.4s ease-in-out infinite}
+.worried .cat{animation:tremble .3s linear infinite}
+.sleepy .head{animation:nod 3.6s ease-in-out infinite}
+.kolonya .head,.watch .head{animation:tilt 3s ease-in-out infinite}
+.wave{transform-origin:172px 80px;animation:mendil .7s ease-in-out infinite}
+.tap{animation:tap .8s ease-in-out infinite}
+.steam{animation:steam 2.4s ease-in-out infinite}
+.drop{animation:drip 1.2s ease-in infinite}
+.drop:nth-of-type(2){animation-delay:.4s}
+.drop:nth-of-type(3){animation-delay:.8s}
+.zzz text{font:700 20px "Trebuchet MS",sans-serif;fill:var(--accent);opacity:0;animation:zzz 3.3s ease-out infinite}
+.zzz text:nth-child(2){animation-delay:1.1s}
+.zzz text:nth-child(3){animation-delay:2.2s}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}
+.rider{animation:bump .5s ease-in-out infinite}
+.scene{animation:scroll 5s linear infinite}
+.lane{animation:lane .7s linear infinite}
+.puff{animation:puff 1.2s ease-out infinite}
+.puff:nth-of-type(2){animation-delay:.6s}
+.parked .wheel,.parked .rider,.parked .scene,.parked .lane,.parked .puff{animation-play-state:paused}
+.parked .puff{opacity:0}
+@keyframes siparm{0%,30%,90%,100%{transform:rotate(-25deg)}50%,70%{transform:rotate(-156deg) scaleX(1.1)}}
+@keyframes sipglass{0%,30%,90%,100%{transform:none}50%,70%{transform:translate(-72px,-1px) rotate(-18deg)}}
+@keyframes wag{50%{transform:rotate(9deg)}}
+@keyframes breathe{50%{transform:scale(1.012,.985)}}
+@keyframes hop{0%,100%{transform:scale(1.03,.97)}45%{transform:translateY(-10px)}}
+@keyframes halay{0%,100%{transform:rotate(-4deg)}25%,75%{transform:translateY(-7px)}50%{transform:rotate(4deg)}}
+@keyframes tremble{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+@keyframes nod{0%,100%{transform:rotate(5deg)}50%{transform:rotate(9deg) translateY(4px)}}
+@keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
+@keyframes mendil{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes tap{0%,100%{transform:translate(7px,-9px)}45%,60%{transform:none}}
+@keyframes steam{0%,100%{opacity:.2;transform:translateY(3px)}50%{opacity:.9;transform:translateY(-3px)}}
+@keyframes zzz{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(16px,-26px)}}
+@keyframes drip{0%{opacity:0;transform:translateY(-3px)}25%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bump{50%{transform:translateY(-2px)}}
+@keyframes scroll{to{transform:translateX(-180px)}}
+@keyframes lane{to{transform:translateX(-40px)}}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0)}100%{opacity:0;transform:translate(-30px,-10px)}}
+#confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+#confetti i{position:absolute;width:10px;height:14px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.buddy *{animation:none!important}.zzz text{opacity:1}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+#slotMore{margin:10px 0 24px}
+summary{cursor:pointer;padding:8px 0;color:var(--muted)}
+.hour{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.hour span{flex:none;width:62px}
+.hour input{min-width:0}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 14px}
+.week h2{margin-top:0}
+.week .lesson{display:block;padding:8px 4px 4px 10px}
+.week .lesson strong{display:block}
+.week .lesson button{font-size:14px;padding:4px 6px;margin-left:-6px;color:var(--muted)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item a{color:var(--accent);font-weight:600;overflow-wrap:anywhere;text-underline-offset:3px}
+.item strong{overflow-wrap:anywhere}
+.url{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px;max-width:68ch}
+.with-thumb{display:flex;gap:14px;align-items:flex-start}
+.with-thumb>div{min-width:0;flex:1}
+.thumb{flex:none;width:96px;height:72px;padding:0;border-radius:6px;overflow:hidden;background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.picker{border:1px dashed var(--muted);border-radius:6px;padding:12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.picker .pick{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.picker ul{list-style:none;margin:0;padding:0;flex-basis:100%}
+.picker li{display:flex;align-items:center;gap:8px;font-size:14px}
+.picker li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dropping .composer{outline:3px solid var(--accent)}
+#photoDlg{width:auto;max-width:calc(100vw - 24px);padding:14px}
+#photoDlg img{display:block;max-width:100%;max-height:calc(100vh - 130px);margin:0 auto 12px;border-radius:6px}
+#photoDlg .dlg-foot{align-items:center}
+#photoName{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+#photoSave{color:var(--accent);font-weight:600;padding:7px 12px}
+.acts{display:flex;align-items:flex-start;gap:2px;font-size:14px}
+.acts select{width:150px;padding:6px 8px;border-left:5px solid var(--c,var(--line))}
+.empty{color:var(--muted);padding:20px 0;max-width:56ch}
+dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#08131999}
+dialog h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+label input,label textarea,label select{font-weight:400;font-size:16px;margin-top:4px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-size:14px;font-weight:600;margin-bottom:6px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors input{appearance:none;width:32px;height:32px;padding:0;margin:0;border-radius:50%;background:var(--c);border:3px solid var(--surface);cursor:pointer}
+.colors input:checked{box-shadow:0 0 0 2px var(--ink)}
+.dlg-foot{display:flex;gap:8px;justify-content:flex-end}
+.danger{color:var(--danger);margin-right:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:light-dark(var(--ink),#36424f);color:light-dark(var(--bg),#f0f5f8);border-radius:8px;padding:8px 10px 8px 16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
+#toast button{font-weight:700;text-decoration:underline}
+/* Susam'ın evi: yan menüdeki küçük oda ve büyük sayfa */
+#sideRoom{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;margin-right:14px}
+#sideRoom>button{display:flex;flex-direction:column;gap:6px;width:100%;padding:0;border-radius:14px;text-align:left}
+#sideRoom>button:hover{background:none;filter:brightness(1.03)}
+#sideRoom>button:focus-visible{outline-offset:-2px}
+.room{position:relative;display:block;line-height:0}
+.room svg{display:block;margin:0 auto;border-radius:14px;max-width:100%}
+.room.big svg{width:100%;height:auto}
+.room .away{position:absolute;left:6%;bottom:6px;max-width:60%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:600;line-height:1.35;text-align:center}
+.room.big .away{font-size:15px;bottom:14%}
+.r-wall{fill:light-dark(color-mix(in srgb,var(--hl) 82%,#fff),color-mix(in srgb,var(--hd) 82%,#12151a))}
+.r-dot{fill:light-dark(#fff,#fff2);opacity:.7}
+.r-floor{fill:light-dark(#e6c29a,#6b5141)}
+.r-plank{stroke:light-dark(#d3aa7e,#59432f);stroke-width:1.5;fill:none}
+/* Karanlık tema: motor ve mola sahnesi akşam olur, oda ve manzara resimleri loşlaşır */
+.sky{fill:light-dark(#e3f1fb,#1d2747)}.sun{fill:light-dark(#ffe3a0,#f1e9bd)}.mooncut{fill:light-dark(transparent,#1d2747)}
+.stars{stroke:light-dark(transparent,#cfd8f5);stroke-width:2.500;stroke-linecap:round}
+.hill{fill:light-dark(#d3ead8,#263f45)}.trunk{stroke:light-dark(#a98a72,#6b584b)}.pine{fill:light-dark(#9ccfae,#3c6456)}.bush{fill:light-dark(#b4dcbb,#48705b)}
+.road{fill:light-dark(#b9b4c2,#3f3e4b)}.lane{stroke:light-dark(#fff,#a9a693)}.puff{fill:light-dark(#fff,#8f97ab)}
+[data-dark] .room svg{filter:brightness(.72) saturate(.9)}
+[data-dark] .views svg{filter:brightness(.65)}
+.curtain{transform-box:fill-box;transform-origin:top center;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:skewX(2.5deg)}}
+.board{display:block;background:light-dark(#fffaf0,#24272d);color:light-dark(#3d3128,#eee4d4);border:6px solid light-dark(#b9875a,#6e5238);border-radius:10px;box-shadow:inset 0 0 0 2px light-dark(#e8c9a0,#46382b);padding:7px 10px;font-size:13px;line-height:1.38;overflow-wrap:anywhere}
+.board b,.board em,.board small{display:block}
+.board b{font-weight:600}
+.board em{font-style:normal;text-align:right;font-size:12.5px;color:light-dark(#7a5c45,#c4ab92);margin-top:3px}
+.board small{font-size:12.5px;font-weight:700;color:light-dark(#97425f,#f0a8c0)}
+.board.big{max-width:620px;margin:18px 0 8px;padding:18px 24px;font-size:19px;border-width:10px;text-align:center}
+.board.big em{text-align:center;font-size:15px;margin-top:8px}
+.board.big .explain{font-weight:400;font-size:14px;color:light-dark(#7a5c45,#c4ab92);margin-top:8px}
+.views{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:8px}
+.views button{padding:4px;border:3px solid transparent;border-radius:12px;font-size:14px;line-height:1.6;text-align:center}
+.views svg{display:block;width:100%;height:auto;border-radius:8px}
+.views [aria-checked=true]{border-color:var(--accent);background:var(--surface);font-weight:700}
+.views [aria-checked=true] span::before{content:"✓ "}
+.fridge{position:relative;max-width:620px;margin-top:8px;background:linear-gradient(105deg,light-dark(#e4f4ee,#243f39),light-dark(#c9e6dc,#1c332e));border:3px solid light-dark(#93bcae,#47685e);border-radius:26px 26px 14px 14px;padding:20px 40px 24px 20px;min-height:170px;color:light-dark(#26303a,#e4edf1)}
+.fridge::after{content:"";position:absolute;right:14px;top:26px;width:11px;height:92px;border-radius:6px;background:light-dark(#8fb0a5,#5c8276)}
+.magnets{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 10px}
+.magnets li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;max-width:100%;min-height:74px;padding:6px 8px;background:light-dark(var(--m),color-mix(in srgb,var(--m) 26%,#1b2129));border:2px solid light-dark(#fff,color-mix(in srgb,var(--m) 50%,#1b2129));box-shadow:0 3px 5px #0003;transform:rotate(var(--t));text-align:center;line-height:1.2;font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.magnets li span{font-size:28px;line-height:1.25}
+.fridge p{margin:0 0 12px;max-width:40ch}
+@media(prefers-reduced-motion:reduce){.room *{animation:none!important}.room .zzz text{opacity:1}}
+@media(max-width:760px){
+  #sideRoom{display:none}
+  .fridge{padding:16px 30px 20px 14px}
+  .fridge::after{right:9px;width:8px}
+  .magnets{justify-content:center}
+  .board.big{font-size:17px;padding:14px}
+  .app{display:block}
+  aside{position:static;height:auto;padding:16px 16px 0;gap:10px}
+  .brand{margin:0}
+  nav{display:flex;gap:4px;padding:3px}
+  .tab{width:auto;flex:none;max-width:220px;border-radius:8px 8px 0 0;border-left:0;border-top:4px solid var(--c,var(--line));margin:0}
+  main{border-left:0;padding-top:20px}
+  .side-foot button{min-height:40px}
+  .search{flex-basis:100%}
+  .bars li{grid-template-columns:minmax(0,1fr)}
+  .buddy{flex-wrap:wrap;justify-content:center;padding:10px 14px 14px}
+  .buddy svg{width:124px;height:105px}
+  .buddy .say{flex:1 1 100%}
+  .bubble::before{left:calc(50% - 6px);top:-7px;transform:rotate(135deg)}
+  .buddy .big{font-size:18px}
+  .buddy .pic:has(.ride){flex:1 1 100%}
+  .buddy svg.ride{width:100%;height:auto}
+  .item{grid-template-columns:auto minmax(0,1fr)}
+  .acts{grid-column:2;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <p class="brand">Ders Linkleri</p>
+    <nav id="nav" aria-label="Menü"></nav>
+    <div id="sideRoom"></div>
+    <div class="side-foot">
+      <button class="primary" id="addCourse">Ders ekle</button>
+      <button id="themeBtn"></button>
+      <button id="look">Görünüm</button>
+      <button id="export">Yedek al</button>
+      <button id="import">Yedek yükle</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </aside>
+  <main><div class="wrap">
+    <p class="warn" id="previewWarn" hidden><strong>Burası sadece önizleme.</strong> Yazdıkların sekme kapanınca silinir. Uygulamayı klasördeki index.html dosyasına çift tıklayarak aç.</p>
+    <button type="button" class="back" id="back" hidden>← Dersler</button>
+    <div class="head">
+      <h1 id="title"></h1>
+      <button id="editCourse">Dersi düzenle</button>
+      <input class="search" id="search" type="search" placeholder="Link ve notlarda ara" aria-label="Link ve notlarda ara">
+    </div>
+    <div id="buddy"></div>
+    <form class="composer" id="eventForm" hidden>
+      <div class="fields">
+        <label>Tür<select id="eKind"><option value="odev">Ödev</option><option value="sinav">Sınav</option></select></label>
+        <label class="wide">Ne var?<input id="eTitle" required maxlength="120" autocomplete="off" placeholder="Fizik 2. yazılı"></label>
+        <label>Tarih<input id="eDate" type="date" required></label>
+        <label>Ders<select id="eCourse"></select></label>
+        <button class="primary" id="eSubmit">Ekle</button>
+        <button type="button" id="eCancel" hidden>Vazgeç</button>
+      </div>
+    </form>
+    <div id="dayNav" hidden></div>
+    <form class="composer" id="studyForm" hidden>
+      <div class="fields">
+        <label>Ders<select id="tCourse"></select></label>
+        <label class="wide">Ne çalışacaksın?<input id="tTitle" maxlength="120" autocomplete="off" placeholder="20 türev sorusu"></label>
+        <label>Kaç dakika<input id="tMin" type="number" min="1" max="600" value="40" required></label>
+        <label>Saat (isteğe bağlı)<input id="tStart" type="time"></label>
+        <label>Tekrar<select id="tRepeat"><option value="none">Bir kez</option><option value="daily">Her gün</option><option value="weekly">Her hafta bu gün</option></select></label>
+        <button class="primary" id="tSubmit">Ekle</button>
+        <button type="button" id="tCancel" hidden>Vazgeç</button>
+      </div>
+    </form>
+    <div id="page"></div>
+    <details id="slotMore" hidden><summary>Farklı saatte ders ekle (kurs, hafta sonu gibi)</summary>
+    <form class="composer" id="slotForm">
+      <div class="fields">
+        <label>Gün<select id="sDay"></select></label>
+        <label class="wide">Ders<select id="sCourse" required></select></label>
+        <label>Başlangıç<input id="sStart" type="time" value="08:30" required></label>
+        <label>Bitiş<input id="sEnd" type="time" value="09:10" required></label>
+        <button class="primary">Ekle</button>
+      </div>
+    </form></details>
+    <form class="composer" id="composer">
+      <div class="modes">
+        <button type="button" data-mode="link">Link</button>
+        <button type="button" data-mode="note">Not</button>
+        <button type="button" data-mode="file">Dosya veya fotoğraf</button>
+      </div>
+      <div class="picker" id="picker">
+        <button type="button" class="pick" id="pick">Dosya seç</button>
+        <span class="hint" style="margin:0">Sürükleyip bırakabilir veya Ctrl+V ile yapıştırabilirsin.</span>
+        <input type="file" id="attach" multiple hidden>
+        <ul id="chosen"></ul>
+      </div>
+      <textarea id="input" rows="3"></textarea>
+      <div class="composer-foot">
+        <select id="target" aria-label="Hangi derse eklensin"></select>
+        <button class="primary" id="submit">Ekle</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </form>
+    <label class="check" id="hideWrap"><input type="checkbox" id="hideDone">Yapılanları gizle</label>
+    <div id="list"></div>
+  </div></main>
+</div>
+
+<dialog id="courseDlg"><form method="dialog">
+  <h2 id="courseHeading"></h2>
+  <label>Ders adı<input id="cName" required maxlength="80" autocomplete="off"></label>
+  <label>Anahtar kelimeler (virgülle ayır)<input id="cKeys" placeholder="türev, integral, MAT101" autocomplete="off"></label>
+  <fieldset><legend>Renk</legend><div class="colors" id="colors"></div></fieldset>
+  <div class="dlg-foot"><button type="button" class="danger" id="cDelete">Dersi sil</button><button type="button" data-close>Vazgeç</button><button class="primary">Kaydet</button></div>
+</form></dialog>
+
+<dialog id="itemDlg"><form method="dialog">
+  <h2 id="itemHeading"></h2>
+  <label>Başlık<input id="iTitle" autocomplete="off"></label>
+  <label id="iUrlRow">Link<input id="iUrl" autocomplete="off"></label>
+  <label>Not<textarea id="iText" rows="6"></textarea></label>
+  <div class="dlg-foot"><button type="button" data-close>Vazgeç</button><button class="primary">Kaydet</button></div>
+</form></dialog>
+<dialog id="hoursDlg"><form method="dialog">
+  <h2>Ders saatleri</h2>
+  <div class="fields">
+    <label>İlk ders<input id="hFirst" type="time" value="08:30"></label>
+    <label>Ders (dakika)<input id="hLen" type="number" min="5" max="240" value="40"></label>
+    <label>Teneffüs (dakika)<input id="hBreak" type="number" min="0" max="120" value="10"></label>
+    <label>Günde kaç ders<input id="hCount" type="number" min="1" max="15" value="8"></label>
+    <label>Öğle arası<select id="hLunchAt"></select></label>
+    <label>Öğle arası (dakika)<input id="hLunch" type="number" min="0" max="240" value="45"></label>
+  </div>
+  <p class="hint" style="margin-bottom:12px">Saatler buna göre hesaplanır. Farklı olan varsa aşağıdan tek tek düzeltebilirsin.</p>
+  <div id="hRows"></div>
+  <button type="button" id="hAdd">Saat ekle</button>
+  <div class="dlg-foot"><button type="button" data-close>Vazgeç</button><button class="primary">Kaydet</button></div>
+</form></dialog>
+<dialog id="lookDlg"><form method="dialog">
+  <h2>Görünüm</h2>
+  <label>Tema<select id="lTheme"><option value="">Bilgisayarla aynı</option><option value="light">Aydınlık</option><option value="dark">Karanlık</option><option value="night">Akşam kendiliğinden karanlık</option></select></label>
+  <label>Yazı tipi<select id="lFont"></select></label>
+  <fieldset><legend>Renk</legend><div class="colors" id="lColors"></div></fieldset>
+  <label>Karakterin adı<input id="lName" maxlength="20" autocomplete="off" placeholder="Susam"></label>
+  <label class="check" style="margin-bottom:18px"><input type="checkbox" id="lBuddy">Karakteri göster</label>
+  <div class="dlg-foot"><button class="primary">Tamam</button></div>
+</form></dialog>
+<dialog id="photoDlg" aria-labelledby="photoName">
+  <img id="photo" alt="">
+  <div class="dlg-foot"><span id="photoName"></span><a id="photoSave">İndir</a><button type="button" data-close>Kapat</button></div>
+</dialog>
+<div id="toast"role="status" hidden></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = 'ders-linkleri-v1';
+const COLORS = [['Mavi','#8fb8ea'],['Yeşil','#8fd0ac'],['Kırmızı','#f0989c'],['Mor','#bda2e6'],['Turuncu','#f5b682'],['Turkuaz','#86cfd2'],['Pembe','#eda3cb'],['Sarı','#ecd07a']];
+// Eski sürümün koyu ders renkleri aynı sırayla pastele çevrilir
+const OLD_COLORS = ['#2477c9','#2c9560','#d0444f','#8457c5','#dd7a1f','#14939c','#cc4b91','#bf9a13'];
+const pastel = c => COLORS[OLD_COLORS.indexOf(c)]?.[1] || c;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const EMPTY = () => ({ courses: [], items: [], events: [], slots: [], hours: [], study: [], trips: 0, city: '', visited: [] });
+const PAGES = { today: 'Bugün', study: 'Çalışma planı', summary: 'Haftalık özet', events: 'Ödev ve sınavlar', program: 'Ders programı', courses: 'Dersler', home: 'Susam’ın evi' };
+// 81 il: ad ve şehir merkezinin enlemi, boylamı
+const CITIES = Object.fromEntries(('Adana 37 35.32,Adıyaman 37.76 38.28,Afyonkarahisar 38.76 30.54,Ağrı 39.72 43.05,Aksaray 38.37 34.03,Amasya 40.65 35.83,Ankara 39.93 32.86,Antalya 36.89 30.7,Ardahan 41.11 42.7,Artvin 41.18 41.82,' +
+  'Aydın 37.85 27.84,Balıkesir 39.65 27.89,Bartın 41.64 32.34,Batman 37.89 41.13,Bayburt 40.26 40.23,Bilecik 40.14 29.98,Bingöl 38.88 40.5,Bitlis 38.4 42.11,Bolu 40.74 31.61,Burdur 37.72 30.29,' +
+  'Bursa 40.19 29.06,Çanakkale 40.15 26.41,Çankırı 40.6 33.62,Çorum 40.55 34.96,Denizli 37.78 29.09,Diyarbakır 37.91 40.24,Düzce 40.84 31.16,Edirne 41.68 26.56,Elazığ 38.68 39.22,Erzincan 39.75 39.49,' +
+  'Erzurum 39.9 41.27,Eskişehir 39.78 30.52,Gaziantep 37.07 37.38,Giresun 40.91 38.39,Gümüşhane 40.46 39.48,Hakkâri 37.58 43.74,Hatay 36.2 36.16,Iğdır 39.92 44.05,Isparta 37.76 30.55,İstanbul 41.01 28.98,' +
+  'İzmir 38.42 27.14,Kahramanmaraş 37.58 36.93,Karabük 41.2 32.62,Karaman 37.18 33.22,Kars 40.6 43.1,Kastamonu 41.38 33.78,Kayseri 38.73 35.48,Kırıkkale 39.84 33.51,Kırklareli 41.73 27.22,Kırşehir 39.15 34.17,' +
+  'Kilis 36.72 37.12,Kocaeli 40.77 29.94,Konya 37.87 32.48,Kütahya 39.42 29.98,Malatya 38.35 38.31,Manisa 38.61 27.43,Mardin 37.31 40.74,Mersin 36.81 34.64,Muğla 37.22 28.36,Muş 38.73 41.49,' +
+  'Nevşehir 38.62 34.71,Niğde 37.97 34.68,Ordu 40.98 37.88,Osmaniye 37.07 36.25,Rize 41.02 40.52,Sakarya 40.77 30.4,Samsun 41.29 36.33,Siirt 37.93 41.94,Sinop 42.03 35.15,Sivas 39.75 37.02,' +
+  'Şanlıurfa 37.16 38.79,Şırnak 37.52 42.46,Tekirdağ 40.98 27.51,Tokat 40.31 36.55,Trabzon 41 39.72,Tunceli 39.11 39.55,Uşak 38.67 29.41,Van 38.49 43.38,Yalova 40.66 29.27,Yozgat 39.82 34.81,Zonguldak 41.45 31.79')
+  .split(',').map(s => { const [name, lat, lon] = s.split(' '); return [name, [+lat, +lon]]; }));
+const isCity = name => Object.hasOwn(CITIES, name);
+// Eski sürümün sıralı yolculuk zinciri
+const OLD_CHAIN = 'İstanbul Ankara Konya Antalya İzmir Çanakkale Bursa Eskişehir Kayseri Adana Gaziantep Şanlıurfa Diyarbakır Van Erzurum Trabzon Samsun'.split(' ');
+const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+let state = EMPTY();
+let view = 'today', mode = 'link', editing = null, toastTimer;
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k.includes('-') ? n.setAttribute(k, v) : n[k] = v;
+  n.append(...kids);
+  return n;
+}
+function safeUrl(s) {
+  s = String(s || '').trim();
+  if (!s) return null;
+  if (!/^[a-z][a-z\d+.-]*:\/\//i.test(s)) s = 'https://' + s;
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname ? u.href : null; } catch { return null; }
+}
+// Yedekten ya da depodan gelen veriyi beklenen biçime sokar
+function clean(d) {
+  if (!d || !Array.isArray(d.courses) || !Array.isArray(d.items)) throw new Error('biçim');
+  const str = v => typeof v === 'string' ? v : '';
+  const courses = d.courses.filter(c => c && str(c.id) && str(c.name).trim()).map(c => ({
+    id: c.id, name: c.name.trim(), color: /^#[\da-f]{6}$/i.test(c.color) ? pastel(c.color) : COLORS[0][1],
+    keys: Array.isArray(c.keys) ? c.keys.filter(k => typeof k === 'string') : [] }));
+  const ids = new Set(courses.map(c => c.id));
+  const items = d.items.filter(i => i && str(i.id)).map(i => ({
+    id: i.id, type: ['link', 'file'].includes(i.type) ? i.type : 'note', course: ids.has(i.course) ? i.course : '',
+    title: str(i.title), url: safeUrl(i.url) || '', text: str(i.text), at: Number(i.at) || 0, done: i.done === true,
+    ...(i.type === 'file' && { name: str(i.name) || 'dosya', mime: str(i.mime), size: Number(i.size) || 0 }) }))
+    .filter(i => i.type !== 'link' || i.url);
+  // Eski yedeklerde ödevler ve ders programı yoktur
+  const list = v => Array.isArray(v) ? v : [];
+  const events = list(d.events).filter(v => v && str(v.id) && /^\d{4}-\d\d-\d\d$/.test(v.date) && !isNaN(Date.parse(v.date))).map(v => ({
+    id: v.id, kind: v.kind === 'sinav' ? 'sinav' : 'odev', title: str(v.title), date: v.date, course: ids.has(v.course) ? v.course : '', done: v.done === true }));
+  const time = /^\d\d:\d\d$/;
+  const slots = list(d.slots).filter(s => s && str(s.id) && ids.has(s.course) && DAYS[s.day] && time.test(s.start) && time.test(s.end))
+    .map(s => ({ id: s.id, course: s.course, day: Number(s.day), start: s.start, end: s.end }));
+  const hours = list(d.hours).filter(h => h && time.test(h.start) && time.test(h.end) && h.start < h.end).map(h => ({ start: h.start, end: h.end }));
+  const isDate = v => /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v));
+  const study = list(d.study).filter(t => t && str(t.id) && isDate(t.date)).map(t => ({
+    id: t.id, date: t.date, course: ids.has(t.course) ? t.course : '', title: str(t.title), minutes: Math.min(Math.max(Math.round(t.minutes) || 40, 1), 600),
+    start: time.test(t.start) ? t.start : '', repeat: ['daily', 'weekly'].includes(t.repeat) ? t.repeat : 'none',
+    until: isDate(t.until) ? t.until : '', done: list(t.done).filter(isDate),
+    spent: Object.fromEntries(Object.entries(t.spent || {}).filter(([d, m]) => isDate(d) && m > 0).map(([d, m]) => [d, Math.min(Math.round(m), 1440)])) }));
+  const trips = Number.isSafeInteger(d.trips) && d.trips >= 0 ? d.trips : 0; // biten yolculuk sayısı
+  // Şehir yoksa eski zincirdeki yerden devam edilir
+  const city = typeof d.city === 'string' ? (isCity(d.city) ? d.city : '') : trips ? OLD_CHAIN[trips % OLD_CHAIN.length] : '';
+  // Magnetler: eski veride liste yoksa bilinen varışlardan doldurulur
+  let visited = list(d.visited).filter(c => typeof c === 'string' && isCity(c));
+  if (d.visited === undefined && trips) {
+    if (typeof d.city !== 'string') visited = Array.from({ length: Math.min(trips, OLD_CHAIN.length) }, (_, i) => OLD_CHAIN[(i + 1) % OLD_CHAIN.length]);
+    if (city) visited.push(city);
+  }
+  visited = [...new Set(visited)];
+  return { courses, items, events, slots, hours, study, trips, city, visited };
+}
+function load() {
+  const raw = localStorage.getItem(KEY);
+  state = raw ? clean(JSON.parse(raw)) : EMPTY();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch { toast('Kaydedilemedi: tarayıcı depolamaya izin vermiyor. Yedek al.'); return false; }
+}
+// Dosyaların kendisi IndexedDB'de, bilgileri state.items içinde durur
+let dbPromise;
+const db = () => dbPromise ||= new Promise((ok, no) => {
+  const r = indexedDB.open('ders-linkleri', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' });
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => { dbPromise = null; no(r.error); };
+});
+async function files(write, fn) {
+  const tx = (await db()).transaction('files', write ? 'readwrite' : 'readonly');
+  const req = fn(tx.objectStore('files'));
+  return new Promise((ok, no) => { tx.oncomplete = () => ok(req?.result); tx.onerror = tx.onabort = () => no(tx.error); });
+}
+// Hepsi yazılır ya da hiçbiri
+const putFiles = list => files(true, s => { for (const f of list) s.put({ ...f, at: Date.now() }); });
+const getBlob = async id => (await files(false, s => s.get(id)))?.blob;
+const urls = new Map();
+function fileUrl(id) {
+  if (!urls.has(id)) urls.set(id, getBlob(id).then(b => b ? URL.createObjectURL(b) : null).catch(() => null));
+  return urls.get(id);
+}
+// Silinen kayıtların dosyalarını sonraki açılışta temizler; yeni eklenenlere dokunmaz
+async function sweep() {
+  const live = new Set(state.items.map(i => i.id));
+  await files(true, s => { s.openCursor().onsuccess = e => {
+    const c = e.target.result;
+    if (!c) return;
+    if (!live.has(c.value.id) && Date.now() - c.value.at > 3600e3) c.delete();
+    c.continue();
+  }; });
+}
+const MAX = 50 * 1024 * 1024;
+const sizeText = n => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB';
+const words = i => [i.title, i.name, i.url, i.text].filter(Boolean).join(' ');
+let chosen = [];
+
+function toast(msg, undo) {
+  clearTimeout(toastTimer);
+  const t = $('toast');
+  t.replaceChildren(el('span', { textContent: msg }));
+  if (undo) t.append(el('button', { textContent: 'Geri al', onclick() { t.hidden = true; if (typeof undo === 'function') undo(); else { state = undo; commit(); } } }));
+  t.hidden = false;
+  toastTimer = setTimeout(() => t.hidden = true, 7000);
+}
+const snapshot = () => JSON.parse(JSON.stringify(state));
+function commit() { const ok = save(); render(); return ok; }
+function change(fn, msg) { const old = snapshot(); fn(); if (commit()) toast(msg, old); }
+
+const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// En uzun eşleşme kazanır. Kısa kelimeler tam, uzunlar ek alabilir ("fizikten").
+function detect(text) {
+  const hay = ' ' + norm(text) + ' ';
+  let best = '', len = 0;
+  for (const c of state.courses) for (const k of [c.name, ...c.keys]) {
+    const w = norm(k);
+    if (w.length > len && hay.includes(' ' + w + (w.length <= 3 ? ' ' : ''))) { best = c.id; len = w.length; }
+  }
+  return best;
+}
+function autoFile() {
+  let n = 0;
+  for (const i of state.items) if (!i.course && (i.course = detect(words(i)))) n++;
+  return n;
+}
+// Linki olmayan satır, altındaki linkin başlığı sayılır
+function parseLinks(text) {
+  const re = /https?:\/\/[^\s<>"]+|(?:[a-z\d-]+\.)+[a-z]{2,}(?:\/[^\s<>"]*)?/gi;
+  const found = []; let pending = [];
+  for (const line of text.split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+    const urls = [];
+    const rest = line.replace(re, m => {
+      const trimmed = m.replace(/[.,;:!?)\]}]+$/, ''), u = safeUrl(trimmed);
+      if (!u) return m;
+      urls.push(u); return ' ';
+    });
+    if (!urls.length) { pending.push(line); continue; }
+    const own = rest.replace(/\s+/g, ' ').replace(/^[\s:\-–|,()]+|[\s:\-–|,()]+$/g, '');
+    const title = [...pending, own].filter(Boolean).join(' · ');
+    pending = [];
+    for (const url of urls) found.push({ url, title });
+  }
+  return { found, rest: pending.join('\n') };
+}
+const pretty = url => { const u = new URL(url); return u.hostname.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname) + u.search; };
+
+function fillCourses(sel, value, first) {
+  sel.replaceChildren(...first.map(([v, t]) => el('option', { value: v, textContent: t })),
+    ...state.courses.map(c => el('option', { value: c.id, textContent: c.name })));
+  sel.value = value;
+}
+function openView(id) { view = id; studyDay = today(); summaryBack = 0; resetStudy(); $('search').value = ''; render(); }
+$('back').onclick = () => openView('courses');
+// Dersler sayfasında arama kutusuna yazılınca kartların yerine sonuçlar çıkar
+const searching = () => view === 'courses' && !!norm($('search').value);
+const countOf = id => state.items.filter(i => i.course === id).length;
+function render() {
+  if (!PAGES[view] && !['all', 'none'].includes(view) && !state.courses.some(c => c.id === view)) view = 'courses';
+  const course = state.courses.find(c => c.id === view), inCourse = !PAGES[view];
+  const tab = (id, n) => el('button', { className: 'tab', onclick: () => openView(id), 'aria-current': String(view === id || (id === 'courses' && inCourse)) },
+    el('span', { textContent: pageName(id) }), el('span', { className: 'n', textContent: n }));
+  $('nav').replaceChildren(tab('today', ''), tab('study', studyOn(today()).filter(t => !t.done.includes(today())).length || ''), tab('summary', ''), tab('events', state.events.filter(v => !finished(v)).length || ''),
+    tab('program', ''), tab('courses', state.courses.length || ''), tab('home', ''));
+  $('title').textContent = pageName(view) ||(course ? course.name : view === 'none' ? 'Dersi belli olmayanlar' : 'Tümü');
+  $('back').hidden = !inCourse;
+  $('search').hidden = !inCourse && view !== 'courses';
+  $('composer').hidden = !inCourse && (view !== 'courses' || searching());
+  $('list').hidden = $('hideWrap').hidden = !inCourse && !searching();
+  $('eventForm').hidden = view !== 'events';
+  $('slotMore').hidden = view !== 'program';
+  $('studyForm').hidden = $('dayNav').hidden = view !== 'study';
+  const keep = [$('eCourse').value, $('sCourse').value, $('tCourse').value].map(v => state.courses.some(c => c.id === v) ? v : '');
+  fillCourses($('eCourse'), keep[0], [['', 'Otomatik bul']]);
+  fillCourses($('tCourse'), keep[2], [['', 'Ders seç']]);
+  fillCourses($('sCourse'), keep[1], [['', state.courses.length ? 'Ders seç' : 'Önce ders ekle']]);
+  renderBuddy();
+  renderPage();
+  renderHome();
+  $('editCourse').hidden = !course;
+  fillCourses($('target'), course ? view : 'auto', [['auto', 'Dersi otomatik bul']]);
+  renderMode();
+  renderList();
+}
+const today = () => new Date().toLocaleDateString('sv'); // 2026-12-31 biçimi
+const daysLeft = v => Math.round((Date.parse(v.date) - Date.parse(today())) / 864e5);
+const finished = v => v.done || (v.kind === 'sinav' && daysLeft(v) < 0); // günü geçen sınav bitmiş sayılır
+const byDate = (a, b) => a.date.localeCompare(b.date);
+const courseOf = id => state.courses.find(c => c.id === id);
+
+function eventRow(v) {
+  const n = daysLeft(v), c = courseOf(v.course);
+  const left = finished(v) ? (v.done ? 'Tamam' : 'Geçti') : n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n > 0 ? `${n} gün kaldı` : `${-n} gün gecikti`;
+  const date = new Date(v.date + 'T12:00').toLocaleDateString('tr', { day: 'numeric', month: 'long', weekday: 'long' });
+  return el('div', { className: 'item' + (v.done ? ' done' : '') },
+    el('input', { type: 'checkbox', checked: v.done, 'aria-label': 'Yapıldı: ' + v.title, onchange() { change(() => v.done = !v.done, v.done ? 'Yapılmadı olarak işaretlendi.' : 'Yapıldı, eline sağlık!'); if (v.done) confetti(50); } }),
+    el('div', {}, el('strong', { textContent: v.title }), el('div', { className: 'meta', textContent: [v.kind === 'sinav' ? 'Sınav' : 'Ödev', c?.name, date].filter(Boolean).join(', ') })),
+    el('div', { className: 'acts' }, el('span', { className: 'left' + (!finished(v) && n <= 3 ? ' soon' : ''), textContent: left }),
+      el('button', { textContent: 'Düzenle', 'aria-label': 'Düzenle: ' + v.title, onclick: () => editEvent(v) }),
+      el('button', { textContent: 'Sil', 'aria-label': 'Sil: ' + v.title, onclick() { change(() => state.events = state.events.filter(x => x.id !== v.id), 'Silindi.'); } })));
+}
+function lesson(s, extra) {
+  const c = courseOf(s.course);
+  const d = el('div', { className: 'lesson' }, el('time', { textContent: `${s.start}–${s.end}` }), el('strong', { textContent: c.name }), ...(extra ? [extra] : []));
+  d.style.setProperty('--c', c.color);
+  return d;
+}
+const slotsOf = day => state.slots.filter(s => s.day === day).sort((a, b) => a.start.localeCompare(b.start));
+const h2 = t => el('h2', { textContent: t });
+const empty = t => el('p', { className: 'empty', textContent: t });
+function coursePage() {
+  const card = (id, name, color, n) => {
+    const b = el('button', { type: 'button', className: 'course', onclick: () => openView(id) }, el('strong', { textContent: name }), el('span', { textContent: n ? `${n} link ve not` : 'Henüz boş' }));
+    if (color) b.style.setProperty('--c', color);
+    return b;
+  };
+  return [el('div', { className: 'courses' }, card('all', 'Tümü', '', state.items.length), ...(countOf('') ? [card('none', 'Dersi belli olmayanlar', '', countOf(''))] : [])),
+    el('div', { className: 'courses' }, ...state.courses.map(c => card(c.id, c.name, c.color, countOf(c.id))),
+      el('button', { type: 'button', className: 'course new', textContent: '+ Ders ekle', onclick: () => openCourse() }))];
+}
+function renderPage() {
+  const open = state.events.filter(v => !finished(v)).sort(byDate), out = [];
+  if (view === 'today') {
+    const now = new Date(), day = (now.getDay() + 6) % 7, clock = now.toTimeString().slice(0, 5), slots = slotsOf(day);
+    out.push(el('div', { className: 'meta', textContent: now.toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) }), h2('Bugünkü dersler'));
+    out.push(...slots.map(s => lesson(s, s.start <= clock && clock < s.end ? el('span', { className: 'now', textContent: 'Şu an' }) : null)));
+    if (!slots.length) out.push(empty(state.slots.length ? 'Bugün dersin yok.' : 'Ders programını girersen bugünkü derslerin burada görünür.'));
+    out.push(h2('Bugünkü çalışma planı'), ...studyList(today()));
+    out.push(el('button', { textContent: studyOn(today()).length ? 'Planı düzenle' : 'Plan yap', className: studyOn(today()).length ? '' : 'primary', onclick() { view = 'study'; studyDay = today(); render(); } }));
+    const near = open.filter(v => daysLeft(v) <= 14);
+    out.push(h2('Yaklaşan ödev ve sınavlar'), ...near.map(eventRow));
+    if (!near.length) out.push(empty('Önümüzdeki 14 günde ödev veya sınav yok.'));
+  } else if (view === 'study') {
+    drawDays();
+    const late = state.study.filter(t => t.repeat === 'none' && t.date < today() && !t.done.length);
+    if (studyDay === today() && late.length) out.push(el('p', {}, `Önceki günlerden yapılmamış ${late.length} çalışma var. `,
+      el('button', { className: 'pick', textContent: 'Bugüne taşı', onclick() { const ids = late.map(t => t.id), to = today(); change(() => state.study.forEach(t => { if (ids.includes(t.id)) t.date = to; }), 'Bugüne taşındı.'); } })));
+    out.push(...studyList(studyDay));
+  } else if (view === 'courses') {
+    if (!searching()) out.push(...coursePage());
+  } else if (view === 'home') {
+    out.push(...homePage());
+  } else if (view === 'summary') {
+    out.push(...summaryPage());
+  } else if (view === 'events') {
+    const old = state.events.filter(finished).sort(byDate).reverse();
+    out.push(...open.map(eventRow));
+    if (!open.length) out.push(empty('Bekleyen ödev veya sınav yok. Yukarıdan ekleyebilirsin.'));
+    if (old.length) out.push(h2('Bitenler'), ...old.map(eventRow));
+  } else if (view === 'program') {
+    const has = state.hours.length;
+    if (!has) out.push(empty('Ders saatlerini bir kez gir, uygulama hatırlasın. Sonra tabloda sadece dersi seçersin.'));
+    out.push(el('button', { className: has ? '' : 'primary', textContent: has ? 'Ders saatlerini değiştir' : 'Ders saatlerini gir', onclick: openHours }));
+    if (has && !state.courses.length) out.push(empty('Tabloda seçebilmek için önce “Ders ekle” ile derslerini gir.'));
+    if (has) out.push(timetable());
+    // Tablodaki saatlere uymayan dersler ayrıca listelenir
+    const odd = d => slotsOf(d).filter(s => !state.hours.some(h => sameTime(h, s)));
+    const days = DAYS.map((name, d) => [name, d]).filter(([, d]) => odd(d).length);
+    if (days.length) out.push(h2(has ? 'Farklı saatteki dersler' : 'Eklediğin dersler'), el('div', { className: 'week' }, ...days.map(([name, d]) =>
+      el('section', {}, el('strong', { textContent: name }), ...odd(d).map(s => lesson(s, el('button', { textContent: 'Sil', 'aria-label': `Sil: ${name} ${s.start} ${courseOf(s.course).name}`,
+        onclick() { change(() => state.slots = state.slots.filter(x => x.id !== s.id), 'Ders programdan silindi.'); } })))))));
+  } else if (courseOf(view)) {
+    const own = open.filter(v => v.course === view);
+    if (own.length) out.push(h2('Ödev ve sınavlar'), ...own.map(eventRow), el('div', { className: 'nav-gap' }));
+  }
+  $('page').replaceChildren(...out);
+}
+
+// Çalışma planı. Tekrarlı çalışma tek kayıttır, hangi günlerde yapıldığı "done" listesinde durur
+let studyDay = today(), editingStudy = null;
+const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+const weekday = d => (new Date(d).getUTCDay() + 6) % 7;
+const longDate = d => new Date(d + 'T12:00').toLocaleDateString('tr', { day: 'numeric', month: 'long', weekday: 'long' });
+const minText = m => [m >= 60 ? `${m / 60 | 0} saat` : '', m % 60 ? `${m % 60} dakika` : ''].filter(Boolean).join(' ') || '0 dakika';
+function studyOn(d) {
+  return state.study.filter(t => t.date === d || (t.repeat !== 'none' && t.date < d && (!t.until || d <= t.until) && (t.repeat === 'daily' || weekday(t.date) === weekday(d))))
+    .sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
+}
+// O gün gerçekten çalışılan süre: sayaçla ölçüldüyse o, yoksa planlanan dakika
+const spentOn = (t, d) => t.spent?.[d] || t.minutes;
+function studyList(d) {
+  const all = studyOn(d);
+  if (!all.length) return [empty(d === today() ? 'Bugün için çalışma planın yok.' : 'Bu gün için çalışma planın yok.')];
+  const sum = l => l.reduce((n, t) => n + t.minutes, 0), ready = all.filter(t => t.done.includes(d)), total = sum(all), done = sum(ready);
+  const real = ready.reduce((n, t) => n + spentOn(t, d), 0);
+  return [el('progress', { max: total, value: done, 'aria-label': 'Tamamlanan çalışma' }),
+    el('div', { className: 'meta', textContent: done === total ? `Hepsi bitti: ${minText(real)} çalıştın, eline sağlık!` : `Toplam ${minText(total)} planladın, ${minText(real)} çalıştın` }),
+    ...all.map(t => studyRow(t, d))];
+}
+function studyRow(t, d) {
+  const c = courseOf(t.course), label = t.title || c?.name || 'Çalışma', done = t.done.includes(d);
+  const name = el('strong', { textContent: label }), info = el('div', {}, name,
+    el('div', { className: 'meta', textContent: [t.start, done && t.spent?.[d] ? `${minText(t.spent[d])} çalıştın` : minText(t.minutes), t.title && c?.name, { daily: 'her gün', weekly: 'her hafta' }[t.repeat]].filter(Boolean).join(', ') }));
+  if (c) { const dot = el('span', { className: 'dot' }); dot.style.setProperty('--c', c.color); name.before(dot); }
+  return el('div', { className: 'item' + (done ? ' done' : '') },
+    el('input', { type: 'checkbox', checked: done, 'aria-label': 'Yapıldı: ' + label, onchange() {
+      change(() => { t.done = done ? t.done.filter(x => x !== d) : [...t.done, d]; if (done && t.spent) delete t.spent[d]; }, done ? 'Yapılmadı olarak işaretlendi.' : 'Yapıldı, eline sağlık!');
+      if (!done) confetti(studyOn(d).every(x => x.done.includes(d)) ? 140 : 50); } }),
+    info, el('div', { className: 'acts' },
+      ...(d === today() && !done && !timer ? [el('button', { className: 'primary', textContent: 'Başla', 'aria-label': 'Sayacı başlat: ' + label, onclick: () => startTimer(t.id, '', rideMinutes(t.minutes), nearCity(here(), rideMinutes(t.minutes))) })] : []),
+      el('button', { textContent: 'Düzenle', 'aria-label': 'Düzenle: ' + label, onclick: () => editStudy(t, d) }),
+      el('button', { textContent: 'Sil', 'aria-label': 'Sil: ' + label, onclick() {
+        // Tekrarlı çalışmada geçmiş günler korunur
+        if (t.repeat !== 'none' && t.date < d) change(() => t.until = addDays(d, -1), 'Bu günden sonrası silindi, önceki günler duruyor.');
+        else change(() => state.study = state.study.filter(x => x.id !== t.id), t.repeat === 'none' ? 'Silindi.' : 'Bütün tekrarları silindi.');
+      } })));
+}
+// Karakter: ruh hali, çalışma planında işaretlenenlere göre değişir
+const MOODS = ['ready', 'kolonya', 'happy', 'party', 'sleepy', 'watch', 'worried'];
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const buddyName = () => typeof prefs.buddyName === 'string' && prefs.buddyName || 'Susam';
+let greeting = false, buddyKey = '', buddyTimer;
+
+// [hal, büyük yazı, küçük yazı]
+function buddyMood(hour = new Date().getHours()) {
+  const d = today(), plan = studyOn(d), done = plan.filter(t => t.done.includes(d));
+  if (done.length) {
+    const left = plan.length - done.length, mins = minText(done.reduce((n, t) => n + spentOn(t, d), 0));
+    return left ? ['happy', 'Eline sağlık!', `Bugün ${mins} çalıştın, geriye ${left} çalışma kaldı.`] : ['party', 'Helal olsun, plan bitti!', `Bugün ${mins} çalıştın. Haydi halaya!`];
+  }
+  if (hour >= 23 || hour < 6) return ['sleepy', 'Geç oldu, ben uyuyorum.', 'Sen de dinlen, yarın devam ederiz. İyi geceler!'];
+  // Son çalışılan gün; hiç çalışılmadıysa ilk planın bir gün öncesi
+  const last = !state.study.length ? d : state.study.flatMap(t => t.done).filter(x => x < d).sort().at(-1) || addDays(state.study.map(t => t.date).sort()[0], -1);
+  const gap = daysBetween(last, d), away = prefs.prevVisit ? daysBetween(prefs.prevVisit, d) : 0;
+  if (!plan.length && (gap >= 2 || away >= 2)) return ['watch', 'Nerede kaldın?', 'Gözüm yollarda kaldı! Bugüne küçük bir plan yapalım mı?'];
+  if (gap >= 3) return ['worried', `${gap - 1} gündür çalışmadık!`, 'İçim içimi yiyor. 10 dakikayla başlasak bana yeter.'];
+  if (plan.length && hour >= 20) return ['worried', 'Akşam oldu, plan bizi bekliyor.', 'En kısasından başlayalım mı?'];
+  if (gap === 2) return ['sleepy', 'Canım sıkıldı, uyuyakalmışım.', 'Dün çalışmadık. Beni uyandırır mısın?'];
+  if (!state.study.length) return ['ready', 'Çaylar hazır!', 'İlk çalışmamızı planlayalım mı?'];
+  return plan.length ? ['ready', 'Çaylar hazır, başlayalım!', `Bugün ${plan.length} çalışmamız var.`] : ['ready', 'Çaylar hazır!', 'Bugün ne çalışıyoruz? Bir plan yapalım.'];
+}
+function greetText() {
+  const h = new Date().getHours();
+  return ['kolonya', `${h >= 5 && h < 12 ? 'Günaydın' : h >= 12 && h < 18 ? 'İyi günler' : 'İyi akşamlar'}, hoş geldin!`, 'Buyur, bir kolonya ikram edeyim.'];
+}
+
+const FUR = '#d6aa6c', FUR_DARK = '#a97c45', CREAM = '#f8ead0', ARM = '#c4965a';
+const ink = d => `<path class="ink" d="${d}"/>`;
+const mirror = s => `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+const both = s => s + mirror(s);
+function catHead(mood, extra = '') {
+  const ear = `<path d="M54 58L52 26q1-9 9-5l28 17z" fill="${FUR}" stroke="${FUR}" stroke-width="6" stroke-linejoin="round"/><path d="M60 47l-1-18 16 11z" fill="#efb9b4" stroke="#efb9b4" stroke-width="3" stroke-linejoin="round"/>`;
+  const eye = (r = 7, y = 70) => both(`<circle cx="77" cy="70" r="11.500" fill="#ffd84f" stroke="#8a6230" stroke-width="1.500"/><circle cx="77" cy="${y}" r="${r}" fill="#3b2d28"/>`) + '<circle cx="80" cy="66.500" r="2.800" fill="#fff"/><circle cx="126" cy="66.500" r="2.800" fill="#fff"/>';
+  const smile = ink('M100 88q-5 8-12 4M100 88q5 8 12 4');
+  const laugh = ink('M67 72q10-12 20 0M113 72q10-12 20 0') + '<path d="M89 90q11 5 22 0q-1 15-11 15t-11-15z" fill="#8c3b45"/><path d="M94 101q6-5 12 0q-6 6-12 0z" fill="#f29a9f"/>';
+  const face = {
+    happy: laugh, party: laugh,
+    sleepy: ink('M67 69q10 9 20 0M113 69q10 9 20 0') + '<ellipse cx="100" cy="94" rx="4" ry="4.500" fill="#8c3b45"/>',
+    worried: eye(4.5, 71) + ink('M64 55l16-7M136 55l-16-7') + ink('M88 95q3-5 6 0t6 0t6 0t6 0') + '<path class="drop" d="M146 40q9 13 0 17q-9-4 0-17z" fill="#8cc9ee"/>',
+    fal: eye(6, 76) + smile,
+    watch: eye(6, 73)+ both(`<path d="M63 71a14 14 0 0 1 28 0z" fill="${FUR}"/>`) + ink('M65 70h24M111 70h24M66 56l18 3M134 52l-18 4') + ink('M91 96q9-6 18 0'),
+  }[mood] || eye() + smile;
+  return `<g class="head">${both(ear)}<ellipse cx="100" cy="74" rx="55" ry="44" fill="${FUR}"/><ellipse cx="100" cy="86" rx="59" ry="31" fill="${FUR}"/>
+    <path d="M100 32v13M89 34v9M111 34v9" stroke="${FUR_DARK}" stroke-width="5" stroke-linecap="round"/>
+    ${both(`<path d="M47 74l12 2M48 86l11-1" stroke="${FUR_DARK}" stroke-width="4" stroke-linecap="round"/><ellipse cx="64" cy="87" rx="7" ry="4.500" fill="#efa79d" opacity=".75"/><ellipse cx="89" cy="92" rx="15" ry="12" fill="${CREAM}"/>`)}
+    ${face}<path d="M94 81h12q-1 7-6 7t-6-7z" fill="#d98582"/>
+    ${both('<path d="M60 92l-22-3M61 98l-21 4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>')}${extra}</g>`;
+}
+const arm = d => `<path class="arm" d="${d}"/>`;
+// İnce belli: bardak ve buhar ayrı, tabak ayrı
+const GLASS = '<path class="steam" d="M5-6q-5-6 0-12t0-12M14-6q-5-6 0-12t0-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M0 0h19q-4 9-4 14t4 14q-1 6-9.500 6t-9.500-6q4-9 4-14t-4-14z" fill="#fff" opacity=".7"/><path d="M2 5h15q-3 6-3 10t3 13q-1 4-7.500 4t-7.500-4q3-9 3-13t-3-10z" fill="#c9603a"/>';
+const SAUCER = '<ellipse cx="9.500" cy="36" rx="17" ry="4" fill="#fff"/><path d="M-3 36h25" stroke="#e58c8c" stroke-width="2"/>';
+// Kuyruk, gövde, kafa ve tasma; öndeki patiler dışarıdan verilir
+const catBody = (mood, front) => `<g class="cat"><path class="tail" d="M138 168q46 4 40-30q-3-15-15-11" fill="none" stroke="${FUR_DARK}" stroke-width="17" stroke-linecap="round"/>
+    <ellipse cx="100" cy="146" rx="65" ry="43" fill="${FUR}"/><ellipse cx="100" cy="155" rx="42" ry="32" fill="${CREAM}"/>
+    ${both(`<ellipse cx="74" cy="183" rx="21" ry="10" fill="${FUR}"/><path d="M67 184v5M75 185v5" stroke="${FUR_DARK}" stroke-width="2.500" stroke-linecap="round"/>`)}
+    ${catHead(mood)}<path d="M66 113q34 17 68 0" fill="none" stroke="#e58c8c" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="100" cy="128" r="9" fill="#3567b0"/><circle cx="100" cy="128" r="5.500" fill="#fff"/><circle cx="100" cy="128" r="3.500" fill="#86c5ec"/><circle cx="100" cy="128" r="1.700" fill="#26303f"/>
+    ${front}</g>`;
+function catSvg(mood) {
+  const tea = `<g transform="translate(166 74)">${GLASS}${SAUCER}</g>`;
+  const bottle = '<g transform="translate(180 88) rotate(118)"><rect x="-11" y="-8" width="22" height="40" rx="6" fill="#fff" opacity=".75"/><rect x="-8" y="4" width="16" height="25" rx="4" fill="#f3e28b"/><rect x="-5" y="-17" width="10" height="10" fill="#fff"/><rect x="-7" y="-21" width="14" height="6" rx="2" fill="#7fb79a"/><circle cx="0" cy="16" r="6" fill="#ffd84d"/><path d="M0 10q5-5 8-2q-3 4-8 2z" fill="#7fb79a"/></g>'
+    + ['203 106', '209 110', '199 112'].map(p => `<g transform="translate(${p})"><path class="drop" d="M0 0q5 7 0 10q-5-3 0-10z" fill="#e2c94a"/></g>`).join('');
+  const down = arm('M60 128q-7 22 7 42');
+  // Kafanın arkasında kalan ve önüne gelen patiler
+  const front = {
+    ready: down + arm('M142 130q26 6 32-14') + tea,
+    kolonya: down + arm('M142 130q24 2 34-26') + bottle,
+    happy: both(arm('M56 132q-28-8-30-38')),
+    party: arm('M58 130q-20 12 2 26') + '<g class="wave"><path d="M168 82l-4-30l30 4l6 24z" fill="#f2a0a6"/><path d="M174 74l-2-13l14 2l3 10z" fill="none" stroke="#fff" stroke-width="2"/></g>' + arm('M144 130q28-10 28-46'),
+    worried: both(arm('M62 146q-24-12-8-44')),
+    watch: arm('M56 130q0 30 40 24') + '<rect x="78" y="141" width="13" height="28" rx="4" fill="#7d8fae"/><circle cx="84.500" cy="155" r="12" fill="#fff" stroke="#7d8fae" stroke-width="3.500"/><path d="M84.500 147v8l6 3" class="ink" style="stroke-width:2.500"/><g class="tap">' + arm('M146 126q6 28-42 22') + '</g>',
+  }[mood] || both(down);
+  return `<svg class="${mood}" viewBox="0 0 230 195" aria-hidden="true"><ellipse cx="100" cy="187" rx="66" ry="6" opacity=".12"/>
+    ${catBody(mood, front)}${mood === 'sleepy' ? '<g class="zzz"><text x="158" y="48">z</text><text x="166" y="42">z</text><text x="160" y="36">Z</text></g>' : ''}</svg>`;
+}
+// Motor sahnesinin parçaları
+const wheel = x => `<g class="wheel"><circle cx="${x}" cy="156" r="20" fill="#fff" stroke="#5d5560" stroke-width="8"/><path d="M${x - 15} 156h30M${x} 141v30" stroke="#a9a1ac" stroke-width="2.500"/></g>`;
+const HELMET = '<path d="M44 62q0-46 56-46t56 46q-56-16-112 0z" fill="#ef9aa0"/><path d="M89 17q11-2 22 0l3 32h-28z" fill="#fff" opacity=".85"/><path d="M42 64q58-18 116 0" fill="none" stroke="#d97f88" stroke-width="6" stroke-linecap="round"/>';
+const BIKE = '<path d="M78 152h50" stroke="#8d8793" stroke-width="7" stroke-linecap="round"/><path d="M96 134q4-22 40-20l58 4q18 2 30-18l10 4l20 52l-12 4l-16-30q-14 26-34 26h-46q-8-22-50-22z" fill="#a9d8cb"/><path d="M104 116h76" stroke="#6f5a50" stroke-width="11" stroke-linecap="round"/><path d="M226 104l-8-22h-14" fill="none" stroke="#5d5560" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="236" cy="104" r="9" fill="#fff3bf" stroke="#5d5560" stroke-width="3"/>';
+function scenery() {
+  const tree = x => `<g transform="translate(${x})"><path class="trunk" d="M20 172v-20" stroke="#a98a72" stroke-width="5"/><path class="pine" d="M20 78q17 44 9 76h-18q-8-32 9-76z" fill="#9ccfae"/><path class="trunk" d="M96 172v-14" stroke="#a98a72" stroke-width="5"/><circle class="bush" cx="96" cy="142" r="22" fill="#b4dcbb"/></g>`;
+  return `<rect class="sky" width="360" height="190" fill="#e3f1fb"/><circle class="sun" cx="310" cy="38" r="18" fill="#ffe3a0"/><circle class="mooncut" cx="301" cy="32" r="15" fill="none"/><path class="stars" d="M24 26h0M62 52h0M104 20h0M148 44h0M196 16h0M236 58h0M258 24h0M346 70h0"/>
+    <path class="hill" d="M0 172v-40q60-50 130-14t120-14t110 10v58z" fill="#d3ead8"/><g class="scene">${[0, 180, 360].map(tree).join('')}</g>
+    <rect class="road" y="170" width="360" height="20" fill="#b9b4c2"/><path class="lane" d="M0 181h420" stroke="#fff" stroke-width="3" stroke-dasharray="22 18"/>`;
+}
+// Gidilen şehrin tabelası; ad yalnızca sabit şehir listesinden gelir. Uzun adda levha genişler, gerekirse yazı sıkışır
+const roadSign = (x, y, name) => {
+  if (!name) return '';
+  const w = name.length > 9 ? 104 : 78, left = x > 180 ? x + 78 - w : x, fit = name.length > 12 ? ` textLength="${w - 10}" lengthAdjust="spacingAndGlyphs"` : '';
+  return `<g class="sign" transform="translate(${left} ${y})"><path d="M${w / 2} 22v${170 - y - 22}" stroke="#8d8793" stroke-width="5"/><rect width="${w}" height="23" rx="5" fill="#2f7d5c" stroke="#fff" stroke-width="2"/><text x="${w / 2}" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700"${fit}>${name}</text></g>`;
+};
+function rideSvg(city) {
+  return `<svg class="ride" viewBox="0 0 360 190" aria-hidden="true">${scenery()}${roadSign(278, 78, city)}
+    <circle class="puff" cx="72" cy="150" r="7" fill="#fff"/><circle class="puff" cx="66" cy="146" r="5" fill="#fff"/>${wheel(116)}${wheel(252)}
+    <g class="rider"><path d="M112 108q-30 4-30-22" fill="none" stroke="${FUR_DARK}" stroke-width="12" stroke-linecap="round"/>
+    ${BIKE}
+    <ellipse cx="150" cy="92" rx="34" ry="28" fill="${FUR}"/><ellipse cx="160" cy="96" rx="19" ry="19" fill="${CREAM}"/><path d="M152 112q24 0 26 24h12" fill="none" stroke="${ARM}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(80 -2) scale(.76)">${catHead('ready', HELMET)}</g>
+    <path d="M168 90q20 4 36-8" fill="none" stroke="${ARM}" stroke-width="12" stroke-linecap="round"/></g></svg>`;
+}
+// Mola sahnesinin parçaları (kedinin ölçülerine göre; eksi x kedinin solundaki yer)
+const steamAt = (x, y) => `<path class="steam" d="M${x} ${y}q-6-7 0-14t0-14M${x + 11} ${y}q-6-7 0-14t0-14" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`;
+const TABLE = '<path d="M-44 164l-4 24M8 164l4 24" stroke="#a5754c" stroke-width="6" stroke-linecap="round"/><rect x="-58" y="157" width="82" height="9" rx="4" fill="#c79a6b"/>';
+const STOVE = '<rect x="-42" y="165" width="52" height="23" rx="5" fill="#8d8793"/><circle cx="-28" cy="177" r="3.500" fill="#fff"/><path d="M-38 165h44" stroke="#5d5560" stroke-width="5" stroke-linecap="round"/><g class="flame"><path d="M-34 163q-4-8 3-14q0 7 6 7q-2-9 6-13q0 9 6 11q3-2 3-6q8 8 2 15z" fill="#ff9d3c"/><path d="M-22 163q-3-6 4-11q6 6 3 11z" fill="#ffe27a"/></g>';
+const sipping = cup => `<g class="sip-arm">${arm('M142 134h37.600')}</g><g class="sip-glass"><g transform="translate(168.500 94)">${cup}<circle cx="16" cy="25" r="7.500" fill="${ARM}"/></g></g>`;
+const FINCAN = steamAt(5, -4) + '<path d="M23 8q13 1-1 14" fill="none" stroke="#b8606c" stroke-width="3.500"/><path d="M-3 3h28q-1 25-14 25t-14-25z" fill="#fff" stroke="#b8606c" stroke-width="2"/><path d="M0 12h22" stroke="#e58c8c" stroke-width="4"/><ellipse cx="11" cy="3" rx="14" ry="4" fill="#4a2b1f" stroke="#b8606c" stroke-width="2"/>';
+const restArm = () => arm('M60 128q-7 22 7 42'), otherArm = () => arm('M140 128q8 22-6 42'); // boşta duran patiler
+function pot() {
+  return STOVE + '<path d="M-37 146q-14-2-15-24" fill="none" stroke="#7d8a99" stroke-width="7" stroke-linecap="round"/><path d="M6 132q20 4 2 20" fill="none" stroke="#6b4a38" stroke-width="6" stroke-linecap="round"/><path d="M-37 128h44q7 12 1 25q-2 4-8 4h-30q-6 0-8-4q-6-13 1-25z" fill="#cfd6de" stroke="#7d8a99" stroke-width="2"/>'
+    + '<path d="M-31 119q-12-1-14-15" fill="none" stroke="#c9606a" stroke-width="5" stroke-linecap="round"/><path d="M-31 107h32q4 11-2 21h-28q-6-10-2-21z" fill="#e8838c" stroke="#c9606a" stroke-width="2"/><path d="M-28 117h26" stroke="#fff" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>'
+    + steamAt(-52, 116) + steamAt(-20, 92) + `<g class="lid"><path d="M-32 108q17-15 34 0z" fill="#cfd6de" stroke="#7d8a99" stroke-width="2"/><circle cx="-15" cy="99" r="5" fill="#6b4a38"/>${arm('M64 138Q34 96-11 100')}</g>`
+    + otherArm() + `<g transform="translate(152 148)">${GLASS}${SAUCER}</g>`;
+}
+// Her sahne için [yüz, kedinin önündekiler]
+function breakFront(scene, fal) {
+  if (scene === 'food') return ['happy', TABLE + '<ellipse cx="-18" cy="154" rx="37" ry="12" fill="#fff" stroke="#c9d3de" stroke-width="2"/><ellipse cx="-21" cy="152" rx="30" ry="9" fill="#e9b869" stroke="#b9833f" stroke-width="2"/><ellipse cx="-21" cy="152" rx="23" ry="6" fill="#c4583c"/>'
+    + '<path d="M-36 151h4M-24 148l3 3M-15 155l4-2M-28 155h3M-9 150h3" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/><path d="M6 158q2-18 18-13z" fill="#ffd84d" stroke="#d9a520" stroke-width="2"/>'
+    + `<g class="bite"><g transform="translate(106 104) rotate(30)"><path d="M-9 0q-6-9 3-10q3-6 8-1q9-3 8 6z" fill="#5a9e4b"/><rect x="-12" y="-2" width="24" height="58" rx="11" fill="#e9b869" stroke="#b9833f" stroke-width="2"/><path d="M-6 7l3 3M4 13l2 4M-5 22l4 2M5 28l-1 4" stroke="#b84a32" stroke-width="4" stroke-linecap="round"/><path d="M-13 34h26v18q-13 10-26 0z" fill="#fff" stroke="#c9d3de" stroke-width="1.500"/></g>${arm('M58 132q0 24 28 14')}${arm('M142 132q-6 24-42 6')}</g>`];
+  if (scene === 'coffee' && fal < 0) return ['ready', TABLE + '<ellipse cx="-30" cy="155" rx="22" ry="5" fill="#fff" stroke="#b8606c" stroke-width="2"/><rect x="-39" y="142" width="14" height="12" rx="3" fill="#f2a0b4"/><path d="M-4 130h20l-3 27h-14z" fill="#dff1fb" opacity=".85" stroke="#8cb8d6" stroke-width="2"/>' + restArm() + sipping(FINCAN)];
+  if (scene === 'coffee') return ['fal', TABLE + '<g class="fal2"><ellipse cx="-18" cy="155" rx="28" ry="7" fill="#fff" stroke="#b8606c" stroke-width="2"/><path d="M-30 155q8-6 14-1t12-1q-4 6-14 5t-12-3z" fill="#6b4230"/>'
+    + '<g transform="translate(100 130)"><path d="M-23 0q2 32 23 32t23-32z" fill="#fff" stroke="#b8606c" stroke-width="2.500"/><path d="M-19 13q19 8 38 0" fill="none" stroke="#e58c8c" stroke-width="5"/><ellipse rx="23" ry="10" fill="#fff" stroke="#b8606c" stroke-width="2.500"/><ellipse rx="18" ry="7" fill="#d8b495"/><path d="M-12 1q5-7 9-2t8-2q6 2 4 5q-7 4-12 1t-9-2z" fill="#4a2b1f"/></g>'
+    + `${arm('M58 130q-6 30 20 24')}${arm('M142 130q6 30-20 24')}</g><g class="fal1"><ellipse cx="-18" cy="155" rx="30" ry="7" fill="#fff" stroke="#b8606c" stroke-width="2"/><path d="M-35 153q2-28 17-28t17 28z" fill="#fff" stroke="#b8606c" stroke-width="2.500"/><path d="M-31 140h26" stroke="#e58c8c" stroke-width="5"/><ellipse cx="-18" cy="125" rx="7" ry="3" fill="#fff" stroke="#b8606c" stroke-width="2"/>${restArm()}${mirror(restArm())}</g>`];
+  if (scene === 'cezve') return ['ready', STOVE + '<path d="M-33 127l-22-13" stroke="#6b4a38" stroke-width="7" stroke-linecap="round"/><path d="M-37 119h42l-6 9q-5 8 5 24q0 4-5 4h-30q-5 0-5-4q10-16 5-24z" fill="#d08652" stroke="#9a5430" stroke-width="2"/><path d="M-36 119q3-8 10-4q5-8 12-2q7-6 11 1q7-2 7 5z" fill="#e9cbaa"/>'
+    + steamAt(-30, 104) + `<g class="stir"><path d="M8 98L-14 122" stroke="#8b95a1" stroke-width="5" stroke-linecap="round"/>${arm('M62 140Q28 128 8 98')}</g>` + otherArm()];
+  if (scene === 'pot') return ['ready', pot()];
+  if (scene === 'snack') return ['happy', pot() + '<ellipse cx="100" cy="184" rx="30" ry="7" fill="#fff" stroke="#c9d3de" stroke-width="2"/>' + ['86 179', '103 176', '116 180'].map(p => `<g transform="translate(${p})"><circle r="8" fill="#dca45c"/><path d="M-3-2h1M3 1h1M-1 4h1" stroke="#6b4230" stroke-width="3" stroke-linecap="round"/></g>`).join('')];
+  return ['ready', restArm() + sipping(GLASS)];
+}
+// Mola: motor ayaklıkta, kask gidonda, kedi yanında sebebine göre bir şey yapıyor
+function breakSvg(city, scene, fal) {
+  const [face, front] = breakFront(scene, fal);
+  return `<svg class="ride parked" data-scene="${scene}" viewBox="0 0 360 190" aria-hidden="true">${scenery()}${roadSign(6, 56, city)}
+    <g transform="translate(-50 64) scale(.65)"><path d="M168 146l18 33h10" fill="none" stroke="#5d5560" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${wheel(116)}${wheel(252)}${BIKE}
+    <path d="M208 84l-6 10M212 84l14 10" stroke="#5d5560" stroke-width="2"/><g transform="translate(178 85) scale(.36)">${HELMET}</g></g>
+    <ellipse cx="270" cy="182" rx="68" ry="6" opacity=".14"/><g transform="translate(180 12) scale(.9)">${catBody(face, front)}</g></svg>`;
+}
+
+// Mola sebepleri: kabul edilenlerde yol yazısı ve sahne vardır, ötekilerde sayaç sürer
+const REASONS = [
+  { id: 'hungry', text: 'Acıktım', label: 'Yemek molası', scene: 'food', say: 'Tamam, aç karnına çalışılmaz. Ben de lahmacun yiyorum, afiyet olsun!' },
+  { id: 'distracted', text: 'Dikkatim dağıldı', say: 'Olur öyle! Derin bir nefes al, kaldığın yerden sürelim.' },
+  { id: 'tired', text: 'Çok yoruldum', label: 'Kahve molası', scene: 'coffee', say: 'Haklısın, biraz dinlen. Ben de bir Türk kahvesi içeyim.' },
+  { id: 'coffee', text: 'Kahve hazırlayacağım', label: 'Kahve molası', scene: 'cezve', say: 'Güzel fikir! Sen hazırlarken ben de cezvede kahve yapayım.' },
+  { id: 'bored', text: 'Canım sıkıldı', say: 'Az daha gayret! Önce şu soruyu bitirelim, sonra bakarız.' },
+  { id: 'tea', text: 'Çay demleyeceğim', label: 'Çay molası', scene: 'pot', say: 'Olur! Ben de çaydanlığı ocağa koydum, birlikte demleyelim.' },
+  { id: 'snack', text: 'Atıştırmalık hazırlayacağım', label: 'Yemek molası', scene: 'snack', say: 'Tamam, ufak bir şeyler iyi gider. Ben de yanına çay demliyorum.' },
+  { id: 'phone', text: 'Telefona bakacağım', say: 'Telefon kaçmıyor, yol bizi bekliyor! Bitirince bakarsın.' },
+  { id: 'wc', text: 'Tuvalete gitmem lazım', label: 'Mola', scene: 'sip', say: 'Tabii, ben buradayım.' },
+  { id: 'urgent', text: 'Acil bir işim çıktı', label: 'Mola', scene: 'sip', say: 'Tabii, ben buradayım.' }];
+const reasonOf = id => REASONS.find(r => r.id === id);
+const FORTUNES = ['Fincanında bir yol görünüyor. Sonunda da güzel bir not var!', 'Bir kitap şekli çıktı. Okuduğun bir sayfa yakında işine yarayabilir.', 'Küçük küçük ayak izleri görüyorum. Adım adım giden yolu bitirir.',
+  'Burada bir kalem var. Çözdüğün bir soru sana güven verebilir.', 'Bir kuş görünüyor. Belki de güzel bir haber yoldadır.', 'Dağ şekli çıktı. Zor görünen konu yaklaştıkça küçülebilir.',
+  'Bir anahtar görüyorum. Anlamadığın yeri sormak kapıyı açabilir.', 'Yıldıza benzeyen bir iz var. Emeğin parlıyor, devam et!', 'Bir saat görünüyor. Kısa bir tekrar sana vakit kazandırabilir.',
+  'Balık çıktı. Aklında tutacağın bilgiler bol olsun!', 'Bir merdiven var. Her tekrar bir basamak demek.', 'Fincanın dibi tertemiz. Yeni bir sayfa açmanın tam zamanı!'];
+let asking = false, refusal = '', refusalTimer, choice = {}; // choice: henüz yola çıkmadan yapılan seçimler
+
+// Yaklaşan (14 gün) ve gecikmiş işler, en yakın tarih önce
+const reminders = () => state.events.filter(v => !finished(v) && daysLeft(v) <= 14).sort(byDate);
+function reminderText(v) {
+  const n = daysLeft(v), c = courseOf(v.course), kind = v.kind === 'sinav' ? 'sınavı' : 'ödevi';
+  let name = v.title.trim();
+  if (!name) name = c ? `${c.name} ${kind}` : v.kind === 'sinav' ? 'Sınav' : 'Ödev';
+  else if (c && !norm(name).includes(norm(c.name))) name = `${c.name} ${name}`;
+  name = name.charAt(0).toLocaleUpperCase('tr') + name.slice(1);
+  return n === 0 ? `${name} bugün!` : n === 1 ? `${name} yarın!` : n > 0 ? `${name} için ${n} gün kaldı` : `${name} ${-n} gün gecikti`;
+}
+
+// Yolculuk kartındaki sebep düğmeleri, kedinin cevabı ve fal
+function breakButtons() {
+  return el('div', { className: 'why' }, el('strong', { textContent: 'Neden mola istiyorsun?' }),
+    el('div', {}, ...REASONS.map(r => el('button', { type: 'button', textContent: r.text, onclick: () => askBreak(r) })),
+      el('button', { type: 'button', className: 'keep', textContent: 'Sürmeye devam', onclick() { asking = false; renderBuddy(); $('why')?.focus(); } })));
+}
+function replyBox() {
+  const r = reasonOf(timer.reason), text = timer.from ? refusal : !r ? '' : timer.fortune < 0 ? r.say : `${FORTUNES[timer.fortune]} Fala inanma, falsız da kalma!`;
+  if (!text) return null;
+  const p = el('p', { className: 'reply' + (prefs.buddyOff ? '' : ' bubble'), role: 'status' }, text);
+  if (!timer.from && r.id === 'tired' && timer.fortune < 0 && !prefs.buddyOff) p.append(el('button', { type: 'button', className: 'primary', textContent: 'Falıma bak',
+    onclick() { setTimer({ ...timer, fortune: Math.floor(Math.random() * FORTUNES.length) }); } }));
+  return p;
+}
+// Kabul edilen sebepte sayaç durur, ötekilerde kedi motordan inmez
+function askBreak(r) {
+  clearTimeout(refusalTimer);
+  if (r.label) { pauseTimer(r.id); $('resume')?.focus(); return; }
+  asking = false; refusal = r.say; renderBuddy(); $('why')?.focus();
+  refusalTimer = setTimeout(() => { refusal = ''; renderBuddy(); }, 12000);
+}
+
+function renderBuddy() {
+  const box = $('buddy');
+  if (!timer && !(view === 'today' || (view === 'study' && studyDay === today()))) { box.replaceChildren(); buddyKey = ''; return; }
+  const mood = greeting ? greetText() : buddyMood(), d = today(), tasks = studyOn(d).filter(t => !t.done.includes(d));
+  const due = timer || prefs.buddyOff ? [] : reminders(), bubble = due.length ? [reminderText(due[0]), due.length - 1] : null;
+  // Değişen bir şey yoksa yeniden çizme, yoksa hareketler baştan başlar
+  const key = JSON.stringify([timer && [!!timer.from, timer.task, timer.course, timer.target, timer.arrived, timer.fromCity, timer.toCity, timer.reason, timer.fortune, asking, refusal], timer ? 0 : [mood, tasks.map(t => [t.id, t.title, t.minutes]), bubble], state.city, state.courses.map(c => c.id + c.name), buddyName(), prefs.buddyOff]);
+  if (key === buddyKey) return;
+  buddyKey = key;
+  clearTimeout(buddyTimer);
+  const say = el('div', { className: 'say' }), out = el('div', { className: 'buddy' }, say);
+  if (timer) {
+    const leg = timer.target ? timerLeg() : null, city = leg ? leg.to : '', reason = reasonOf(timer.reason);
+    if (!prefs.buddyOff) { const pic = el('div', { className: 'pic' }); pic.innerHTML = timer.from ? rideSvg(city) : breakSvg(city, reason?.scene || 'sip', timer.fortune); out.prepend(pic); }
+    const goal = leg ? 0 : timerGoal(), reply = replyBox();
+    if (reply) say.append(reply);
+    say.append(el('p', { className: 'name', textContent: timerLabel() + (leg ? `, ${leg.from} → ${leg.to}` : goal ? `, hedef ${minText(goal)}` : '') }), el('div', { className: 'clock', id: 'clock' }), el('p', { id: 'road' }));
+    if (leg) say.append(el('p', { className: 'meta', id: 'remain' }),
+      el('div', { className: 'route', 'aria-hidden': 'true' }, el('span', { textContent: leg.from }), el('div', {}, el('i', { id: 'routeFill' }), el('b', { id: 'routeMark' })), el('span', { textContent: leg.to })));
+    say.append(el('div', { className: 'go' }, el('button', { type: 'button', className: 'primary', textContent: 'Bitir', onclick: finishTimer }),
+      ...(!timer.from ? [el('button', { type: 'button', id: 'resume', textContent: 'Devam et', onclick: resumeTimer })]
+        : asking ? [] : [el('button', { type: 'button', id: 'why', textContent: 'Mola ver', onclick() { clearTimeout(refusalTimer); refusal = ''; asking = true; renderBuddy(); $('buddy').querySelector('.why button').focus(); } })]),
+      el('button', { type: 'button', textContent: 'Vazgeç', onclick: cancelTimer })));
+    if (asking && timer.from) say.append(breakButtons());
+  } else {
+    if (!prefs.buddyOff) {
+      const pic = el('button', { type: 'button', className: 'pic', 'aria-label': `${buddyName()}: öbür hallerini göster` });
+      let shown = mood[0];
+      const draw = m => { shown = m; pic.innerHTML = catSvg(m); };
+      draw(shown);
+      // Tıklayınca sıradaki halini gösterir, biraz sonra gerçek haline döner
+      pic.onclick = () => { clearTimeout(buddyTimer); draw(MOODS[(MOODS.indexOf(shown) + 1) % MOODS.length]); buddyTimer = setTimeout(() => draw(mood[0]), 5000); };
+      out.prepend(pic);
+      if (bubble) say.append(el('button', { type: 'button', className: 'bubble', onclick() { view = 'events'; render(); } },
+        el('span', { textContent: bubble[0] }), ...(bubble[1] ? [el('small', { textContent: `ve ${bubble[1]} tane daha var` })] : [])));
+      say.append(el('p', { className: 'name', textContent: buddyName() }), el('p', { className: 'big', textContent: mood[1] }), el('p', { textContent: mood[2] }));
+    }
+    say.append(startForm(tasks));
+  }
+  box.replaceChildren(out);
+  if (timer) drawClock();
+}
+// Boştaki kart: ne çalışılacağı, serbest sürüş ya da seçilen şehre süreli yolculuk
+function startForm(tasks) {
+  const from = here(), pick = el('select', { 'aria-label': 'Ne çalışacaksın?' }, el('option', { value: '', textContent: 'Ne çalışacaksın?' }));
+  const group = (sel, label, list) => { if (list.length) sel.append(el('optgroup', { label }, ...list.map(([value, textContent]) => el('option', { value, textContent })))); };
+  group(pick, 'Bugünkü plan', tasks.map(t => ['t:' + t.id, studyLabel(t)]));
+  group(pick, 'Dersler', state.courses.map(c => ['c:' + c.id, c.name]));
+  if ([...pick.options].some(o => o.value === choice.work)) pick.value = choice.work;
+  const min = el('input', { type: 'number', min: 5, max: 180, step: 1, required: true, value: choice.min ?? rideMinutes(prefs.rideMin), 'aria-label': 'Yolculuk süresi (dakika)' });
+  const where = el('select', {});
+  const others = Object.keys(CITIES).filter(c => c !== from).map(name => [name, distance(from, name)]).sort((a, b) => a[1] - b[1]);
+  for (const [label, low, high] of [['Kısa yol (10-25 dakika)', 0, 25], ['Orta yol (30-60 dakika)', 30, 60], ['Uzun yol (65 dakika ve üstü)', 65, 180]])
+    group(where, label, others.filter(([, km]) => suggested(km) >= low && suggested(km) <= high).map(([name, km]) => [name, `${name}, ${km} km`]));
+  where.value = choice.city = isCity(choice.city) && choice.city !== from ? choice.city : nearCity(from, Number(min.value) || 40);
+  const hint = el('span', { className: 'meta' }), showLeg = () => hint.textContent = `${from} → ${where.value}, yaklaşık ${distance(from, where.value)} km`;
+  showLeg();
+  const chosenIds = () => { const kind = pick.value.slice(0, 1), id = pick.value.slice(2); return [kind === 't' ? id : '', kind === 'c' ? id : '']; };
+  // Plandan çalışma seçilince süresi ve ona en uygun şehir gelir
+  pick.onchange = () => {
+    choice.work = pick.value;
+    const t = state.study.find(t => t.id === chosenIds()[0]);
+    if (!t) return;
+    min.value = choice.min = rideMinutes(t.minutes); where.value = choice.city = nearCity(from, Number(min.value)); showLeg();
+  };
+  where.onchange = () => { choice.city = where.value; min.value = choice.min = suggested(distance(from, where.value)); showLeg(); };
+  min.oninput = () => choice.min = min.value;
+  const ride = () => { if (!min.reportValidity()) return; setPref('rideMin', Number(min.value)); startTimer(...chosenIds(), Number(min.value), where.value); };
+  min.onkeydown = e => { if (e.key === 'Enter') ride(); };
+  return el('div', { className: 'go' }, pick,
+    el('div', { className: 'opt' }, el('button', { type: 'button', className: 'primary', textContent: 'Serbest sür', onclick: () => startTimer(...chosenIds()) }), el('span', { className: 'meta', textContent: 'Sen durdurana kadar sürer' })),
+    el('div', { className: 'opt' }, el('strong', { textContent: 'Süre belirle' }), el('label', {}, 'Nereye?', where), min, el('span', { textContent: 'dakika' }), el('button', { type: 'button', className: 'primary', textContent: 'Yolculuğa çık', onclick: ride }), hint));
+}
+
+// Yol: kuş uçuşu uzaklığın 1,3 katı, 10 km'ye yuvarlanır. Önerilen süre her 10 km için 1 dakikadır (5'in katı, 10-180)
+function distance(a, b) {
+  const rad = x => x * Math.PI / 180, [p1, l1] = CITIES[a].map(rad), [p2, l2] = CITIES[b].map(rad);
+  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2;
+  return Math.max(10, Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.3 / 10) * 10);
+}
+const suggested = km => Math.min(Math.max(Math.round(km / 50) * 5, 10), 180);
+// Önerilen süresi verilen dakikaya en yakın şehir
+function nearCity(from, m) {
+  const score = c => { const km = distance(from, c); return Math.abs(suggested(km) - m) * 10000 + Math.abs(km - m * 10); };
+  return Object.keys(CITIES).filter(c => c !== from).reduce((a, b) => score(b) < score(a) ? b : a);
+}
+// Yönelme hali: Ankara’ya, İzmir’e, Van’a
+function dative(name) {
+  if (name === 'Kocaeli' || name === 'Kırklareli') return name + '’ne';
+  const low = name.toLocaleLowerCase('tr'), last = low.match(/[aâıoueiöü]/g).at(-1);
+  return name + '’' + (/[aâıoueiöü]$/.test(low) ? 'y' : '') + ('eiöü'.includes(last) ? 'e' : 'a');
+}
+const here = () => state.city || 'İstanbul';
+const timerLeg = () => ({ from: timer.fromCity, to: timer.toCity, toward: dative(timer.toCity), km: distance(timer.fromCity, timer.toCity) });
+const rideMinutes = m => Math.min(Math.max(Math.round(m) || 40, 5), 180);
+// Sayaç: serbest sürüşte 1 dakika 1 kilometre; süreli yolculukta yol süreye bölünür. Sayfa kapansa da başlangıç saati saklandığı için sürer
+const TIMER_KEY = KEY + '-sayac', MAX_RIDE = 3 * 3600e3;
+let timer = null;
+const studyLabel = t => t.title || courseOf(t.course)?.name || 'Çalışma';
+const timerTask = () => state.study.find(t => t.id === timer.task);
+const timerLabel = () => timerTask() ? studyLabel(timerTask()) : courseOf(timer.course)?.name || 'Serbest çalışma';
+const timerGoal = () => timerTask()?.minutes || 0;
+// Varmadan önce süre hedefi geçemez
+const elapsed = () => Math.min(timer.acc + (timer.from ? Math.min(Math.max(Date.now() - timer.from, 0), MAX_RIDE) : 0), timer.target && !timer.arrived ? timer.target * 60000 : Infinity);
+const kmText = ms => (Math.floor(ms / 6000) / 10).toLocaleString('tr', { minimumFractionDigits: 1 }) + ' km';
+function saveTimer() { try { timer ? localStorage.setItem(TIMER_KEY, JSON.stringify(timer)) : localStorage.removeItem(TIMER_KEY); } catch {} }
+function loadTimer() {
+  timer = null;
+  try {
+    const t = JSON.parse(localStorage.getItem(TIMER_KEY));
+    if (t && t.acc >= 0 && t.from >= 0 && /^\d{4}-\d\d-\d\d$/.test(t.date)) {
+      const target = Number.isInteger(t.target) && t.target > 0 && t.target <= 180 ? t.target : 0; // 0: serbest sürüş
+      // Eski kayıtlı yolculukta şehir yoktur: bulunulan şehir ve süreye en uygun hedef verilir
+      const fromCity = !target ? '' : isCity(t.fromCity) ? t.fromCity : here();
+      const toCity = !target ? '' : isCity(t.toCity) && t.toCity !== fromCity ? t.toCity : nearCity(fromCity, target);
+      const reason = !t.from && reasonOf(t.reason)?.label ? t.reason : '';
+      const fortune = reason === 'tired' && Number.isInteger(t.fortune) && FORTUNES[t.fortune] ? t.fortune : -1;
+      timer = { acc: Number(t.acc), from: Number(t.from), task: String(t.task || ''), course: String(t.course || ''), date: t.date, goal: t.goal === true, target, arrived: target > 0 && t.arrived === true, fromCity, toCity, reason, fortune };
+      saveTimer();
+    }
+  } catch {}
+}
+// Sayaç durumu değişince açık sebep listesi ve kedinin cevabı kapanır
+function setTimer(t) { timer = t; asking = false; refusal = ''; clearTimeout(refusalTimer); saveTimer(); if (!t) document.title = 'Ders Linkleri'; render(); }
+function startTimer(task, course, target = 0, to = '') {
+  const fromCity = target ? here() : '', toCity = !target ? '' : isCity(to) && to !== fromCity ? to : nearCity(fromCity, target);
+  greeting = false; choice = {};
+  setTimer({ acc: 0, from: Date.now(), task, course, date: today(), goal: false, target, arrived: false, fromCity, toCity, reason: '', fortune: -1 });
+  toast('Yola çıktık, kolay gelsin!'); $('buddy').scrollIntoView({ block: 'nearest' });
+}
+function pauseTimer(reason = '') { setTimer({ ...timer, acc: elapsed(), from: 0, reason, fortune: -1 }); }
+function resumeTimer() { setTimer({ ...timer, from: Date.now(), reason: '', fortune: -1 }); }
+function cancelTimer() { const old = { ...timer, acc: elapsed(), from: 0 }; setTimer(null); toast('Sayaç kapatıldı, süre kaydedilmedi.', () => setTimer(old)); }
+function finishTimer() {
+  const ms = elapsed(), min = Math.round(ms / 60000), target = timer.target, leg = target ? timerLeg() : null, arrived = timer.arrived || (target > 0 && ms >= target * 60000);
+  const was = { ...timer, acc: ms, from: 0, arrived }, d = timer.date, t = timerTask();
+  if (ms < 60000) { setTimer(null); toast('1 dakikadan kısa olduğu için kaydedilmedi.', () => setTimer(was)); return; }
+  const old = snapshot();
+  if (t) {
+    t.spent = { ...t.spent, [d]: (t.done.includes(d) ? spentOn(t, d) : 0) + min };
+    if (!t.done.includes(d)) t.done.push(d);
+  } else state.study.push({ id: uid(), date: d, course: courseOf(timer.course) ? timer.course : '', title: timer.course ? '' : 'Serbest çalışma', minutes: min, start: '', repeat: 'none', until: '', done: [d], spent: {} });
+  const fresh = arrived && !state.visited.includes(leg.to); // yeni magnet
+  if (arrived) { state.trips += 1; state.city = leg.to; }
+  if (fresh) state.visited.push(leg.to);
+  if (!save()) { state = old; render(); return; }
+  setTimer(null);
+  toast(!target ? `${minText(min)} çalıştın, ${min} km yol gittin. Eline sağlık!`
+    : arrived ? `${minText(min)} çalıştın, ${leg.toward} vardın. Eline sağlık!${fresh ? ` Buzdolabına yeni magnet: ${leg.to}!` : ''}`
+    : `${minText(min)} çalıştın, ${Math.floor(leg.km * ms / (target * 60000))} km yol gittin. ${leg.toward} bir dahaki sefere!`,
+    () => { state = old; save(); setTimer(was); });
+  confetti(120);
+}
+// Süre dolunca sayaç tam hedefte durur; sayfa sonradan açılsa da aynısı olur
+function checkArrival() {
+  if (!timer?.target || timer.arrived || elapsed() < timer.target * 60000) return;
+  const leg = timerLeg();
+  setTimer({ ...timer, acc: timer.target * 60000, from: 0, arrived: true, reason: '', fortune: -1 });
+  toast(`${leg.toward} vardın!`);
+  confetti(120);
+}
+function roadText(ms) {
+  const rest = timer.from ? '' : `${reasonOf(timer.reason)?.label || 'Çay molası'}, `;
+  if (!timer.target) return `${rest}${kmText(ms)} yol gittin`;
+  const leg = timerLeg(), goal = timer.target * 60000;
+  if (timer.arrived) {
+    const extra = Math.floor((ms - goal) / 60000);
+    return `${leg.toward} vardın! ${leg.km} km yol gittin.` + (extra > 0 ? ` Üstüne ${minText(extra)} daha çalıştın.` : '');
+  }
+  const gone = Math.floor(leg.km * ms / goal);
+  return `${rest}${gone} km gittin, ${leg.toward} ${leg.km - gone} km kaldı`;
+}
+function drawClock() {
+  if (!timer || !$('clock')) return;
+  const ms = elapsed(), s = Math.floor(ms / 1000), p = n => String(n).padStart(2, '0'), text = `${s >= 3600 ? (s / 3600 | 0) + ':' : ''}${p((s / 60 | 0) % 60)}:${p(s % 60)}`;
+  $('clock').textContent = text;
+  $('road').textContent = roadText(ms);
+  if (timer.target) {
+    const goal = timer.target * 60000;
+    $('remain').textContent = timer.arrived ? '' : `${Math.ceil((goal - ms) / 60000)} dakika kaldı`;
+    $('remain').hidden = timer.arrived;
+    $('routeFill').style.width = $('routeMark').style.left = Math.min(ms / goal, 1) * 100 + '%';
+  }
+  document.title = `${text} ${timerLabel()}`;
+}
+let ticks = 0;
+setInterval(() => {
+  if (timer) {
+    checkArrival();
+    if (timer.from && Date.now() - timer.from >= MAX_RIDE) { pauseTimer(); toast('3 saat oldu, motor soğusun diye mola verdik.'); }
+    if (!timer.target && !timer.goal && timerGoal() && elapsed() >= timerGoal() * 60000) { timer.goal = true; saveTimer(); toast('Hedefe vardın! İstersen bitir, istersen yola devam.'); confetti(60); }
+    drawClock();
+  }
+  // Akşam teması saati gelince kendiliğinden değişir (arka planda seyrekleşen sayaç için her turda bakılır)
+  if (prefs.theme === 'night' && nightNow() !== document.documentElement.hasAttribute('data-dark')) { applyTheme(); renderHome(); }
+  if (++ticks % 60 === 0) { if (!$('buddy').contains(document.activeElement)) renderBuddy(); renderHome(); }
+}, 1000);
+addEventListener('storage', e => { if (e.key === TIMER_KEY) { loadTimer(); if (!timer) document.title = 'Ders Linkleri'; render(); } });
+// Günün ilk açılışında kolonya ikram eder, bir önceki geliş gününü de hatırlar
+function welcome() {
+  loadTimer();
+  if (prefs.lastVisit === today()) return;
+  setPref('prevVisit', /^\d{4}-\d\d-\d\d$/.test(prefs.lastVisit) ? prefs.lastVisit : '');
+  setPref('lastVisit', today());
+  greeting = true;
+  setTimeout(() => { greeting = false; renderBuddy(); }, 8000);
+}
+function confetti(count) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  $('confetti')?.remove();
+  const box = el('div', { id: 'confetti', 'aria-hidden': 'true' });
+  document.body.append(box);
+  const rnd = (a, b) => a + Math.random() * (b - a), colors = COLORS.map(c => c[1]);
+  for (let i = 0; i < count; i++) {
+    const p = el('i'), x = rnd(-160, 160);
+    p.style.cssText = `left:${rnd(0, 100)}%;top:-20px;background:${colors[i % colors.length]}`;
+    box.append(p);
+    p.animate([{ transform: 'rotate(0)' }, { transform: `translate(${x}px,${innerHeight + 60}px) rotate(${rnd(-900, 900)}deg) rotateX(${rnd(0, 720)}deg)` }],
+      { duration: rnd(1800, 3400), delay: rnd(0, 500), easing: 'cubic-bezier(.2,.5,.6,1)', fill: 'both' });
+  }
+  setTimeout(() => box.remove(), 4000);
+}
+
+// Susam'ın evi: oda çizimi, günlük hali, manzara, magnetler ve günün sözü
+// İlgi eki: Susam’ın, Pamuk’un, Tekir’in, Kedi’nin
+function genitive(name) {
+  const low = name.toLocaleLowerCase('tr'), v = low.match(/[aâıoôuûeêiîöü]/g)?.at(-1) || 'i';
+  return name + '’' + (/[aâıoôuûeêiîöü]$/.test(low) ? 'n' : '') + ('aâı'.includes(v) ? 'ın' : 'eêiî'.includes(v) ? 'in' : 'oôuû'.includes(v) ? 'un' : 'ün');
+}
+function pageName(id) { return id === 'home' ? genitive(buddyName()) + ' evi' : PAGES[id]; }
+
+// Küçük çizim yardımcıları: kutu, daire, dolu yol, çizgi
+const box = (x, y, w, h, fill, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
+const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const shape = (d, fill, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
+const line = (d, color, width = 2) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// Manzaralar 200x130'luk tuvale çizilir; [kara ve deniz, gece yanan pencereler]
+const dome = (x, y, r, fill) => shape(`M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0z`, fill) + line(`M${x} ${y - r}v-4`, fill, 1.5);
+const minaret = (x, top, bottom, fill) => box(x - 1.5, top, 3, bottom - top, fill) + shape(`M${x - 2.5} ${top}l2.500-9l2.500 9z`, fill) + box(x - 2.5, top + 7, 5, 2, fill);
+const pine = (x, y, s, fill = '#4f8f6a') => shape(`M${x} ${y - 14 * s}l${6 * s} ${9 * s}h${-3 * s}l${5 * s} ${7 * s}h${-16 * s}l${5 * s} ${-7 * s}h${-3 * s}z`, fill);
+const house = (x, y, w, h, wall, roof) => box(x, y, w, h, wall) + shape(`M${x - 2} ${y}l${w / 2 + 2} ${-h * .6}l${w / 2 + 2} ${h * .6}z`, roof);
+const waves = (ys) => ys.map(([x, y]) => line(`M${x} ${y}q4-3 8 0t8 0`, '#fff9', 1.5)).join('');
+const SCENERIES = {
+  istanbul: ['İstanbul', () => [shape('M0 86V68q22-18 50-8t46 26z', '#b7a9cf') + dome(46, 62, 17, '#8d80ab') + box(27, 62, 38, 12, '#8d80ab') + dome(30, 66, 6, '#8d80ab') + dome(62, 66, 6, '#8d80ab') + minaret(19, 38, 76, '#8d80ab') + minaret(74, 38, 76, '#8d80ab')
+    + shape('M112 86q22-26 48-28t40 6v22z', '#a8cf9f') + box(138, 42, 15, 32, '#e9d3ae') + box(135, 40, 21, 5, '#cdb08a') + box(140, 32, 11, 8, '#e9d3ae') + shape('M137 33l8.500-17l8.500 17z', '#6f86a8') + house(116, 74, 13, 12, '#f6e2c6', '#d9806f') + house(162, 70, 15, 15, '#f7cfc0', '#c96f60')
+    + box(0, 84, 200, 46, '#73b9d8') + box(0, 84, 200, 6, '#8fcbe4') + waves([[20, 100], [150, 96], [120, 122], [40, 122]])
+    + shape('M66 104h66l-9 13H76z', '#fff') + line('M70 111h58', '#d9646e', 2.5) + box(80, 95, 38, 9, '#fdf3e0', 2) + box(94, 85, 9, 10, '#f29a4e') + box(94, 85, 9, 3, '#4b4b5a')
+    + line('M96 36q5-5 9 0q4-5 9 0M118 50q4-4 7 0q3-4 7 0M84 22q3-3 6 0q3-3 6 0', '#56617a', 1.5), [[84, 98], [92, 98], [100, 98], [108, 98], [143, 50], [143, 62], [120, 78], [166, 74], [172, 74], [34, 66], [52, 66]]]],
+  ordu: ['Ordu', () => [shape('M0 98V70q30-26 66-8t60 8v30z', '#a9d6a4') + shape('M58 100q34-22 66-62q14-14 28-6q24 16 48 20v48z', '#6fb27c') + shape('M110 100q24-30 44-30t46 18v12z', '#8cc68d') + pine(150, 44, .8) + pine(162, 46, 1) + pine(176, 52, .8)
+    + box(0, 96, 200, 34, '#4f9cc4') + waves([[120, 106], [160, 120], [80, 112]]) + line('M0 96q60-5 200 0', '#ecd9a8', 4) + house(70, 86, 12, 9, '#fbf0dc', '#d9685f') + house(86, 88, 11, 8, '#f9d9c2', '#c65d55') + house(101, 85, 13, 10, '#fff3d0', '#d9685f') + house(122, 87, 11, 8, '#dbeaf6', '#b9605a')
+    + line('M76 86L146 36', '#5b5f72', 1.5) + box(143, 34, 9, 6, '#e9e4da') + [[96, 72], [122, 53]].map(([x, y]) => line(`M${x} ${y}v7`, '#5b5f72', 1.2) + box(x - 7, y + 6, 14, 11, '#e4606a', 4) + box(x - 5, y + 8, 10, 4, '#d9f0fb', 1)).join('')
+    + [[15, 112], [31, 118], [22, 101]].map(([x, y]) => shape(`M${x - 11} ${y + 3}q-3-16 11-14q14-2 11 14l-5-4l-6 5l-6-5z`, '#8bbf4e') + shape(`M${x - 7} ${y + 2}q0-8 7-8t7 8q-2 9-7 9t-7-9z`, '#b9793f') + shape(`M${x - 6} ${y}q6 4 12 0q-1-5-6-5t-6 5z`, '#e3b985')).join(''), [[74, 89], [90, 90], [105, 88], [111, 88], [125, 89]]]],
+  antalya: ['Antalya', () => [shape('M0 82l26-30l20 17l28-41l30 38l22-18l32 34z', '#a9b4d6') + shape('M62 45l12-17l12 15l-7-2l-5 6l-5-5z', '#fff')
+    + box(0, 76, 200, 54, '#3ec3c9') + box(0, 76, 200, 9, '#2f9fbe') + waves([[52, 100], [96, 112], [70, 122], [118, 94]])
+    + shape('M124 130l6-34l-3-14l12-18h61v66z', '#d9a873') + line('M134 100h20M140 112h30M170 82h30', '#c08f5c', 2) + shape('M126 66q20-10 40-4t34-4v14q-40-8-74-4z', '#7fb96f') + pine(178, 62, 1) + pine(190, 60, .8)
+    + shape('M146 66q10-3 14 0l4 52h-22z', '#eaf9fc') + line('M150 72l-2 40M156 72l2 40', '#aee0ee', 1.5) + dot(146, 118, 6, '#fff') + dot(156, 120, 8, '#fff') + dot(165, 118, 5, '#fff')
+    + shape('M0 130v-22q28-8 52 22z', '#f2d9a0') + line('M24 116q-5-24 4-46', '#9a6b45', 6) + line('M28 70q-16-12-26 2M28 70q-8-20-24-14M28 70q4-20 22-16M28 70q18-8 26 8M28 70q10 0 12 16', '#3f9b63', 5) + dot(26, 74, 3.5, '#8a5a34') + dot(32, 75, 3.5, '#8a5a34'), []]],
+  kapadokya: ['Kapadokya', () => [shape('M0 92q40-24 90-10t110-8v56H0z', '#e9c49c') + shape('M0 108q60-18 120-4t80-6v32H0z', '#d9a877') + [[22, 70, 13], [46, 82, 10], [150, 66, 14], [176, 80, 11], [104, 92, 8], [126, 96, 7]].map(([x, y, w]) => shape(`M${x - w} 116q${w * .6}-${(116 - y) * .6} ${w * .7}-${116 - y}h${w * .6}q${w * .1} ${(116 - y) * .4} ${w * .7} ${116 - y}z`, '#f1d3ae') + shape(`M${x - w * .6} ${y + 2}q${w * .6}-${w * 1.3} ${w * 1.2} 0q-${w * .6} 3-${w * 1.2} 0z`, '#b9805c')).join('')
+    + pine(70, 118, .6) + pine(188, 122, .7) + [[76, 44, 17, '#f0898e', '#ffd86b'], [126, 30, 11, '#7fb6e6', '#fff'], [178, 40, 8, '#b59ae0', '#fbd2e0']].map(([x, y, r, a, b]) => shape(`M${x} ${y + r * 1.35}q-${r * 1.1}-${r * .8}-${r} -${r * 1.45}a${r} ${r} 0 0 1 ${2 * r} 0q${r * .1} ${r * .65}-${r} ${r * 1.45}z`, a) + shape(`M${x} ${y + r * 1.35}q-${r * .7}-${r * 1.2}-${r * .3}-${r * 2.3}h${r * .6}q${r * .4} ${r * 1.1}-${r * .3} ${r * 2.3}z`, b)
+      + line(`M${x - r * .25} ${y + r * 1.3}l${r * .05} ${r * .4}M${x + r * .25} ${y + r * 1.3}l-${r * .05} ${r * .4}`, '#8a6a52', .8) + box(x - r * .26, y + r * 1.65, r * .52, r * .38, '#8a5a3c', 1)).join(''), [[19, 100], [46, 104], [150, 94], [152, 106], [176, 104]]]],
+  trabzon: ['Trabzon', () => [shape('M0 100V46l28-20l30 42l22-20l26 34z', '#5c9c7a') + shape('M70 100l40-52l24 20l30-44l36 34v42z', '#478a6b') + [[20, 52], [34, 58], [12, 66], [158, 52], [172, 46], [186, 62], [150, 68], [118, 66]].map(([x, y]) => pine(x, y, .7, '#2f6a50')).join('')
+    + line('M-4 68q30-8 58 0t50-2M108 58q22-6 44 2t52-4', '#ffffffb8', 9) + box(0, 90, 200, 40, '#6dbcb4') + waves([[30, 112], [120, 120], [160, 104]]) + shape('M54 92q34-14 82 0z', '#8ac07f')
+    + box(82, 76, 26, 16, '#fbf6ea') + dome(95, 76, 9, '#8595a8') + minaret(116, 56, 92, '#fbf6ea') + shape('M113 57l3-9l3 9z', '#8595a8') + house(66, 82, 11, 9, '#e9c9a0', '#a9574d') + house(126, 83, 11, 8, '#f6e2c6', '#a9574d') + shape('M86 96h18v8l-9 6z', '#ffffff55')
+    + pine(12, 122, 1.3) + pine(28, 128, 1) + pine(184, 118, 1.3) + pine(170, 126, 1), [[86, 82], [94, 82], [102, 82], [69, 85], [129, 85]]]],
+  rize: ['Rize', () => [shape('M0 90V58q40-30 80-6t60-14q30-10 60 14v38z', '#8fc3a4') + [['M0 74q50-30 100-4t100-12', '#5fa864'], ['M0 88q60-28 110-6t90-8', '#77bb62'], ['M0 102q40-22 100-4t100-6', '#4f9a57'], ['M0 117q60-20 120-2t80-6', '#6db35a']].map(([d, c]) => shape(d + 'V130H0z', c) + line(d, '#b4dc88', 2.5) + `<g transform="translate(0 6)"><path d="${d}" fill="none" stroke="#2f7446" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/></g>`).join('')
+    + house(132, 74, 24, 15, '#c98f5e', '#8d4f41') + box(132, 80, 24, 2, '#a9704a') + pine(122, 90, 1) + pine(166, 90, 1.2)
+    + [[46, 36], [116, 26], [178, 42]].map(([x, y]) => dot(x, y, 9, '#fff') + dot(x + 11, y - 4, 11, '#fff') + dot(x + 23, y + 1, 8, '#fff') + box(x - 6, y, 36, 9, '#fff', 4.5)).join(''), [[136, 78], [147, 78]]]],
+  mugla: ['Muğla', () => [shape('M0 76q30-22 62-6t50 8z', '#9ab6c9') + box(0, 74, 200, 56, '#2f86b8') + waves([[30, 90], [8, 108], [64, 82]])
+    + shape('M104 130q-14-30 20-42t52-4l24 12v34z', '#54d0c8') + shape('M50 130q30-6 46-24t40-22q-10 14-20 24t-20 22z', '#f8e3ae') + shape('M126 118q12-18 40-16t34-4v32h-86z', '#8fe0d0')
+    + shape('M118 80q20-6 34-34q10-16 22-6q12 14 26 18v40q-26-4-40-14t-42-4z', '#5d9d6b') + [[150, 64], [166, 52], [178, 62], [188, 74], [164, 72]].map(([x, y]) => pine(x, y, .8, '#3e7c52')).join('') + pine(12, 130, 1.4) + pine(30, 134, 1.1)
+    + shape('M58 38q24-22 52 0q-26-8-52 0z', '#f27d72') + shape('M71 30q13-8 26 0q-13-3-26 0z', '#ffd86b') + line('M60 38l23 20M76 32l7 26M92 32l-7 26M108 38l-23 20', '#4b5468', .7) + dot(84, 59, 3, '#3b4256') + line('M84 62v6l4 4M84 64l-4 4', '#3b4256', 2), []]],
+  van: ['Van', () => [shape('M0 82l30-22l20 10l44-44l42 46l24-14l40 24z', '#8d9cc4') + shape('M72 48l22-22l22 24l-9-4l-6 8l-9-7l-9 8l-3-7z', '#fff') + shape('M20 68l10-8l10 5l-8 0l-4 4z', '#fff')
+    + box(0, 80, 200, 50, '#3f88c5') + box(0, 80, 200, 5, '#6fabdb') + waves([[14, 96], [160, 98], [38, 118], [150, 120]])
+    + shape('M56 112q14-18 34-14q26-12 52 2q8 6 12 12z', '#8fb46d') + shape('M58 112q46 8 94 0l-4 6q-44 8-86 0z', '#b89a76')
+    + box(92, 86, 34, 20, '#cf9078') + shape('M90 87l8-8h22l8 8z', '#a96a5a') + box(101, 66, 14, 16, '#cf9078') + shape('M99 67l9-17l9 17z', '#9c5c50') + line('M108 50v-4', '#9c5c50', 1.5) + box(84, 94, 10, 12, '#bd7d68') + shape('M83 95l6-7l6 7z', '#a96a5a')
+    + dot(72, 102, 5, '#f4bfd0') + dot(78, 99, 5, '#f8d3de') + dot(136, 101, 5, '#f4bfd0') + dot(142, 104, 4, '#f8d3de') + line('M30 40q4-4 8 0q4-4 8 0', '#56617a', 1.3), [[107, 71], [97, 92], [108, 92], [119, 92], [88, 98]]]],
+  mardin: ['Mardin', () => {
+    const rows = [[74, 40, 22], [96, 38, 20], [60, 58, 24], [86, 56, 22], [110, 54, 24], [46, 76, 26], [74, 76, 24], [100, 74, 26], [128, 74, 22], [34, 96, 28], [64, 94, 26], [92, 94, 30], [124, 96, 26], [152, 98, 22]];
+    return [box(0, 78, 200, 52, '#e4cf8f') + shape('M0 84h80l-40 46H0z', '#d9bd77') + line('M120 90h80M138 104h62M156 118h44', '#c3c47a', 4) + line('M0 80h200', '#c9d6c2', 3)
+      + shape('M6 130Q40 66 80 36q14-12 30-6q38 30 76 100z', '#d8ab72') + rows.map(([x, y, w], i) => box(x, y, w, 18, i % 3 ? '#f2d5a4' : '#e9c48c') + box(x - 1, y - 2, w + 2, 3, '#c99c66')).join('') + minaret(124, 34, 74, '#f2d5a4') + dome(64, 58, 9, '#c99c66') + box(0, 118, 200, 12, '#cfa46c'),
+      rows.flatMap(([x, y, w]) => [[x + 4, y + 6], [x + w - 9, y + 6]])];
+  }]
+};
+const SCENE_IDS = Object.keys(SCENERIES);
+const sceneryId = () => SCENE_IDS.includes(prefs.scenery) ? prefs.scenery : 'istanbul';
+const timeOfDay = h => h >= 6 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'eve' : 'night';
+// Ortak gökyüzü, güneş, ay; akşam ve gece karanlığı; yanan pencereler
+function sceneryArt(id, tod) {
+  const [land, lights] = SCENERIES[id][1]();
+  const [top, low] = { day: ['#bfe4f8', '#dcf1fb'], eve: ['#f4ae9e', '#fdd9a6'], night: ['#202c58', '#3a4c82'] }[tod];
+  const sky = box(0, 0, 200, 130, top) + box(0, 46, 200, 84, low)
+    + (tod === 'day' ? dot(166, 30, 11, '#ffdf86') : tod === 'eve' ? dot(126, 50, 17, '#ffd27a') + dot(126, 50, 12, '#ff9f68')
+      : dot(164, 30, 10, '#fdf3c4') + dot(159, 27, 9, top) + [[20, 24], [44, 40], [72, 20], [104, 34], [128, 18], [188, 46], [90, 50], [12, 48]].map(([x, y]) => dot(x, y, 1.2, '#fff')).join(''));
+  const shade = tod === 'night' ? `<rect width="200" height="130" fill="#141d48" opacity=".42"/>` : tod === 'eve' ? `<rect width="200" height="130" fill="#d9627a" opacity=".13"/>` : '';
+  return sky + land + shade + lights.map(([x, y]) => box(x, y, 4, 5, tod === 'day' ? '#7c8fa8' : '#ffd873', 1)).join('');
+}
+const sceneryWindow = (x, y, w, h, id, tod) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 200 130" preserveAspectRatio="xMidYMax slice">${sceneryArt(id, tod)}</svg>`;
+
+// Pencere: manzara, perdeler ve pervaz
+function windowArt(x, y, w, h, tod) {
+  const curtain = (cx, dir) => `<g class="curtain">${shape(`M${cx} ${y - 4}h${dir * w * .17}q${-dir * w * .02} ${h * .5} ${-dir * w * .11} ${h * .68}q${dir * w * .08} ${h * .14} ${dir * w * .09} ${h * .36}H${cx}z`, '#f4a9b4')}${line(`M${cx + dir * w * .06} ${y}q${dir * 3} ${h * .4} ${-dir * 1} ${h * .66}`, '#e58c9c', 1.5)}${box(cx + (dir > 0 ? 0 : -w * .07), y + h * .64, w * .07, 4, '#ffd86b', 2)}</g>`;
+  return box(x - 6, y - 6, w + 12, h + 12, '#fff', 8) + sceneryWindow(x, y, w, h, sceneryId(), tod)
+    + line(`M${x + w / 2} ${y}v${h}`, '#fff', 3) + curtain(x - 5, 1) + curtain(x + w + 5, -1) + line(`M${x - 8} ${y - 6}h${w + 16}`, '#a5754c', 4) + box(x - 10, y + h + 3, w + 20, 7, '#c79a6b', 3.5);
+}
+// Çalışılan günlerle büyüyen saksı çiçeği (taban 0,0)
+const FLOWER_DAYS = [0, 1, 3, 7, 14, 30];
+const studyDays = () => new Set(state.study.flatMap(t => t.done)).size;
+const flowerStage = n => FLOWER_DAYS.filter(d => n >= d).length - 1;
+const bloom = (x, y, r, petal) => [0, 72, 144, 216, 288].map(a => dot(x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180), r * .85, petal)).join('') + dot(x, y, r * .75, '#ffd84d');
+const leaf = (x, y, dir, s = 1) => shape(`M${x} ${y}q${dir * 5 * s} ${-9 * s} ${dir * 13 * s} ${-6 * s}q${-dir * 3 * s} ${9 * s} ${-dir * 13 * s} ${6 * s}z`, '#69ad6a');
+function potPlant(x, y, stage, s = 1) {
+  const stem = h => line(`M0-14q-3-${h / 2} 0-${h}`, '#4f9457', 2.5);
+  const grown = [
+    dot(0, -15, 2.5, '#8a5a34'),
+    stem(7) + leaf(0, -20, 1, .7) + leaf(0, -20, -1, .7),
+    stem(17) + leaf(0, -18, 1) + leaf(0, -22, -1) + leaf(0, -30, 1, .7),
+    stem(24) + leaf(0, -18, 1) + leaf(0, -24, -1) + shape('M-5-38q0-10 5-13q5 3 5 13q-5 5-10 0z', '#ee8fb0') + shape('M-6-38q6-3 6 5q0-8 6-5q-2 8-6 7q-4 1-6-7z', '#4f9457'),
+    stem(25) + leaf(0, -18, 1) + leaf(0, -25, -1) + bloom(0, -42, 5.5, '#f28cb1'),
+    line('M0-14q-6-10-12-17M0-14q8-10 12-19', '#4f9457', 2.5) + stem(28) + leaf(0, -18, 1) + leaf(0, -18, -1) + leaf(0, -28, 1, .8) + bloom(-12, -33, 4.5, '#b79be4') + bloom(12, -36, 4.5, '#ffa46b') + bloom(0, -46, 6, '#f28cb1')
+  ][stage];
+  return `<g class="plant" data-stage="${stage}" transform="translate(${x} ${y}) scale(${s})">${grown}${shape('M-11-13h22l-3 13h-16z', '#d9805e')}${box(-13, -16, 26, 5, '#e79a76', 2)}${line('M-6-6h12', '#f6c3a6', 2)}</g>`;
+}
+// Süs çiçekleri: vazoda laleler ve sarkan saksı
+const tulips = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[[-7, -30, '#f2737f'], [0, -36, '#ffc24d'], [8, -28, '#c58be0']].map(([a, b, c]) => line(`M0-10L${a} ${b}`, '#4f9457', 2) + shape(`M${a - 5} ${b - 7}l3 3l2-4l2 4l3-3q1 11-5 11t-5-11z`, c)).join('')}${shape('M-6-16h12l-2 4q6 4 3 12h-14q-3-8 3-12z', '#8ec3e8')}</g>`;
+const hanging = (x, y) => line(`M${x} 0L${x} ${y - 18}M${x - 12} ${y}L${x} ${y - 18}L${x + 12} ${y}`, '#a5754c', 1.5) + leaf(x - 8, y + 2, -1) + leaf(x + 8, y + 2, 1) + shape(`M${x - 12} ${y}h24q-2 14-12 14t-12-14z`, '#e79a76') + line(`M${x - 9} ${y + 3}q-8 12-3 28M${x + 9} ${y + 3}q9 9 5 20`, '#69ad6a', 2) + [[-13, 14], [-11, 26], [14, 12], [15, 22]].map(([a, b]) => dot(x + a, y + b, 3, '#69ad6a')).join('') + dot(x - 4, y - 2, 4, '#f7a8c4') + dot(x + 5, y - 3, 4, '#fff');
+// Buzdolabı çizimi: son altı magnet küçük küçük
+function fridgeArt(x, y, w, h) {
+  const last = state.visited.slice(-6), s = w / 56;
+  return box(x, y, w, h, '#cdeae0', 9) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="none" stroke="#8fbcac" stroke-width="2"/>` + line(`M${x} ${y + h * .7}h${w}`, '#8fbcac') + line(`M${x + w - 7} ${y + h * .3}v${h * .2}M${x + w - 7} ${y + h * .76}v${h * .1}`, '#6f9d8e', 3.5) + line(`M${x + 7} ${y + h}v4M${x + w - 7} ${y + h}v4`, '#6f8b83', 5)
+    + last.map((name, n) => {
+      const m = magnet(name), mx = x + 5 * s + (n % 2) * 20 * s, my = y + 8 * s + (n / 2 | 0) * 21 * s;
+      return `<g class="mini" transform="translate(${mx} ${my}) scale(${s}) rotate(${m.tilt} 9 9)">${box(0, 0, 18, 18, m.color, m.round ? 9 : 4)}<text x="9" y="13.500" font-size="11" text-anchor="middle">${m.icon}</text></g>`;
+    }).join('');
+}
+// Mutfak tezgâhı: dolap, çaydanlık, bardaklar
+function counterArt(x, y, w, h, kettle) {
+  const tea = tx => `<g transform="translate(${tx} ${y - 17}) scale(.45)">${GLASS}${SAUCER}</g>`;
+  return box(x, y, w, h, '#f6d9b8', 3) + box(x + 4, y + 7, w / 2 - 6, h - 12, '#fbe8d0', 3) + box(x + w / 2 + 2, y + 7, w / 2 - 6, h - 12, '#fbe8d0', 3) + dot(x + w / 2 - 6, y + h / 2, 2, '#a5754c') + dot(x + w / 2 + 6, y + h / 2, 2, '#a5754c') + box(x - 3, y - 3, w + 6, 7, '#b9875a', 3)
+    + (kettle ? line(`M${x + 9} ${y - 12}q-7-1-8-11`, '#8593a3', 3) + box(x + 8, y - 19, 24, 16, '#cfd6de', 6) + line(`M${x + 32} ${y - 16}q9 3 0 9`, '#6b4a38', 3) + box(x + 11, y - 31, 18, 12, '#e8838c', 5) + line(`M${x + 11} ${y - 26}q-5 0-7-7`, '#c9606a', 2.5) + dot(x + 20, y - 33, 3, '#6b4a38') + steamAt(x + 2, y - 30) : tulips(x + 18, y - 3, .8))
+    + tea(x + w - 28) + tea(x + w - 14);
+}
+// Yatak: kedi varsa içinde uyur (kedinin ayağının hizası floor-10)
+function bedArt(x, floor, w, asleep) {
+  const s = w / 185;
+  const high = asleep ? 128 * s : 56 * s + 14; // başlık, uyurken başın arkasında görünür
+  return `<g class="bed">${box(x, floor - high - 8, w, high, '#b9875a', w * .16)}${box(x + 6, floor - high - 2, w - 12, high - 6, '#cda173', w * .13)}${box(x + w * .09, floor - (asleep ? 96 * s : 34 * s) - 18, w * .82, asleep ? 70 * s : 26 * s + 6, '#fff', 14 * s + 2)}
+    ${asleep ? `<g transform="translate(${x + w / 2 - 100 * s} ${floor - 10 - 185 * s}) scale(${s})">${catBody('sleepy', '')}<g class="zzz"><text x="158" y="48">z</text><text x="168" y="36">z</text><text x="162" y="20">Z</text></g></g>` : ''}
+    ${box(x - 2, floor - (asleep ? 50 * s + 6 : 26 * s + 6), w + 4, asleep ? 50 * s + 2 : 26 * s + 2, '#9cc3ea', 8)}${box(x - 2, floor - (asleep ? 50 * s + 6 : 26 * s + 6), w + 4, 8, '#fff', 4)}
+    ${[.2, .4, .6, .8].map(p => dot(x + w * p, floor - 13, 2.5, '#fff')).join('')}${box(x - 4, floor - 9, w + 8, 7, '#a5754c', 3)}${line(`M${x + 2} ${floor - 2}v3M${x + w - 2} ${floor - 2}v3`, '#8a5f3c', 5)}</g>`;
+}
+
+// Susam'ın günü: saate göre ne yaptığı [kimlik, cümle, yüz, önündekiler]
+function catDay(hour) {
+  if (hour >= 23 || hour < 6) return ['sleep', 'uyuyor'];
+  if (hour < 10) return ['brew', 'çay demliyor', 'ready', pot()];
+  if (hour < 12) return ['tea', 'çayını yudumluyor', 'ready', restArm() + sipping(GLASS)];
+  if (hour < 14) return ['lunch', 'lahmacun yiyor', ...breakFront('food')];
+  if (hour < 17) return ['window', 'pencere kenarında keyif yapıyor', 'ready', both(restArm())];
+  if (hour < 20) return ['coffee', 'Türk kahvesi içiyor', ...breakFront('coffee', -1)];
+  const cookie = p => `<g transform="translate(${p})">${dot(0, 0, 8, '#dca45c')}${line('M-3-2h1M3 1h1M-1 4h1', '#6b4230', 3)}</g>`;
+  return ['cookies', 'çay ve bisküvi keyfi yapıyor', 'happy', TABLE + '<ellipse cx="-26" cy="155" rx="28" ry="6" fill="#fff" stroke="#c9d3de" stroke-width="2"/>' + ['-40 150', '-22 148', '-10 153'].map(cookie).join('') + restArm() + sipping(GLASS)];
+}
+// Oda çizimi. kind: 'tall' yan menü ve telefon, 'wide' büyük sayfa, 'small' yalnızca pencere ve kedi
+function roomSvg(kind, H, hour, away) {
+  const tod = isDark() ? 'night' : timeOfDay(hour), act = catDay(hour), here = !prefs.buddyOff && !away, asleep = here && act[0] === 'sleep', up = here && !asleep;
+  const W = kind === 'wide' ? 720 : 240, floor = H - (kind === 'wide' ? 78 : kind === 'small' ? 34 : 62);
+  const cat = (x, s, foot) => up ? `<g class="who" transform="translate(${x - 100 * s} ${foot - 187 * s}) scale(${s})"><ellipse cx="100" cy="188" rx="68" ry="6" opacity=".14"/>${act[0] === 'window' ? box(14, 168, 172, 26, '#b79be4', 13) + box(26, 174, 148, 6, '#d5c3f0', 3) : ''}${catBody(act[2], act[3])}</g>` : '';
+  const rug = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .13}" fill="#f2b6c0"/><ellipse cx="${x}" cy="${y}" rx="${rx * .72}" ry="${rx * .08}" fill="#fbdce1"/>`;
+  const planks = [14, 34, 58].map(d => floor + d < H ? `M0 ${floor + d}h${W}` : '').join('');
+  let art = `<rect class="r-wall" width="${W}" height="${H}"/>` + Array.from({ length: Math.ceil(W / 36) * Math.ceil(floor / 34) }, (_, i) => { const n = Math.ceil(W / 36), row = i / n | 0; return `<circle class="r-dot" cx="${(i % n) * 36 + (row % 2 ? 30 : 12)}" cy="${row * 34 + 16}" r="2"/>`; }).join('')
+    + `<rect class="r-floor" y="${floor}" width="${W}" height="${H - floor}"/><path class="r-plank" d="${planks}"/>` + box(0, floor - 4, W, 5, '#fff9');
+  const stage = flowerStage(studyDays());
+  if (kind === 'small') {
+    art += windowArt(18, 14, 204, floor - 36, tod) + potPlant(198, floor - 19, stage, .9) + tulips(42, floor - 19, .8) + rug(120, H - 14, 74);
+    art += asleep ? bedArt(56, H - 6, 128, true) : up ? cat(126, .56, H - 8) : bedArt(70, H - 8, 100, false);
+  } else if (kind === 'tall') {
+    const wh = Math.min(floor - 92, 124), top = 16 + Math.max(0, floor - 92 - wh) * .7;
+    art += windowArt(16, top, 144, wh, tod) + potPlant(38, top + wh + 3, stage, .95) + tulips(134, top + wh + 3, .75);
+    if (top >= 40) art += box(40, 8, 34, top - 30 > 40 ? 30 : 24, '#fff', 3) + box(44, 12, 26, top - 30 > 40 ? 22 : 16, '#ffdbe4', 2) + bloom(57, top - 30 > 40 ? 23 : 20, 4, '#f28cb1') + box(92, 14, 26, 20, '#fff', 3) + box(95, 17, 20, 14, '#d9ecff', 2);
+    if (H >= 330) art += hanging(202, floor - 168);
+    art += fridgeArt(172, floor - 124, 58, 120) + counterArt(8, floor - 36, 64, 38, act[0] !== 'brew' || !up) + rug(112, H - 14, 80);
+    art += asleep ? bedArt(66, H - 5, 144, true) : bedArt(148, H - 7, 86, false) + cat(96, .6, H - 9);
+  } else {
+    art += windowArt(44, 34, 250, floor - 88, tod) + potPlant(88, floor - 51, stage, 1.35) + tulips(252, floor - 51, 1.1)
+      + box(332, 36, 116, 84, '#b9875a', 6) + box(338, 42, 104, 72, '#e2bd8c', 3) + [[345, 50, '#fff6c9', -4], [378, 47, '#d9ecff', 3], [411, 52, '#ffdbe4', -2], [360, 80, '#dff3df', 4], [398, 82, '#fff', -3]].map(([x, y, c, t]) => `<g transform="rotate(${t} ${x + 14} ${y + 14})">${box(x, y, 27, 26, c, 1)}${line(`M${x + 5} ${y + 10}h17M${x + 5} ${y + 16}h13`, '#9a8677', 1.5)}${dot(x + 13, y + 2, 2.5, '#e4606a')}</g>`).join('')
+      + box(480, 104, 100, 7, '#b9875a', 3) + [488, 512].map(x => shape(`M${x} 88h16v10q0 6-8 6t-8-6z`, x < 500 ? '#f2a0a6' : '#8ec3e8') + line(`M${x + 16} 91q7 1 0 8`, x < 500 ? '#f2a0a6' : '#8ec3e8', 2.5)).join('') + potPlant(558, 104, 4, .8)
+      + hanging(590, 52) + counterArt(462, floor - 56, 110, 58, act[0] !== 'brew' || !up) + fridgeArt(612, floor - 188, 86, 186) + rug(245, H - 24, 150);
+    art += asleep ? bedArt(284, H - 8, 172, true) + tulips(560, H - 14, 1.6) + tulips(596, H - 10, 1.2) : bedArt(470, H - 10, 160, false) + cat(235, .9, H - 14);
+  }
+  if (tod === 'night') art += `<rect width="${W}" height="${H}" fill="#101a44" opacity=".14" pointer-events="none"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" data-kind="${kind}" data-act="${up || asleep ? act[0] : away ? 'away' : 'none'}" aria-hidden="true">${art}</svg>`;
+}
+const AWAY = 'Yoldayım, birazdan gelirim!';
+function fillRoom(node, kind, H, width) {
+  const hour = new Date().getHours(), away = !!timer;
+  const key = JSON.stringify([kind, H, width, hour, away, sceneryId(), !!prefs.buddyOff, state.visited.slice(-6), flowerStage(studyDays()), isDark()]);
+  if (node.roomKey === key) return;
+  node.roomKey = key;
+  node.innerHTML = roomSvg(kind, H, hour, away);
+  if (width) { node.firstChild.setAttribute('width', width); node.firstChild.setAttribute('height', Math.round(width * H / 240)); }
+  if (away && !prefs.buddyOff) node.append(el('span', { className: 'away', textContent: AWAY }));
+}
+
+// Günün sözü: yalnızca doğrulanmış liste [söz, yazar, eser]
+const QUOTES = [
+  ['İlim ilim bilmektir, ilim kendin bilmektir.', 'Yunus Emre'], ['Gelin tanış olalım, işi kolay kılalım.', 'Yunus Emre'], ['Ayinesi iştir kişinin, lafa bakılmaz.', 'Ziya Paşa', 'Terkib-i Bend'],
+  ['Hayatta en hakiki mürşit ilimdir.', 'Mustafa Kemal Atatürk'], ['Allah’a dayan, sa’ye sarıl, hikmete râm ol; yol varsa budur, bilmiyorum başka çıkar yol.', 'Mehmet Akif Ersoy', 'Safahat'],
+  ['Hak bellediğin bir yola yalnız gideceksin.', 'Tevfik Fikret'], ['Gerçeğin ışığı, fikirlerin çarpışmasından doğar.', 'Namık Kemal'], ['Bin fersahlık yol, bir adımla başlar.', 'Laozi', 'Tao Te Ching'],
+  ['Düşünmeden öğrenmek boşunadır, öğrenmeden düşünmek tehlikelidir.', 'Konfüçyüs', 'Konuşmalar'], ['Zor olduğu için cesaret edemiyor değiliz; cesaret edemediğimiz için zor.', 'Seneca', 'Ahlak Mektupları'],
+  ['Yaşadığın sürece yaşamayı öğrenmeye devam et.', 'Seneca', 'Ahlak Mektupları'], ['Başlayan, işin yarısını bitirmiştir. Bilmeye cesaret et, başla!', 'Horatius', 'Mektuplar'],
+  ['Yapabilirler, çünkü yapabileceklerine inanırlar.', 'Vergilius', 'Aeneis'], ['Damla taşı deler.', 'Ovidius'], ['Hiçbir büyük şey birdenbire olmaz.', 'Epiktetos', 'Söylevler'],
+  ['Sana zor gelen bir işi, insan için imkânsız sanma.', 'Marcus Aurelius', 'Kendime Düşünceler'], ['Başlangıç, her işin en önemli kısmıdır.', 'Platon', 'Devlet'],
+  ['Yapmayı öğrenmemiz gereken şeyleri, yaparak öğreniriz.', 'Aristoteles', 'Nikomakhos’a Etik'], ['İnsan, çabaladığı sürece yanılır.', 'Goethe', 'Faust'],
+  ['İyi dolmuş bir kafadansa iyi işleyen bir kafa yeğdir.', 'Montaigne', 'Denemeler'], ['Bilgi güçtür.', 'Francis Bacon'], ['Okumak insanı dolu, konuşmak hazırlıklı, yazmak ise titiz yapar.', 'Francis Bacon', 'Denemeler'],
+  ['Şüphelerimiz birer haindir; denemekten korkutup kazanabileceğimizi kaybettirir.', 'William Shakespeare', 'Kısasa Kısas'], ['Fırtınalardan korkmuyorum, çünkü gemimi yürütmeyi öğreniyorum.', 'Louisa May Alcott', 'Küçük Kadınlar'],
+  ['Büyük işler güçle değil, sebatla başarılır.', 'Samuel Johnson', 'Rasselas'], ['Coşku olmadan büyük hiçbir şey başarılmamıştır.', 'Ralph Waldo Emerson', 'Daireler']];
+// Özel günler (ay-gün)
+const SPECIAL = {
+  '04-23': ['23 Nisan’a özel', 'Küçük hanımlar, küçük beyler! Sizler hepiniz geleceğin bir gülü, yıldızı ve ikbal ışığısınız.', 'Mustafa Kemal Atatürk'],
+  '10-29': ['29 Ekim’e özel', 'Ne mutlu Türküm diyene!', 'Mustafa Kemal Atatürk', 'Onuncu Yıl Nutku'],
+  '11-10': ['10 Kasım’a özel', 'Hayatta en hakiki mürşit ilimdir.', 'Mustafa Kemal Atatürk'],
+  '11-24': ['24 Kasım’a özel', 'Öğretmenler! Yeni nesil sizin eseriniz olacaktır.', 'Mustafa Kemal Atatürk'] };
+const MEANINGS = [['mürşit', 'mürşit = yol gösteren'], ['sa’ye', 'sa’ye sarılmak = çok çalışmak'], ['râm', 'râm olmak = uymak, bağlanmak'], ['sebat', 'sebat = vazgeçmemek'], ['Ayine', 'ayine = ayna'], ['ikbal', 'ikbal = parlak gelecek']];
+// Sıra özel günleri saymadan ilerler, böylece liste bitmeden söz tekrar etmez
+function quoteOf(date) {
+  const day = date.slice(5);
+  if (SPECIAL[day]) { const [label, ...q] = SPECIAL[day]; return { label, text: q[0], who: q[1], work: q[2] }; }
+  const skipped = (date.slice(0, 4) - 1970) * Object.keys(SPECIAL).length + Object.keys(SPECIAL).filter(k => k < day).length;
+  const [text, who, work] = QUOTES[(Date.parse(date) / 864e5 - skipped) % QUOTES.length];
+  return { label: '', text, who, work };
+}
+function boardParts(q) {
+  return [...(q.label ? [el('small', { textContent: q.label })] : []), el('b', { textContent: `“${q.text}”` }), el('em', { textContent: q.who + (q.work ? `, ${q.work}` : '') })];
+}
+
+// Magnetler: ilin bilinen bir şeyi, sabit renk, biçim ve eğiklik (CITIES sırasıyla)
+const ICONS = Object.fromEntries('🍋 🗿 🍬 🏔️ ⛰️ 🍎 🐐 🍊 🐝 🐂 🐫 🐑 ⛵ 🛢️ 🏰 🏹 🍯 🌋 🍳 🏖️ 🚡 🐎 🧂 🦁 🐓 🍉 🌰 🤼 🍇 🧀 ⛷️ 🚋 🍢 🍒 🪙 🌷 🍲 🌄 🌹 🌉 🕰️ 🍦 🏡 🍏 🦢 🧄 🥟 ⚙️ 🦌 🪕 🫒 🏭 🌾 🏺 🍑 🍇 🏘️ 🍌 🪂 🌼 🎈 🥔 🌰 🥜 🍵 🎃 🚢 🐏 ⚓ 🐕 🌶️ 🧵 🌻 🍃 🐟 🐐 🧶 🐈 ♨️ 🌲 ⛏️'.split(' ').map((icon, i) => [Object.keys(CITIES)[i], icon]));
+const MAGNET_COLORS = ['#ffd9de', '#ffe7bd', '#fff4ae', '#d8f2c9', '#c9efe8', '#d2e6ff', '#e6dbfb', '#fbdcf0'];
+function magnet(name) {
+  const i = Object.keys(CITIES).indexOf(name);
+  return { icon: ICONS[name], color: MAGNET_COLORS[(i * 3) % MAGNET_COLORS.length], round: i % 3 === 1, shape: ['14px', '50%/42%', '22px 22px 8px 8px'][i % 3], tilt: (i * 7) % 11 - 5 };
+}
+function fridgeDoor() {
+  const door = el('div', { className: 'fridge' });
+  if (!state.visited.length) door.append(el('p', { textContent: 'Buzdolabın şimdilik boş. İlk yolculuğunu bitirince ilk magnetin buraya yapışacak!' }),
+    el('button', { type: 'button', className: 'primary', textContent: 'Bugün sayfasına git', onclick: () => openView('today') }));
+  else door.append(el('ul', { className: 'magnets' }, ...state.visited.map(name => {
+    const m = magnet(name), li = el('li', {}, el('span', { textContent: m.icon, 'aria-hidden': 'true' }), name);
+    li.style.cssText = `--m:${m.color};--t:${m.tilt}deg;border-radius:${m.shape}`;
+    return li;
+  })));
+  return door;
+}
+
+function flowerText() {
+  const n = studyDays(), stage = flowerStage(n);
+  const first = n ? `Çiçeğin ${n} gündür büyüyor.` : 'Saksıya bir tohum ektik.';
+  if (stage === FLOWER_DAYS.length - 1) return `${first} Her yanı çiçek açtı, emeğine sağlık!`;
+  const next = ['filiz verecek', 'yaprakları çoğalacak', 'tomurcuk açacak', 'çiçek açacak', 'her yanı çiçeklenecek'][stage];
+  return `${first} ${FLOWER_DAYS[stage + 1] - n} gün ${n ? 'daha ' : ''}çalışırsan ${next}.`;
+}
+// Manzara seçimi: radyo düğmesi gibi, ok tuşlarıyla da gezilir
+function sceneryChooser() {
+  const group = el('div', { className: 'views', role: 'radiogroup', 'aria-label': 'Manzara' });
+  const pick = id => {
+    setPref('scenery', id);
+    for (const b of group.children) { const on = b.value === id; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on) b.focus(); }
+    renderHome();
+  };
+  group.append(...SCENE_IDS.map(id => {
+    const on = id === sceneryId(), b = el('button', { type: 'button', role: 'radio', value: id, tabIndex: on ? 0 : -1, 'aria-checked': String(on), onclick: () => pick(id) });
+    b.innerHTML = `<svg viewBox="0 0 200 130" aria-hidden="true">${sceneryArt(id, timeOfDay(new Date().getHours()))}</svg>`;
+    b.append(el('span', { textContent: SCENERIES[id][0] }));
+    return b;
+  }));
+  group.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault(); pick(SCENE_IDS[(SCENE_IDS.indexOf(sceneryId()) + step + SCENE_IDS.length) % SCENE_IDS.length]);
+  };
+  return group;
+}
+function homePage() {
+  return [el('div', { className: 'room big', id: 'bigRoom' }), el('p', { className: 'meta', id: 'doing' }), el('p', { className: 'meta', id: 'flower', textContent: flowerText() }),
+    el('div', { className: 'board big', id: 'bigQuote' }), h2('Manzara'), sceneryChooser(),
+    h2(state.visited.length ? `Buzdolabı: ${state.visited.length} / ${Object.keys(CITIES).length} şehir` : 'Buzdolabı'), fridgeDoor()];
+}
+
+const narrow = matchMedia('(max-width:760px)');
+// Yan menüdeki oda kalan boşluğa göre: önce söz düşer, sonra yalnızca pencere ve kedi kalır
+function renderSide() {
+  const side = $('sideRoom'), height = side.clientHeight, width = Math.min(side.clientWidth, 260);
+  if (height < 80 || !width) { side.replaceChildren(); side.key = ''; return; }
+  if (!side.firstChild) {
+    side.append(el('button', { type: 'button', onclick() { openView('home'); scrollTo(0, 0); } }, el('span', { className: 'board' }), el('span', { className: 'room' })));
+    side.key = '';
+  }
+  const button = side.firstChild, [board, room] = button.children;
+  button.setAttribute('aria-label', `${pageName('home')} sayfasını aç`);
+  const q = quoteOf(today());
+  if (board.quote !== q.text) { board.quote = q.text; board.replaceChildren(...boardParts(q)); }
+  board.hidden = false;
+  const full = width; // tam oda en az 240 birim yüksek olur
+  if (height - board.offsetHeight - 6 < full) board.hidden = true;
+  const free = height - (board.hidden ? 0 : board.offsetHeight + 6);
+  if (free >= full) fillRoom(room, 'tall', Math.floor(Math.min(free * 240 / width, 460)), width);
+  else { const w = Math.floor(Math.min(width, free * 240 / 130)); fillRoom(room, 'small', Math.floor(Math.min(free * 240 / w, 220)), w); }
+}
+function renderHome() {
+  renderSide();
+  if (view !== 'home' || !$('bigRoom')) return;
+  const hour = new Date().getHours();
+  fillRoom($('bigRoom'), narrow.matches ? 'tall' : 'wide', narrow.matches ? 320 : 340);
+  const name = buddyName();
+  $('doing').textContent = prefs.buddyOff ? '' : timer ? `${name} şu an yolda.` : `${name} şu an ${catDay(hour)[1]}.`;
+  $('doing').hidden = !!prefs.buddyOff;
+  const q = quoteOf(today()), meanings = MEANINGS.filter(([w]) => q.text.includes(w)).map(m => m[1]);
+  $('bigQuote').replaceChildren(el('small', { textContent: q.label || 'Günün sözü' }), ...boardParts({ ...q, label: '' }), ...(meanings.length ? [el('b', { className: 'explain', textContent: meanings.join(' · ') })] : []));
+}
+new ResizeObserver(() => renderSide()).observe($('sideRoom'));
+narrow.onchange = () => renderHome();
+
+// Haftalık özet: süreler, planda yapıldı diye işaretlenen çalışmaların dakikalarından toplanır
+let summaryBack = 0; // kaç hafta öncesine bakılıyor
+function weekTotals(first) {
+  const map = new Map();
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(first, i);
+    for (const t of studyOn(d)) {
+      const r = map.get(t.course) || { course: t.course, plan: 0, done: 0 };
+      r.plan += t.minutes; if (t.done.includes(d)) r.done += spentOn(t, d);
+      map.set(t.course, r);
+    }
+  }
+  const rows = [...map.values()].sort((a, b) => b.done - a.done || b.plan - a.plan);
+  return { rows, plan: rows.reduce((n, r) => n + r.plan, 0), done: rows.reduce((n, r) => n + r.done, 0) };
+}
+function summaryPage() {
+  const first = addDays(today(), -weekday(today()) - 7 * summaryBack), last = addDays(first, 6);
+  const { rows, plan, done } = weekTotals(first), before = weekTotals(addDays(first, -7)).done;
+  const date = d => new Date(d + 'T12:00').toLocaleDateString('tr', { day: 'numeric', month: 'long' });
+  const go = n => { summaryBack = n; render(); };
+  const out = [el('div', { className: 'week-nav' }, el('strong', { textContent: `${date(first)} – ${date(last)}` }),
+    el('button', { textContent: 'Önceki hafta', onclick: () => go(summaryBack + 1) }),
+    el('button', { textContent: 'Bu hafta', disabled: !summaryBack, onclick: () => go(0) }),
+    el('button', { textContent: 'Sonraki hafta', disabled: !summaryBack, onclick: () => go(summaryBack - 1) }))];
+  if (!rows.length) return [...out, empty(summaryBack ? 'Bu haftada çalışma planı yok.' : 'Bu hafta için çalışma planın yok. “Çalışma planı”na ekleyip bitirdiklerini işaretledikçe burada toplanır.')];
+  out.push(el('div', { className: 'total', textContent: minText(done) }),
+    el('div', { className: 'meta', textContent: `çalıştın, ${minText(plan)} planlamıştın.` + (before ? ` Bir önceki hafta: ${minText(before)}.` : '') }));
+  const size = r => Math.max(r.plan, r.done), max = Math.max(...rows.map(size)); // plandan fazla çalışılmış olabilir
+  out.push(el('ul', { className: 'bars' }, ...rows.map(r => {
+    const c = courseOf(r.course), fill = el('div'), track = el('div', { className: 'track', 'aria-hidden': 'true' }, fill);
+    track.style.width = size(r) / max * 100 + '%'; fill.style.width = r.done / size(r) * 100 + '%';
+    const name = el('span', { className: 'name' }, c ? c.name : 'Ders seçilmemiş');
+    if (c) { const dot = el('span', { className: 'dot' }); dot.style.setProperty('--c', c.color); name.prepend(dot); }
+    return el('li', {}, name, track, el('span', { className: 'time' }, el('strong', { textContent: minText(r.done) }), ` / ${minText(r.plan)}`));
+  })), el('p', { className: 'hint', textContent: 'Dolu renkli kısım çalıştığın, soluk kısım planlayıp henüz yapmadığın süre. Süreler, çalışma planında işaretlediklerinden toplanır.' }));
+  return out;
+}
+function drawDays() {
+  const go = d => { studyDay = d; resetStudy(); render(); }, first = addDays(studyDay, -weekday(studyDay));
+  $('dayNav').replaceChildren(
+    el('div', { className: 'week-nav' }, el('strong', { textContent: longDate(studyDay) }),
+      el('button', { textContent: 'Önceki hafta', onclick: () => go(addDays(studyDay, -7)) }), el('button', { textContent: 'Bugün', onclick: () => go(today()) }),
+      el('button', { textContent: 'Sonraki hafta', onclick: () => go(addDays(studyDay, 7)) })),
+    el('div', { className: 'days' }, ...DAYS.map((name, i) => {
+      const d = addDays(first, i);
+      const b = el('button', { 'aria-label': longDate(d), 'aria-pressed': String(d === studyDay), onclick: () => go(d) }, ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'][i], el('b', { textContent: Number(d.slice(8)) }));
+      if (d === today()) b.setAttribute('aria-current', 'date');
+      return b;
+    })));
+}
+function resetStudy() { editingStudy = null; $('tTitle').value = ''; $('tStart').value = ''; $('tRepeat').value = 'none'; $('tTitle').setCustomValidity(''); $('tSubmit').textContent = 'Ekle'; $('tCancel').hidden = true; }
+function editStudy(t, d) {
+  view = 'study'; studyDay = d; render();
+  editingStudy = t.id;
+  $('tCourse').value = t.course; $('tTitle').value = t.title; $('tMin').value = t.minutes; $('tStart').value = t.start; $('tRepeat').value = t.repeat;
+  $('tSubmit').textContent = 'Kaydet'; $('tCancel').hidden = false;
+  $('studyForm').scrollIntoView({ block: 'center' }); $('tTitle').focus();
+}
+$('tCancel').onclick = resetStudy;
+$('tTitle').oninput = $('tCourse').onchange = () => $('tTitle').setCustomValidity('');
+$('studyForm').onsubmit = e => {
+  e.preventDefault();
+  const title = $('tTitle').value.trim(), course = $('tCourse').value || detect(title);
+  if (!title && !course) { $('tTitle').setCustomValidity('Ders seç veya ne çalışacağını yaz.'); $('tTitle').reportValidity(); return; }
+  const data = { title, course, minutes: Number($('tMin').value), start: $('tStart').value, repeat: $('tRepeat').value };
+  const t = state.study.find(t => t.id === editingStudy);
+  change(() => {
+    if (t && t.minutes !== data.minutes && t.spent) delete t.spent[studyDay]; // süre elle düzeltildi
+    if (!t) state.study.push({ id: uid(), date: studyDay, until: '', done: [], ...data });
+    // Tekrar biçimi değişirse çalışma bakılan günden başlar
+    else Object.assign(t, data, t.repeat !== data.repeat ? { date: studyDay, until: '', done: t.done.filter(x => x === studyDay) } : {});
+  }, t ? 'Kaydedildi.' : 'Plana eklendi.');
+  resetStudy();
+};
+
+const sameTime = (a, b) => a.start === b.start && a.end === b.end;
+const toMin = t => t.split(':').reduce((h, m) => h * 60 + +m, 0);
+const toTime = m => [m / 60 | 0, m % 60].map(x => String(x).padStart(2, '0')).join(':');
+const findClash = s => state.slots.find(x => x.day === s.day && x.start < s.end && s.start < x.end);
+function timetable() {
+  // Hafta sonu yalnızca ders varsa görünür
+  const days = DAYS.map((_, d) => d).filter(d => d < 5 || slotsOf(d).some(s => state.hours.some(h => sameTime(h, s))));
+  const cell = (d, h, n) => {
+    const at = () => state.slots.find(s => s.day === d && sameTime(s, h));
+    const sel = el('select', { 'aria-label': `${DAYS[d]} ${n + 1}. ders` });
+    const paint = () => { sel.value = at()?.course || ''; sel.style.setProperty('--c', courseOf(sel.value)?.color || 'var(--line)'); };
+    fillCourses(sel, '', [['', '–']]); paint();
+    sel.onchange = () => {
+      const old = snapshot(), course = sel.value;
+      state.slots = state.slots.filter(s => s.day !== d || !sameTime(s, h));
+      const clash = course && findClash({ day: d, ...h });
+      if (clash) { state = old; paint(); toast(`Bu saatte ${courseOf(clash.course).name} var (${clash.start}–${clash.end}).`); return; }
+      if (course) state.slots.push({ id: uid(), course, day: d, start: h.start, end: h.end });
+      // Sayfa baştan çizilmez, böylece sıradaki kutuya geçmek kolay olur
+      if (save()) paint(); else { state = old; paint(); }
+    };
+    return el('td', {}, sel);
+  };
+  return el('div', { className: 'table-wrap' }, el('table', { className: 'timetable' },
+    el('thead', {}, el('tr', {}, el('td'), ...days.map(d => el('th', { scope: 'col', textContent: DAYS[d] })))),
+    el('tbody', {}, ...state.hours.map((h, n) => el('tr', {}, el('th', { scope: 'row' }, `${n + 1}. ders`, el('span', { textContent: `${h.start}–${h.end}` })), ...days.map(d => cell(d, h, n)))))));
+}
+
+let baseHours = [], draft = [];
+function openHours() {
+  baseHours = state.hours;
+  if (!baseHours.length) { // Daha önce tek tek girilen saatlerden başla
+    baseHours = [];
+    for (const s of [...state.slots].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end)))
+      if (!baseHours.length || s.start >= baseHours.at(-1).end) baseHours.push({ start: s.start, end: s.end });
+  }
+  draft = baseHours.map((h, from) => ({ ...h, from }));
+  if (draft.length) { guessPattern(); drawHours(); } else fillHours();
+  $('hoursDlg').showModal();
+}
+function drawHours() {
+  $('hRows').replaceChildren(...draft.map((h, n) => {
+    const time = (k, name) => el('input', { type: 'time', value: h[k], required: true, 'aria-label': `${n + 1}. ders ${name}`, oninput(e) { h[k] = e.target.value; clearHourErrors(); } });
+    return el('div', { className: 'hour' }, el('span', { textContent: `${n + 1}. ders` }), time('start', 'başlangıç'), time('end', 'bitiş'),
+      el('button', { type: 'button', textContent: 'Sil', 'aria-label': `Sil: ${n + 1}. ders`, onclick() { draft.splice(n, 1); drawHours(); } }));
+  }));
+}
+const clearHourErrors = () => $('hRows').querySelectorAll('input').forEach(i => i.setCustomValidity(''));
+$('hLunchAt').append(el('option', { value: 0, textContent: 'Yok' }), ...Array.from({ length: 10 }, (_, i) => el('option', { value: i + 1, textContent: `${i + 1}. dersten sonra` })));
+$('hLunchAt').value = 4;
+// Üstteki kutuları kayıtlı saatlere göre doldurur
+function guessPattern() {
+  const m = draft.map(h => [toMin(h.start), toMin(h.end)]), gaps = m.slice(1).map((x, i) => x[0] - m[i][1]);
+  $('hFirst').value = draft[0].start; $('hLen').value = m[0][1] - m[0][0]; $('hCount').value = draft.length;
+  if (!gaps.length) return;
+  const small = Math.min(...gaps), big = Math.max(...gaps);
+  $('hBreak').value = small;
+  $('hLunchAt').value = big > small ? Math.min(gaps.indexOf(big) + 1, 10) : 0;
+  if (big > small) $('hLunch').value = big;
+}
+const PATTERN = ['hFirst', 'hLen', 'hBreak', 'hCount', 'hLunchAt', 'hLunch'];
+PATTERN.forEach(id => $(id).oninput = () => fillHours());
+function fillHours() {
+  if (PATTERN.some(id => !$(id).value || !$(id).checkValidity())) return;
+  const num = id => Number($(id).value), rows = [];
+  let t = toMin($('hFirst').value);
+  for (let i = 0; i < num('hCount') && t + num('hLen') < 1440; i++) {
+    rows.push({ start: toTime(t), end: toTime(t + num('hLen')), from: i });
+    t += num('hLen') + (i + 1 === num('hLunchAt') ? num('hLunch') : num('hBreak'));
+  }
+  draft = rows; drawHours();
+}
+$('hAdd').onclick = () => {
+  const last = draft.at(-1), start = last?.end ? toMin(last.end) + 10 : 510;
+  draft.push({ start: toTime(Math.min(start, 1398)), end: toTime(Math.min(start + 40, 1438)), from: -1 });
+  drawHours();
+};
+$('hoursDlg').firstElementChild.onsubmit = e => {
+  clearHourErrors();
+  const wrong = draft.findIndex((h, i) => h.end <= h.start || (i && h.start < draft[i - 1].end));
+  if (wrong >= 0) {
+    e.preventDefault();
+    const h = draft[wrong], input = $('hRows').children[wrong].querySelectorAll('input')[h.end <= h.start ? 1 : 0];
+    input.setCustomValidity(h.end <= h.start ? 'Bitiş, başlangıçtan sonra olmalı.' : 'Önceki ders bitmeden başlıyor.');
+    input.reportValidity(); return;
+  }
+  change(() => {
+    // Saat değişince o saatteki dersler de yeni saate taşınır
+    state.slots = state.slots.map(s => {
+      const to = draft.find(h => baseHours[h.from] && sameTime(baseHours[h.from], s));
+      return to ? { ...s, start: to.start, end: to.end } : s;
+    });
+    state.hours = draft.map(({ start, end }) => ({ start, end }));
+  }, 'Ders saatleri kaydedildi.');
+};
+
+let editingEvent = null;
+function resetEvent() { editingEvent = null; $('eTitle').value = ''; $('eSubmit').textContent = 'Ekle'; $('eCancel').hidden = true; }
+function editEvent(v) {
+  view = 'events'; render();
+  editingEvent = v.id;
+  $('eKind').value = v.kind; $('eTitle').value = v.title; $('eDate').value = v.date; $('eCourse').value = v.course;
+  $('eSubmit').textContent = 'Kaydet'; $('eCancel').hidden = false;
+  $('eventForm').scrollIntoView({ block: 'center' }); $('eTitle').focus();
+}
+$('eCancel').onclick = resetEvent;
+$('eventForm').onsubmit = e => {
+  e.preventDefault();
+  const title = $('eTitle').value.trim();
+  if (!title) { $('eTitle').value = ''; $('eTitle').reportValidity(); return; }
+  const data = { kind: $('eKind').value, title, date: $('eDate').value, course: $('eCourse').value || detect(title) };
+  const v = state.events.find(v => v.id === editingEvent);
+  change(() => v ? Object.assign(v, data) : state.events.push({ id: uid(), done: false, ...data }), v ? 'Kaydedildi.' : 'Eklendi.');
+  resetEvent();
+};
+$('sDay').append(...DAYS.map((d, i) => el('option', { value: i, textContent: d })));
+$('sStart').oninput = $('sEnd').oninput = () => $('sEnd').setCustomValidity('');
+$('slotForm').onsubmit = e => {
+  e.preventDefault();
+  const s = { id: uid(), course: $('sCourse').value, day: Number($('sDay').value), start: $('sStart').value, end: $('sEnd').value };
+  const clash = findClash(s);
+  if (s.end <= s.start || clash) {
+    $('sEnd').setCustomValidity(clash ? `Bu saatte ${courseOf(clash.course).name} var (${clash.start}–${clash.end}).` : 'Bitiş, başlangıçtan sonra olmalı.');
+    $('sEnd').reportValidity(); return;
+  }
+  change(() => state.slots.push(s), 'Ders programa eklendi.');
+  const start = toMin(s.end) + 10, end = start + toMin(s.end) - toMin(s.start);
+  if (end < 1440) { $('sStart').value = toTime(start); $('sEnd').value = toTime(end); }
+};
+setInterval(() => { if (view === 'today' && !document.querySelector('dialog[open]') && !$('page').contains(document.activeElement)) renderPage(); }, 60000);
+
+// Görünüm ayarları derslerden ayrı saklanır
+// Ad, yazı rengi (açık, koyu tema), zemin rengi (açık, koyu tema), düğme rengi
+const ACCENTS = [['Gökyüzü', '#3a64a3', '#b5d0f7', '#d9e8fb', '#2d3c55', '#b3d1f5'], ['Lavanta', '#6d55a0', '#d2c4f5', '#e8e0fa', '#3d3556', '#cfc0f2'], ['Nane', '#2b6b56', '#b0e2cf', '#d7f1e6', '#2a453c', '#aee3cc'],
+  ['Çilek', '#97425f', '#f5c0d1', '#fbe0e8', '#4d333e', '#f6bdd0'], ['Şeftali', '#8f4c2a', '#f8cbb0', '#fde4d5', '#4d392e', '#f9c7a8'], ['Vanilya', '#6f5311', '#f2dfa0', '#fbf0cb', '#463d25', '#f3dc93']];
+const FONTS = [['Düz', ''], ['Yumuşak', '"Trebuchet MS",sans-serif'], ['Kitap', 'Georgia,serif'], ['El yazısı gibi', '"Comic Sans MS","Comic Sans",cursive']];
+let prefs = {};
+// Tema: '' bilgisayarla aynı, 'light', 'dark', 'night' (19.00 - 07.00 arası karanlık)
+const darkQuery = matchMedia('(prefers-color-scheme:dark)');
+const nightNow = () => { const h = new Date().getHours(); return h >= 19 || h < 7; };
+const isDark = () => prefs.theme === 'dark' || prefs.theme !== 'light' && (prefs.theme === 'night' ? nightNow() : darkQuery.matches);
+function applyTheme() {
+  const dark = isDark(), root = document.documentElement;
+  root.style.colorScheme = ['light', 'dark', 'night'].includes(prefs.theme) ? dark ? 'dark' : 'light' : '';
+  root.toggleAttribute('data-dark', dark);
+  $('themeBtn').textContent = dark ? '☀️ Aydınlık mod' : '🌙 Karanlık mod';
+}
+function setTheme(v) { setPref('theme', v); renderHome(); }
+darkQuery.onchange = () => { applyTheme(); renderHome(); };
+function applyPrefs() {
+  const s = document.documentElement.style, a = ACCENTS[prefs.accent] || ACCENTS[0], f = FONTS[prefs.font]?.[1];
+  applyTheme();
+  s.setProperty('--al', a[1]); s.setProperty('--ad', a[2]); s.setProperty('--hl', a[3]); s.setProperty('--hd', a[4]); s.setProperty('--fl', a[5]);
+  f ? s.setProperty('--font', f) : s.removeProperty('--font');
+  $('hideDone').checked = prefs.hideDone === true;
+}
+function setPref(k, v) { prefs[k] = v; try { localStorage.setItem(KEY + '-gorunum', JSON.stringify(prefs)); } catch {} applyPrefs(); }
+try { prefs = JSON.parse(localStorage.getItem(KEY + '-gorunum')) || {}; } catch {}
+$('lFont').append(...FONTS.map(([n], i) => el('option', { value: i, textContent: n })));
+$('lColors').append(...ACCENTS.map(([n, c], i) => { const r = el('input', { type: 'radio', name: 'accent', value: i, title: n, 'aria-label': n, onchange() { setPref('accent', i); } }); r.style.setProperty('--c', ACCENTS[i][5]); return r; }));
+$('lTheme').onchange = () => setTheme($('lTheme').value);
+$('themeBtn').onclick = () => setTheme(isDark() ? 'light' : 'dark');
+$('lFont').onchange = () => setPref('font', Number($('lFont').value));
+$('hideDone').onchange = () => { setPref('hideDone', $('hideDone').checked); renderList(); };
+$('lName').oninput = () => { setPref('buddyName', $('lName').value.trim()); render(); };
+$('lBuddy').onchange = () => { setPref('buddyOff', !$('lBuddy').checked); render(); };
+$('look').onclick = () => {
+  $('lName').value = typeof prefs.buddyName === 'string' ? prefs.buddyName : ''; $('lBuddy').checked = !prefs.buddyOff;
+  $('lTheme').value = prefs.theme || ''; $('lFont').value = prefs.font || 0;
+  document.querySelectorAll('[name=accent]').forEach((r, i) => r.checked = i === (prefs.accent || 0));
+  $('lookDlg').showModal();
+};
+applyPrefs();
+
+function renderMode() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  const link = mode === 'link', file = mode === 'file';
+  $('picker').hidden = !file;
+  $('chosen').replaceChildren(...chosen.map(f => el('li', {}, el('span', { textContent: `${f.name} (${sizeText(f.size)})` }),
+    el('button', { type: 'button', textContent: 'Çıkar', 'aria-label': 'Çıkar: ' + f.name, onclick() { chosen = chosen.filter(x => x !== f); renderMode(); } }))));
+  $('input').placeholder = link ? 'Fizik 3. hafta https://…' : file ? 'Açıklama (isteğe bağlı), örneğin: Fizik tahta fotoğrafı' : 'Notunu yaz';
+  $('input').setAttribute('aria-label', link ? 'Linkler' : file ? 'Açıklama' : 'Not');
+  $('hint').textContent = file ? 'Ders, açıklamaya ve dosya adına göre bulunur. Bir dosya en fazla 50 MB olabilir.' : link ? 'Birden fazla linki alt alta yapıştırabilirsin. Linkin yanındaki veya üstündeki yazı başlık olur.'
+    : 'Notun tamamı tek not olarak eklenir. Kaydetmek için Ctrl+Enter da olur.';
+}
+function renderList() {
+  const q = norm($('search').value);
+  const items = state.items.filter(i => (view === 'all' || view === 'courses' || i.course === (view === 'none' ? '' : view)) &&
+    (!q || norm(words(i)).includes(q)) && !(prefs.hideDone && i.done)).sort((a, b) => a.done - b.done || b.at - a.at);
+  const out = [];
+  for (const [type, head] of [['link', 'Linkler'], ['file', 'Dosyalar ve fotoğraflar'], ['note', 'Notlar']]) {
+    const part = items.filter(i => i.type === type);
+    if (part.length) out.push(el('h2', { textContent: head }), ...part.map(row));
+  }
+  if (!out.length) out.push(el('p', { className: 'empty', textContent:
+    q ? 'Aramana uyan link veya not yok.'
+    : !state.courses.length ? 'Önce “Ders ekle” ile derslerini gir. Sonra yapıştırdığın linkler ve notlar, içinde geçen ders adına göre ilgili derse ayrılır.'
+    : prefs.hideDone && state.items.some(i => i.done && (view === 'all' || i.course === (view === 'none' ? '' : view))) ? 'Buradakilerin hepsi yapılmış ve gizli.'
+    : view === 'none' ? 'Hepsi bir derse ayrılmış.' : 'Burada henüz link veya not yok. Yukarıdan ekleyebilirsin.' }));
+  $('list').replaceChildren(...out);
+}
+function fileBody(i, label) {
+  const link = el('a', { textContent: label });
+  const thumb = el('button', { className: 'thumb', 'aria-label': 'Aç: ' + label, textContent: (i.name.match(/\.([^.]{1,5})$/)?.[1] || 'dosya').toLocaleUpperCase('en') });
+  const info = el('div', { className: 'url', textContent: (i.title ? i.name + ', ' : '') + sizeText(i.size) });
+  thumb.onclick = () => link.click();
+  fileUrl(i.id).then(url => {
+    if (!url) { info.textContent = 'Dosya bu tarayıcıda bulunamadı.'; thumb.disabled = true; return; }
+    link.href = url;
+    // HTML gibi dosyalar sayfada çalışmasın diye yalnızca güvenli türler açılır, kalanı indirilir
+    if (/^(application\/pdf|text\/plain|audio\/.+|video\/.+)$/.test(i.mime)) { link.target = '_blank'; link.rel = 'noopener'; }
+    else link.download = i.name;
+    if (!i.mime.startsWith('image/')) return;
+    const img = el('img', { alt: '', src: url });
+    img.onload = () => {
+      thumb.replaceChildren(img);
+      link.onclick = e => {
+        e.preventDefault();
+        $('photo').src = url; $('photo').alt = label; $('photoName').textContent = label;
+        $('photoSave').href = url; $('photoSave').download = i.name;
+        $('photoDlg').showModal();
+      };
+    };
+  });
+  return el('div', { className: 'with-thumb' }, thumb, el('div', {}, link, info));
+}
+function row(i) {
+  const label = i.title || i.name || (i.url ? pretty(i.url) : 'Not');
+  let body = el('div');
+  if (i.type === 'file') {
+    body = fileBody(i, label);
+    if (i.text) body.lastChild.append(el('div', { className: 'text', textContent: i.text }));
+  } else if (i.type === 'link') {
+    body.append(el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer', textContent: label }));
+    if (i.title) body.append(el('div', { className: 'url', textContent: pretty(i.url) }));
+  } else if (i.title) body.append(el('strong', { textContent: i.title }));
+  if (i.text && i.type !== 'file') body.append(el('div', { className: 'text', textContent: i.text }));
+  const sel = el('select', { 'aria-label': 'Ders: ' + label, onchange() { const old = snapshot(); i.course = sel.value; if (commit()) toast('Ders değiştirildi.', old); } });
+  fillCourses(sel, i.course, [['', 'Ders seç']]);
+  const c = state.courses.find(c => c.id === i.course);
+  if (c) sel.style.setProperty('--c', c.color);
+  const check = el('input', { type: 'checkbox', checked: i.done === true, 'aria-label': 'Yapıldı: ' + label,
+    onchange() { change(() => i.done = !i.done, i.done ? 'Yapılmadı olarak işaretlendi.' : 'Yapıldı olarak işaretlendi.'); } });
+  return el('div', { className: 'item' + (i.done ? ' done' : '') }, check, body, el('div', { className: 'acts' }, sel,
+    el('button', { textContent: 'Düzenle', 'aria-label': 'Düzenle: ' + label, onclick: () => openItem(i) }),
+    el('button', { textContent: 'Sil', 'aria-label': 'Sil: ' + label, onclick() { const old = snapshot(); state.items = state.items.filter(x => x.id !== i.id); if (commit()) toast('Silindi.', old); } })));
+}
+
+function choose(list) {
+  const all = [...list], ok = all.filter(f => f.size <= MAX);
+  if (!all.length) return;
+  if (searching()) { $('search').value = ''; render(); } // ekleme kutusu aramada gizlidir
+  chosen.push(...ok); mode = 'file'; renderMode();
+  if (ok.length < all.length) toast('50 MB’tan büyük dosyalar eklenmedi: ' + all.filter(f => f.size > MAX).map(f => f.name).join(', '));
+}
+$('pick').onclick = () => $('attach').click();
+$('attach').onchange = () => { choose($('attach').files); $('attach').value = ''; };
+const hasFiles = e => e.dataTransfer?.types.includes('Files') && !document.querySelector('dialog[open]');
+addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); document.body.classList.add('dropping'); } });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dropping'); });
+addEventListener('drop', e => { document.body.classList.remove('dropping'); if (hasFiles(e)) { e.preventDefault(); choose(e.dataTransfer.files); } });
+addEventListener('paste', e => {
+  const d = e.clipboardData;
+  // Word gibi uygulamalar yazının yanında resim de kopyalar; yazı varsa yazı yapıştırılır
+  if (!d?.files.length || d.getData('text/plain') || document.querySelector('dialog[open]')) return;
+  e.preventDefault(); choose(d.files);
+});
+
+let busy = false;
+$('composer').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('input').value.trim(), target = $('target').value;
+  if (busy) return;
+  if (mode === 'file') {
+    if (!chosen.length) { toast('Önce bir dosya veya fotoğraf seç.'); return; }
+    busy = $('submit').disabled = true;
+    const batch = chosen;
+    const fresh = batch.map(f => ({ id: uid(), type: 'file', course: target === 'auto' ? detect(text + ' ' + f.name) : target,
+      title: '', url: '', text, name: f.name || 'dosya', mime: f.type, size: f.size, at: Date.now() }));
+    try {
+      await putFiles(fresh.map((i, n) => ({ id: i.id, blob: batch[n] })));
+      navigator.storage?.persist?.().catch(() => {});
+      add(fresh, () => { chosen = chosen.filter(f => !batch.includes(f)); $('input').value = ''; });
+    } catch { toast('Dosya kaydedilemedi. Tarayıcının depolama alanı dolmuş veya kapalı olabilir.'); }
+    finally { busy = $('submit').disabled = false; }
+    return;
+  }
+  if (!text) { $('input').focus(); return; }
+  const place = t => target === 'auto' ? detect(t) : target;
+  let rest = '', fresh;
+  if (mode === 'link') {
+    const r = parseLinks(text); rest = r.rest;
+    if (!r.found.length) { toast('Yazıda link bulunamadı. Not olarak eklemek için “Not”u seç.'); return; }
+    fresh = r.found.map(f => ({ id: uid(), type: 'link', course: place(f.title + ' ' + f.url), title: f.title, url: f.url, text: '', at: Date.now() }));
+  } else fresh = [{ id: uid(), type: 'note', course: place(text), title: '', url: '', text, at: Date.now() }];
+  add(fresh, () => $('input').value = rest, rest);
+};
+function add(fresh, done, rest) {
+  const old = snapshot();
+  state.items.push(...fresh);
+  if (!save()) { state = old; render(); return; }
+  done(); render();
+  const names = [...new Set(fresh.map(f => f.course))].map(id => {
+    const c = state.courses.find(c => c.id === id);
+    return `${c ? c.name : 'Dersi belli olmayanlar'}: ${fresh.filter(f => f.course === id).length}`;
+  });
+  toast('Eklendi. ' + names.join(', ') + (rest ? '. Linki olmayan satırlar kutuda kaldı.' : ''), old);
+}
+$('input').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('composer').requestSubmit(); } };
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; renderMode(); $('input').focus(); });
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('search').oninput = () => view === 'courses' ? render() : renderList();
+
+$('colors').append(...COLORS.map(([n, c]) => { const r = el('input', { type: 'radio', name: 'color', value: c, title: n, 'aria-label': n }); r.style.setProperty('--c', c); return r; }));
+function openCourse(c) {
+  editing = c ? c.id : null;
+  $('courseHeading').textContent = c ? 'Dersi düzenle' : 'Ders ekle';
+  $('cName').value = c ? c.name : ''; $('cName').setCustomValidity('');
+  $('cKeys').value = c ? c.keys.join(', ') : '';
+  $('cDelete').hidden = !c;
+  const color = c ? c.color : COLORS[state.courses.length % COLORS.length][1];
+  document.querySelectorAll('[name=color]').forEach(r => r.checked = r.value === color);
+  $('courseDlg').showModal(); $('cName').focus();
+}
+$('addCourse').onclick = () => openCourse();
+$('editCourse').onclick = () => openCourse(state.courses.find(c => c.id === view));
+$('cName').oninput = () => $('cName').setCustomValidity('');
+$('courseDlg').firstElementChild.onsubmit = e => {
+  const name = $('cName').value.trim();
+  const dup = state.courses.some(c => c.id !== editing && norm(c.name) === norm(name));
+  if (!name || dup) { e.preventDefault(); $('cName').setCustomValidity(dup ? 'Bu ders zaten var.' : 'Ders adı yaz.'); $('cName').reportValidity(); return; }
+  const old = snapshot();
+  const data = { name, keys: $('cKeys').value.split(',').map(k => k.trim()).filter(Boolean), color: document.querySelector('[name=color]:checked')?.value || COLORS[0][1] };
+  const c = state.courses.find(c => c.id === editing);
+  if (c) Object.assign(c, data); else { const n = { id: uid(), ...data }; state.courses.push(n); if (!PAGES[view]) view = 'courses'; }
+  const moved = autoFile();
+  if (commit()) toast((c ? 'Ders güncellendi.' : 'Ders eklendi.') + (moved ? ` ${moved} kayıt derse ayrıldı.` : ''), old);
+};
+$('cDelete').onclick = () => {
+  const old = snapshot();
+  state.courses = state.courses.filter(c => c.id !== editing);
+  [...state.items, ...state.events, ...state.study].forEach(i => { if (i.course === editing) i.course = ''; });
+  state.slots = state.slots.filter(s => s.course !== editing);
+  $('courseDlg').close();
+  if (commit()) toast('Ders silindi. Link ve notları “Dersi belli olmayanlar”da.', old);
+};
+function openItem(i) {
+  editing = i.id;
+  $('itemHeading').textContent = { link: 'Linki düzenle', file: 'Dosyayı düzenle', note: 'Notu düzenle' }[i.type];
+  $('iTitle').value = i.title; $('iUrl').value = i.url; $('iText').value = i.text;
+  $('iUrlRow').hidden = i.type !== 'link'; $('iUrl').setCustomValidity('');
+  $('itemDlg').showModal();
+}
+$('iUrl').oninput = () => $('iUrl').setCustomValidity('');
+$('itemDlg').firstElementChild.onsubmit = e => {
+  const i = state.items.find(x => x.id === editing);
+  if (!i) return;
+  const url = safeUrl($('iUrl').value);
+  if (i.type === 'link' && !url) { e.preventDefault(); $('iUrl').setCustomValidity('Geçerli bir link yaz.'); $('iUrl').reportValidity(); return; }
+  const old = snapshot();
+  i.title = $('iTitle').value.trim(); i.text = $('iText').value.trim();
+  if (i.type === 'link') i.url = url;
+  if (commit()) toast('Kaydedildi.', old);
+};
+
+const dataUrl = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
+async function backup() {
+  const parts = [JSON.stringify(state).slice(0, -1), ',"files":{'];
+  let n = 0, missing = 0;
+  for (const i of state.items.filter(i => i.type === 'file')) {
+    const b = await getBlob(i.id);
+    if (!b) { missing++; continue; }
+    parts.push(`${n++ ? ',' : ''}${JSON.stringify(i.id)}:${JSON.stringify(await dataUrl(b))}`);
+  }
+  return { blob: new Blob([...parts, '}}'], { type: 'application/json' }), missing };
+}
+$('export').onclick = async () => {
+  $('export').disabled = true;
+  try {
+    const { blob, missing } = await backup();
+    const a = el('a', { href: URL.createObjectURL(blob), download: `ders-linkleri-${new Date().toLocaleDateString('sv')}.json` });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    if (missing) toast(`${missing} dosya bu tarayıcıda bulunamadığı için yedeğe girmedi.`);
+  } catch { toast('Yedek alınamadı: dosyalar okunamadı.'); }
+  finally { $('export').disabled = false; }
+};
+$('import').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const f = $('file').files[0]; $('file').value = '';
+  if (!f) return;
+  let d, blobs = [];
+  try {
+    const raw = JSON.parse(await f.text());
+    d = clean(raw);
+    for (const i of d.items) {
+      const u = i.type === 'file' && raw.files?.[i.id];
+      if (typeof u === 'string' && u.startsWith('data:')) blobs.push({ id: i.id, blob: await (await fetch(u)).blob() });
+    }
+  } catch { toast('Bu dosya bir Ders Linkleri yedeği değil.'); return; }
+  try {
+    if (blobs.length) await putFiles(blobs);
+    blobs.forEach(b => urls.delete(b.id));
+    const old = snapshot();
+    // Aynı kayıtlar yedektekiyle güncellenir, diğerleri korunur
+    const merge = (a, b) => [...new Map([...a, ...b].map(x => [x.id, x])).values()];
+    // Aynı adlı ders zaten varsa ikincisi açılmaz, yedektekiler ona bağlanır
+    for (const c of d.courses) {
+      const same = state.courses.find(x => x.id !== c.id && norm(x.name) === norm(c.name));
+      if (!same || state.courses.some(x => x.id === c.id)) continue;
+      for (const x of [...d.items, ...d.events, ...d.slots, ...d.study]) if (x.course === c.id) x.course = same.id;
+      c.id = same.id;
+    }
+    // Programda aynı saate denk gelirse yedekteki geçerli olur
+    const slots = state.slots.filter(s => !d.slots.some(x => x.day === s.day && x.start < s.end && s.start < x.end));
+    state = { courses: merge(state.courses, d.courses), items: merge(state.items, d.items), events: merge(state.events, d.events), slots: merge(slots, d.slots), study: merge(state.study, d.study), hours: d.hours.length ? d.hours : state.hours, trips: Math.max(state.trips, d.trips), city: state.city || d.city, visited: [...new Set([...state.visited, ...d.visited])] };
+    if (commit()) toast(`Yedek yüklendi: ${d.courses.length} ders, ${d.items.length} kayıt.`, old);
+  } catch { toast('Yedekteki dosyalar kaydedilemedi. Depolama alanı dolmuş olabilir.'); }
+};
+addEventListener('storage', e => { if (e.key === KEY) { try { load(); render(); } catch {} } });
+
+$('previewWarn').hidden = ['file:', 'http:', 'https:'].includes(location.protocol);
+try { load(); sweep().catch(() => {}); } catch {
+  // Bozuk veriyi üzerine yazmadan önce sakla
+  try { localStorage.setItem(KEY + '-bozuk', localStorage.getItem(KEY)); } catch {}
+  toast('Kayıtlı veriler okunamadı.');
+}
+welcome();
+render();
+checkArrival();
+</script>
+</body>
+</html>
