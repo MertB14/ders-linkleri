@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ders Linkleri</title>
+<title>Demli Ders</title>
+<link rel="icon" type="image/png" sizes="512x512" href="susam-512.png"><link rel="apple-touch-icon" href="susam-180.png"><meta name="apple-mobile-web-app-title" content="Demli Ders">
 <script>/* Kayıtlı tema ilk boyamadan önce uygulanır, karanlıkta beyaz parlama olmasın */
 try{const t=(JSON.parse(localStorage.getItem('ders-linkleri-v1-gorunum'))||{}).theme,h=new Date().getHours();if(['dark','light','night'].includes(t))document.documentElement.style.colorScheme=t==='dark'||t==='night'&&(h>=19||h<7)?'dark':'light';}catch{}</script>
 <style>
@@ -115,7 +116,40 @@ button:disabled{opacity:.4;cursor:default;background:none}
 .buddy .go select{flex:1 1 170px;width:auto;min-width:0}
 .clock{font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .ink{fill:none;stroke:#4a3a33;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.arm{fill:none;stroke:#c4965a;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.arm{fill:none;stroke:var(--k-arm,#c4965a);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+/* Kedinin rengi: çizimler sarı kalır, öbür renkler bu değişkenlerle üstüne yazar (COATS) */
+:is(.head,.cat,.rider) [fill="#d6aa6c"]{fill:var(--k-fur,#d6aa6c)}
+:is(.head,.cat,.rider) [stroke="#d6aa6c"]{stroke:var(--k-fur,#d6aa6c)}
+:is(.head,.cat,.rider) [fill="#f8ead0"]{fill:var(--k-light,#f8ead0)}
+:is(.head,.cat) [fill="#efb9b4"]{fill:var(--k-ear,#efb9b4)}
+:is(.head,.cat) [stroke="#efb9b4"]{stroke:var(--k-ear,#efb9b4)}
+.head [fill="#8c3b45"]{fill:var(--k-maw,#8c3b45)}
+.head .ink{stroke:var(--k-ink,#4a3a33)}
+.head .ink.mouth{stroke:var(--k-mouth,#4a3a33)}
+.head .stripe{stroke:var(--k-dark,#a97c45);opacity:var(--k-stripe,1)}
+.head .whisk{stroke:var(--k-whisk,#fff)}
+.cat .tail,.rider .rtail{stroke:var(--k-tail,#a97c45)}
+.cat ellipse.foot{fill:var(--k-foot,#d6aa6c)}
+.cat .toe{stroke:var(--k-toe,#a97c45)}
+:is(.cat,.rider) circle.paw{fill:var(--k-paw,#c4965a)}
+.rider .limb{stroke:var(--k-arm,#c4965a)}
+/* Beyaz ayak uçları yalnızca siyah beyazda görünür */
+.tip{display:var(--k-tip,none);stroke-dasharray:20 200;stroke-dashoffset:-80}
+.arm.tip,.rider .limb.tip{stroke:var(--k-paw,#c4965a)}
+/* Açık zeminde beyaz, koyu zeminde siyah kedi seçilsin diye ince kenar ışığı */
+:is(.cat,.rider,.cat-mark,.head){filter:var(--k-glow,none)}
+[data-dark] :is(.cat,.rider,.cat-mark,.coat .head),[data-night] .ride :is(.cat,.rider){filter:var(--k-glow-dark,var(--k-glow,none))}
+.coats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.coats .coat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;margin:0;padding:6px 1px;border:2px solid var(--line);border-radius:10px;background:var(--hero);font-weight:400;text-align:center;cursor:pointer}
+.coats .coat:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.coats svg{width:64px;height:52px;overflow:visible}
+.coats span{display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:1.2}
+.coats input{width:auto;margin:0;flex:none;accent-color:var(--accent)}
+.buddy .bubble .ask{display:block;padding:0;text-align:left;font-weight:600}
+.buddy .bubble .later{padding:2px 0;font-size:14px;color:var(--muted);text-decoration:underline}
+.buddy .backup-line{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:10px}
+.buddy .backup-line button{font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.buddy .bubble+.backup-line{margin-top:-6px;font-size:14px;max-width:none}
 /* Süreli yol ve çay molası */
 .buddy .opt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;flex:1 1 100%;min-width:0;font-size:14px}
 .buddy .opt button{font-size:16px}
@@ -162,7 +196,7 @@ button:disabled{opacity:.4;cursor:default;background:none}
 @keyframes bite{0%,30%,80%,100%{transform:none}45%,65%{transform:translate(-2px,-12px)}}
 @keyframes fal1{0%,85%{opacity:1}100%{opacity:0}}
 @keyframes fal2{0%,85%{opacity:0}100%{opacity:1}}
-.cat,.head,.tap,.wave,.tail,.sip-arm,.sip-glass{transform-box:view-box}
+.cat,.head,.tap,.wave,.tail,.sip-arm,.sip-glass,.offer{transform-box:view-box}
 .sip-arm{transform-origin:142px 134px;transform:rotate(-25deg);animation:siparm 4.5s ease-in-out infinite}
 .sip-glass{transform-origin:178px 94px;animation:sipglass 4.5s ease-in-out infinite}
 .cat{transform-origin:100px 185px}
@@ -174,6 +208,7 @@ button:disabled{opacity:.4;cursor:default;background:none}
 .worried .cat{animation:tremble .3s linear infinite}
 .sleepy .head{animation:nod 3.6s ease-in-out infinite}
 .kolonya .head,.watch .head{animation:tilt 3s ease-in-out infinite}
+.offer{transform-origin:140px 134px;animation:offer 3s ease-in-out infinite}
 .wave{transform-origin:172px 80px;animation:mendil .7s ease-in-out infinite}
 .tap{animation:tap .8s ease-in-out infinite}
 .steam{animation:steam 2.4s ease-in-out infinite}
@@ -199,6 +234,7 @@ button:disabled{opacity:.4;cursor:default;background:none}
 @keyframes halay{0%,100%{transform:rotate(-4deg)}25%,75%{transform:translateY(-7px)}50%{transform:rotate(4deg)}}
 @keyframes tremble{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
 @keyframes nod{0%,100%{transform:rotate(5deg)}50%{transform:rotate(9deg) translateY(4px)}}
+@keyframes offer{0%,100%{transform:rotate(4deg)}50%{transform:translate(5px,1px) rotate(-3deg) scale(1.05)}}
 @keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
 @keyframes mendil{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
 @keyframes tap{0%,100%{transform:translate(7px,-9px)}45%,60%{transform:none}}
@@ -225,6 +261,37 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .week .lesson strong{display:block}
 .week .lesson button{font-size:14px;padding:4px 6px;margin-left:-6px;color:var(--muted)}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+/* Denemeler ve konu tekrarı */
+.xrow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;padding:8px 0;border-bottom:1px solid var(--line)}
+.xrow label{margin:0;flex:0 1 72px;min-width:56px}
+.xrow label.wide{flex:1 1 150px}
+.xrow output{flex:0 0 112px;font-size:14px;color:var(--muted);padding-bottom:9px;font-variant-numeric:tabular-nums}
+.xrow output b{display:block;color:var(--ink)}
+.xrow .err,.xerr{flex-basis:100%;margin:2px 0 0;font-size:14px;font-weight:600;color:var(--danger)}
+.xtotal{font-size:20px;font-weight:700;margin:12px 0}
+.xitem{padding:12px 0;border-bottom:1px solid var(--line)}
+.xhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-start}
+.xhead>div:first-child{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.xnet{font-size:20px;font-weight:700;white-space:nowrap}
+.xitem table{border-collapse:collapse;width:100%;max-width:520px;font-size:14px;font-variant-numeric:tabular-nums}
+.xitem th,.xitem td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.xitem th:first-child,.xitem td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+.xpick{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.xpick label{margin:0;flex:0 1 220px;min-width:0}
+.chart svg{display:block;max-width:100%;overflow:visible;font-size:12.5px;font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .zero{stroke:var(--muted);stroke-width:1}
+.chart text{fill:var(--muted)}
+.chart text.val{fill:var(--ink);font-weight:700}
+.chart .way{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{cursor:pointer;outline:none}
+.chart .pt circle{fill:var(--accent);stroke:var(--page);stroke-width:2}
+.chart .pt .hit{fill:transparent;stroke:none}
+.chart .pt:focus-visible .hit{stroke:var(--accent);stroke-width:2}
+.topic{flex-wrap:wrap;align-items:center}
+.topic>div:first-of-type{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.topic strong{display:block}
+.topic .acts{flex-wrap:wrap;margin-left:auto}
 .item a{color:var(--accent);font-weight:600;overflow-wrap:anywhere;text-underline-offset:3px}
 .item strong{overflow-wrap:anywhere}
 .url{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -269,13 +336,18 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
 .room{position:relative;display:block;line-height:0}
 .room svg{display:block;margin:0 auto;border-radius:14px;max-width:100%}
 .room.big svg{width:100%;height:auto}
-.room .away{position:absolute;left:6%;bottom:6px;max-width:60%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:600;line-height:1.35;text-align:center}
-.room.big .away{font-size:15px;bottom:14%}
+/* Ders çalışırken oda sakin: yalnızca kalem yavaşça oynar */
+.room .calm *{animation:none}
+.room .calm .steam{display:none}
+.room .calm .write{animation:write 5s ease-in-out infinite}
+@keyframes write{50%{transform:translate(-4px,1px)}}
 .r-wall{fill:light-dark(color-mix(in srgb,var(--hl) 82%,#fff),color-mix(in srgb,var(--hd) 82%,#12151a))}
 .r-dot{fill:light-dark(#fff,#fff2);opacity:.7}
 .r-floor{fill:light-dark(#e6c29a,#6b5141)}
 .r-plank{stroke:light-dark(#d3aa7e,#59432f);stroke-width:1.5;fill:none}
 /* Karanlık tema: motor ve mola sahnesi akşam olur, oda ve manzara resimleri loşlaşır */
+/* Motorlu sahnede gece ve gündüzü saat belirler, karanlık mod yalnızca parlaklığı kısar */
+svg.ride{color-scheme:light}[data-night] svg.ride{color-scheme:dark}[data-dark]:not([data-night]) svg.ride{filter:brightness(.72) saturate(.9)}
 .sky{fill:light-dark(#e3f1fb,#1d2747)}.sun{fill:light-dark(#ffe3a0,#f1e9bd)}.mooncut{fill:light-dark(transparent,#1d2747)}
 .stars{stroke:light-dark(transparent,#cfd8f5);stroke-width:2.500;stroke-linecap:round}
 .hill{fill:light-dark(#d3ead8,#263f45)}.trunk{stroke:light-dark(#a98a72,#6b584b)}.pine{fill:light-dark(#9ccfae,#3c6456)}.bush{fill:light-dark(#b4dcbb,#48705b)}
@@ -304,8 +376,35 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
 .magnets li span{font-size:28px;line-height:1.25}
 .fridge p{margin:0 0 12px;max-width:40ch}
 @media(prefers-reduced-motion:reduce){.room *{animation:none!important}.room .zzz text{opacity:1}}
+/* Türkiye haritası: gidilmeyen il sade, gidilen il pastel ve tikli */
+.trmap svg{display:block;width:100%;height:auto;margin:8px 0 10px;border-radius:14px;background:light-dark(#cbe4f4,#152636)}
+.trmap path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.trmap .lands path{fill:light-dark(#efece5,#39424d);stroke:light-dark(#9c9589,#77838f);stroke-width:.8;cursor:pointer}
+.trmap .lands path:hover{stroke:var(--ink);stroke-width:1.6}
+.trmap .lands .on{fill:light-dark(var(--f),color-mix(in srgb,var(--f) 84%,#1b2129));stroke:light-dark(#fff,#1b2129);stroke-width:1.2}
+.trmap .t0{--f:#ff9fae}.trmap .t1{--f:#ffbb6b}.trmap .t2{--f:#f5da52}.trmap .t3{--f:#8fd373}.trmap .t4{--f:#69cbe0}.trmap .t5{--f:#bc9df0}
+.trmap .over{pointer-events:none}
+.trmap .sel{fill:none;stroke:var(--ink);stroke-width:2.2}
+.trmap .tick{fill:none;stroke:#26303a;stroke-width:2}
+.trmap .way{fill:none;stroke:light-dark(#26303a,#fff);stroke-width:2;stroke-dasharray:6 5}
+.trmap .pin path{fill:#e0475b;stroke:#fff;stroke-width:1.5}
+.trmap .pin.me path{fill:#3567b0}
+.trmap .pin circle{fill:#fff}
+.trmap .pop{transform-box:fill-box;transform-origin:center;animation:ilpop .9s ease-out}
+@keyframes ilpop{0%{transform:scale(.5);opacity:.2}60%{transform:scale(1.22);opacity:1}100%{transform:none}}
+.trmap .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.trmap .pick select{flex:0 1 240px;width:auto;min-width:0}
+.trmap [role=status]{margin:8px 0;overflow-wrap:anywhere}
+.trmap .credit{font-size:12.5px;margin:10px 0 0}
+.trmap .credit a{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.trmap .pop{animation:none}}
+@media(max-height:700px) and (min-width:761px){
+  aside{padding-top:16px;padding-bottom:12px;gap:10px}
+  .tab{padding-top:6px;padding-bottom:6px;margin-bottom:2px}
+}
 @media(max-width:760px){
   #sideRoom{display:none}
+  .trmap .grow{transform:scale(1.7)}
   .fridge{padding:16px 30px 20px 14px}
   .fridge::after{right:9px;width:8px}
   .magnets{justify-content:center}
@@ -318,6 +417,12 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
   main{border-left:0;padding-top:20px}
   .side-foot button{min-height:40px}
   .search{flex-basis:100%}
+  .xrow label.wide{flex-basis:100%}
+  .xrow label{flex:1 1 60px}
+  .xrow output{order:1;flex:1 1 100%;padding:0}
+  .xrow output:empty{display:none}
+  .xrow output b{display:inline;margin-right:12px}
+  .xrow .err{order:2}
   .bars li{grid-template-columns:minmax(0,1fr)}
   .buddy{flex-wrap:wrap;justify-content:center;padding:10px 14px 14px}
   .buddy svg{width:124px;height:105px}
@@ -334,7 +439,7 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
 <body>
 <div class="app">
   <aside>
-    <p class="brand">Ders Linkleri</p>
+    <p class="brand">Demli Ders</p>
     <nav id="nav" aria-label="Menü"></nav>
     <div id="sideRoom"></div>
     <div class="side-foot">
@@ -377,7 +482,38 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
         <button type="button" id="tCancel" hidden>Vazgeç</button>
       </div>
     </form>
+    <form class="composer" id="examForm" hidden novalidate>
+      <h2 id="xHeading" style="margin-top:0"></h2>
+      <div class="fields">
+        <label>Tarih<input id="xDate" type="date" required></label>
+        <label class="wide">Denemenin adı<input id="xName" maxlength="120" autocomplete="off" placeholder="3D TYT 2"></label>
+        <label>Tür<select id="xType"></select></label>
+        <label id="xFieldRow">Alan<select id="xField"></select></label>
+        <label class="wide">Yanlışlar doğruyu götürsün mü?<select id="xRule"><option value="4">4 yanlış 1 doğruyu götürür</option><option value="3">3 yanlış 1 doğruyu götürür</option><option value="0">Götürmesin</option></select></label>
+      </div>
+      <p class="hint">Çözmediğin dersin satırını boş bırak, sayılmaz.</p>
+      <div id="xRows"></div>
+      <datalist id="xSubjects"></datalist>
+      <button type="button" id="xAdd">+ Satır ekle</button>
+      <p class="xtotal" id="xTotal" role="status"></p>
+      <p class="xerr" id="xError" role="alert" hidden></p>
+      <div class="composer-foot"><button class="primary" id="xSubmit">Kaydet</button><button type="button" id="xCancel">Vazgeç</button></div>
+    </form>
     <div id="page"></div>
+    <section id="topicSec" hidden>
+      <h2 id="topicTitle" tabindex="-1">Konu tekrarı</h2>
+      <p class="hint" style="margin:0 0 10px">Bitirdiğin konuyu ekle, 1 gün, 1 hafta ve 1 ay sonra hatırlatayım.</p>
+      <form class="composer" id="topicForm" style="margin-bottom:6px">
+        <div class="fields">
+          <label class="wide">Konu<input id="kTitle" maxlength="120" autocomplete="off" placeholder="Türev"></label>
+          <label>Ders (isteğe bağlı)<select id="kCourse"></select></label>
+          <label>Bitirdiğin gün<input id="kDate" type="date" required></label>
+          <button class="primary" id="kSubmit">Konu ekle</button>
+          <button type="button" id="kCancel" hidden>Vazgeç</button>
+        </div>
+      </form>
+      <div id="topicList"></div>
+    </section>
     <details id="slotMore" hidden><summary>Farklı saatte ders ekle (kurs, hafta sonu gibi)</summary>
     <form class="composer" id="slotForm">
       <div class="fields">
@@ -447,6 +583,7 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
   <label>Tema<select id="lTheme"><option value="">Bilgisayarla aynı</option><option value="light">Aydınlık</option><option value="dark">Karanlık</option><option value="night">Akşam kendiliğinden karanlık</option></select></label>
   <label>Yazı tipi<select id="lFont"></select></label>
   <fieldset><legend>Renk</legend><div class="colors" id="lColors"></div></fieldset>
+  <fieldset><legend>Kedinin rengi</legend><div class="coats" id="lCoats"></div></fieldset>
   <label>Karakterin adı<input id="lName" maxlength="20" autocomplete="off" placeholder="Susam"></label>
   <label class="check" style="margin-bottom:18px"><input type="checkbox" id="lBuddy">Karakteri göster</label>
   <div class="dlg-foot"><button class="primary">Tamam</button></div>
@@ -458,6 +595,12 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
 <div id="toast"role="status" hidden></div>
 
 <script>
+/* İl sınırları: © OpenStreetMap katkıda bulunanlar (ODbL), geoBoundaries (CC BY-SA 2.0). Sadeleştirildi.
+   Biçim: il|yol;il|yol (viewBox 0 0 1000 431). TR_TONES: CITIES sırasıyla komşuları ayıran renk numarası. */
+const TR_MAP='Adana|m483 362.9 5.5 1.6 15.8 9.7.7 1.3 4.3-3.5 7.5 1.7 3.2-3 .8-3.8 4.1-3.4-2.4 1.7 1.3-1-3.8.8-.7-1.3-.2 1.2-.8-.2.3-1.8 3.3-2.6 6.7.1 4.7-4.7 1 .2.4-2.2 1 1-.8-1.3 1.3-1.2.2-2.9 5.7-5 0-2.5 1.8-.8.3-1.8-1-1.3.9-3.3-1-.7-.2-2.3-5.2-1.4-3.9 2.5.1.6-1.1-.7 2-3.9-.7-2.7.9-4.1-.3-7.8 1.7-1.7 1.3-5.1 5-5 4-6.1 5.9-1.1.4-1.5-.7-1.2 1.9-7.7-2.9-2.7-1.8.3 1.7-5.3 1.1-.3.5-1.8 3.5-.9.8.9 0-4.6.7-1.2-.5-.5 1.9-2.5.3-1.8-.7.2-.1-3.1.9.9.7-1.3-.1-1.2-2.7-1.2.6-2.4 1-.9-.7-2-4.2-.3-.6-1.4-5.2 1.4.3 2.3-2.2 1.7-.2-1.3-.8.2-6.9 7.7.5 1.9 1.1.4-1.5 1.3-1.5 4-1.3.9-.9-.9-1.1 1.2-4.9 1-.7-.3 1.3-1.8-.8-.8-1.5 1.2.3 3.2-.8-1.1.1 1.8-.7.2-1.4-1.5-1.7 5.9-.9-.6-4.2 1.6-.8 1.2 1 2.4-.4 1.3 1.9 2.9-1 2.6-1.3.9-.9-.9-2.2.1.6 1.6-.7 3.7-1.8.9-.4-1.1-3.6 2.2-4.3-1-.5-.8-11.4 4.5-1.9 0-6-2.9-2.3.2-2.3 5.4 1.1 3.2-1.1 1.4.1 1.7-.9 2.1-1.6 1.1-.2 2.3-1.2.7.7 3-.5 3 2 1.4 6.1 1.2 2 1.6-.6 3.2-1.6 1.4 4.2 8.9 3.5 0 0 .9 2.2.7-.1 3.7-1.7.4 0 .7.4 1.3 1.2.4.6 2.3.7-.2-.4 3.2.8.3-1.4 2.3 1.1 1.6-2.6 1-1.1-1-1.7 2.3-.8-.9.1 1.3-1.2-.6.2 1.1-2.1-.6-.5 1.2-1.6-.2z;Adıyaman|m646.5 315.1 5.1 2.5 1-2.7 2.5.5 1.2-2.1 1.8.2.2-1 3.8.4 6-1.1 7.8-8.4 5.1-.2 5.5-1.6-2.1-1.2-.3-1.6 2.5.1 2.8-1.4-.4-1.8 2.8-.8-.5-3.5-2.5.9-.2-.9 1.2-1.4 2.9.2-.2-2.4 1-1.7-1-1 2.7-1.1 1.7-4.5 1.5-1.5 2.6-.7 1.1 0 3.3-3.6 2.1-5.4-.6-2-1.7-1.6-1.2 0-1.7 1.6-1.9-.2-3 2.9-2.3 4.5-4.5 1.1-.2-2-3.6.8 2 1.6-7.3 4.3.2-2.1-1.6-2.3-2.6.2-6-5.9-3.6-1.2-.2-2.2-2.6 1.1-1.4 4.8-1.9-1.1-3.8.9 1-1-1-.8.9-2.2-1.6.3 1.1.2-.5 1.7-1.4-.5-.3-.5 1.1-.2-1.8-2.2 1-1.7-.6-.1-2.5 4.1-1.1.5-.3 2.5-1.5-1-1.4.9-1.1 3.8 2.2 2.8-.3.8-5.6 6.3-3.3 1.9-4.6-1.2-6.1 0-.6-3.1-1.6 1.5-2.1.1.4-3.4-1.1 1.3-1.3-.8-1.7 1.1-1.5 2.3-2.5-1.1-2.7 2.5 1.5 1.1-.2 4.7.7-.2 0 .7-1.9 2.5-1.6.1.8 4.4-1.7 2.7.8 4.5 1 .7 1.3.1.6-1.6 2.9-1.3 1.2 1.4-.3 4.2 1.2 2.5 1.3-.3.5-1.9 4.7-.7 5.5 3.8 10.6-.2 1.7.6z;Afyonkarahisar|m294.5 253.5.9-3.4 1.4-.8 1-3.2 8.2-5.3 5-5-.4-1.8-1.5-1.2 0-2.2 3.9-6 0-2.5-.7-.8-2 .2 2.9-4.1-.7-3.6 2.9.3.6-.9 1.6 1.7 1.4-1.8-2.9-2.3-4.2.2-.1-1.8-2.5 0-.2-2.2-4.8-2.4.2-3.5-2.1 0-3.9-1.8-.9-1.9.2-3-3.3 2.1-7.6-1.7-2.1 1.4 1.8 1.4-.1.9-2.5.2-1.5 1.1-4.4-2.1-2.5.2-.7 2.3 2.2 2.7-.1 1.2-6.3.3-.6 3-2.6 1.5-2.1-.5-1.3-2.3-4-.1-2.2-1.5-2.1-6.7-.9-.9-2.3.6-3.5 4.4-3.1-.2-2.7 2.9.1 1.5-1.3 2.1 1.3 3.8-.3 1.4-1.7.7-6.5 9.1-2 1.1-1.5-.4-1.4 1.1.4 1.2-1 3.4-1.8 0-2.9 1.8-.3 3.2 1.5 1.5-1.8.7-3.2 5.8-.9 4.4 3.5 1 1 2.3 1.6 1 2.4-.8 1.4 1.1-1.9 4.4 1.2 1.8 3.2 1.5 2 3.5-1.1 3.1-2.7-.4-1.1 1.2.1 2.4-1.6.4-.5-1.9-1.5-.4-2.3 1.3-.9 1 .1 1.3 1.2 1.5-4.2 1.5 0 1.3-1.7 1-1.7 3.2-2 .5-2-2.3-.4.4.3 3 2.9 1.3-1.5 1.9-1.3.2.6 2.2 3.2 1.4.3 2.4 1.2.6 6-.8.5 3.1 5-1.9 1.6 0 1.2 1.1 2.3-.6 3.2-4 .1-4.2 1.8-3.8 3-.8 3.6-3.1 3.2-1.4 1.8-5.4 3-3.8 2.6.1 6.1-2.1 5.5-4.5 1.7-.3 1.5-5.1 2.3-1.8 2.9-.2 2.3-1.3 1.7-5 7.3.1.3 2.6 3.3 1.8-.8 3.3z;Ağrı|m953.8 188.1-.2-1.1 1.2-.5-.3-1.2 1-.6 3 .5 0 1 4.8-1.8 3.7 2.7 4.3-2.3 2.3 0 .6-2.1-1.3-1.9 1.6-2.2-1.2-3.4 3.3-3.6.4-2.2-1.1-2.7-1.3 1.4-6.3-.3-4.6-2.6-2.7-.4-2.2-2-7 1-1.2-1.3-4.9-.7-2.9-1.5-4.1.9-6.6-2-3.5-2.9-1.7.4-1.3 3.1-2 1.1-1.8-1.8-.7-4.8-2-3.6.7-3.8-4.9-1.3-4.8.9-20.5 1-8.4 2.5-3.8.1-3.2 2-3.1-1.4-.2 1.8-3.9 2.2-2.3-.9-.5.7.8.7-1.9 1.7 1.1 4 8.1 3.5 3.2 5.5-1 .8.2 2.4-1.5.8.4 1.8-3.3.9 2.4 3.8 2.3-.6-.5 4.3 1 3.7 3.1.2 0 1.7 2.3 1.7-1.2 2.3 2.6.6 1.5 2.5-.2 3.4.8.9-.7.8 1.7.2-1 1.7-.1 2.7 1 .4-1.3 4.4.8.3.6 2.8-.9.5 1 1.5 10.1.3 2.3-6 2.4.1-.7-1.9.8-2.3 7.5-6.5 3.5-10 2.7-1.5 3-.8 5.5.7 4.1 2.4 6.8 7.9 3.4.1 1.2-.1 6.1-7.9 3-2 3.7-1.4z;Aksaray|m401.1 234.5-.8 10.3-2.9 3.9-2.3 8.5-1.9 3.2 1.6 1.9 2.3-.8 1.1.8 1.2 4.7-.2 3.1 1.5 3.1-1.4 3.1.3 1.6 2.1-2.7 3.2 1.3 1.3 3.1 7.7-.7.4-.7-1.7-3.4 2.8-2.1 5.2-1.1 4 2.2 1.9-.6 1.7-2.4 3.3-.5 2.9.1 1.4 2.7 3.3 1.3 4.1-1.6 1.3-2.7 5.6.8 3.6-6.8 1-.7 3.3.2.5-2.5-.8-3.4 4.1-4.9-1.5-1.2-.6-2.2-1.3-.7.2-2.7-1.1-1.9.6-1.6-3.7-3.4-3.1-.4-.6-1.1-2.3-.7.1-1.7 2-1.6.4-2.4-.5-2.3-.8-.3 1.6-4-2.5-.6-.3-.8-3.8.6-4.5-3.4-1.9-5.3-3.8-1.3 2-4.3-2 .5-1.1-1.3-3.3 1.5-1.8.1-2.8 3.3-3.3-.7-.6.5.9 3.6 2.5 1.1.9 1.8-1.9 4 .6 1.9-2.2 3.5-4.7 3.5z;Amasya|m561.2 88.3-1.6 0 .7-1.9-1.6-3.2-1.5.1-.7-2.5-5.2.1-.5-.6-.5.7-.9-.4-1.9 6-1.7-.8-1.5.7-.9 3.1-3.1 1.5-8.2-3.1-3-.2-.9-.9-1.1 1.2-1.7-.8-2 1.1-1.3-.7-.3-1.5-1.5.1.5-1.3-.9-1.5-6.5-1.5-2.8-4-4.6 1-.9-2.1-3.8.2-2.9-2.8-6.7 0 1.1.9-.4 1.5-4.1 3 2.6 3.2 0 2.4-2.9 3.1-.1 2.5-1.4 1.7.5 1.6 1.3.5.8 2.6 2 1.2 5.5.8 2.4-.8 3.7.9 1.8.9-.3 2.3 6.9 1.8 1.5 1.7.1 1.8 1.7.3.5 1.1-1.5 2.4-3.4 1.6-1.2 1.7-.8 3.8-2.2 1.3 1.3 3.6 1.6 0-1.3 3-2.3 2.1 1.1 1.4 3.7-.6 4.6-4.5 9.6-3.6 1.6-4.1 3.4.1 1.4-3-.3-1.8 7.8-.3 2 1.2-.2 1.1 4.8 1.7 1.7-2.1 5.3-2 2.6-2.8.3-2.3 5.2-6.3-.1-3.8 2.6-1.9 3.4-.6-5-2.8z;Ankara|m401.1 234.5 16.5-1.7 4.7-3.5 2.2-3.5-.6-1.9 1.9-4-.9-1.8-2.5-1.1-.9-3.6.6-.5 3.3.7 2.8-3.3 1.8-.1-1.1-2.3-1.3-.7-4.1-.2-1-1.9-9.3-6.8-2.7-5.5-2.2-.6-1.1-1.3 1.2-1.3-.6-1-1.5.1.1-1-1.1.2.8-2.1-1.9-.9.5-3.1-2.4-.5-.1-2.9-1.2-.4 0-1.2-1.7-1.3 1.8.3-.6-1 .8-1-.7-.8.7-2.5-1-1.6-2.4-1.8-1.2 2.2-2.7-1 2.2-2.4-.1-1.8 1.5.7.4-1.7 1 0 .1-1.5-1 .9.1-1.1 1.6-3.9-1.8-.7-.3-1.4 2.1.6.4-3.7 3.5-1.5 1.3-3.3 1 1.7 1.3-2.5 3.2.7.4-3.5-.8-1.1-1.9-.3 1.6-.4 1.7-1.8 3.6-.4-.4-.9 1.5-.5-.3-1.5 1.1-.3.2-1.6-2.2-1.8 1.3-3.6-.4-1.1 1.8-2.5-2.4-2.1-1.8-.3-.2-1-1.7 1.7-2.3.4.3-1.6-3.2-1.1.5-1.1-1-1.1-.8.9-.5-1.1-1.6.2-2.4-1.3.1 2.2 1.5 1.7-.4 1.2-1.2-.5-2.6 1.4-3-3.8.2-2.5-1.6-.8-1.4-2.6-1 0-.2-1.6-4.4 1.4-4-5.1-2.4 1.8-2 0 0-2.8 2-1.8-1.9-.9.5-2.9-5.8-1.1-3.7-2.9-.1-1.8-1.3-1.4-4.5.4-3.6.8-.7 4-4.3-.7-.6 2.8 1.2 1.2-.5 2.2 1.7.6-.7 1.5-4.5 1.3.6-3-2.7-.4-1.3 1.6-2.1.3-.1 1.2-4.9-.3-2.2 1.1-1.2 2.1-3.2-.4-1.9 1.6.3.9 1.7.3-.6 2.2.7 1.2-1.1 2.3-3.8 2.3-1.4-.1-3 2.7-5.3-1.8-2.5 1.5-.2-.7-1.2.4-4.3 3-2.6-1.9-1.2.2-.5-.9-.3 1.3-2.6-.5.1 2.3-2-.4.1-1.5-1.6-1.5 1.8-1.5 1.4.5-.7-2.5-2.8-.4-.3 1.4-1.5.6-.9-.9-.9 1.6-1.7-.8-3.3.4-.7-1.1-6.8.2-.6 5.3.9.6-.1 2.2-6 1.1-1 2.5-1.8-.3-2.5 1.3 1.1 3.2-2 .8 1 2.4 4.3 2.2 3.2-.1 2.5-1.6 2.7 0 .7-1.1 3.8 1.6 4.1-1.1 3.8 1.2 2.6-1.1.5 3 1.9-.3 1.3-1.6 2.1 1.7 1.6-1.1 4 .9 2.9-1.9-.5 2.8 2.8-.8-.7 2.9 1.1.8.7-.4.3 2.5 2.6 3.4 3.5 0 .7.8-1.3.6.2.8 2.5-.4-1 1.6-1.5-.7-1.1 3.8-.8-.5-1.3.6-1.3 4 .8 1.5 3.1 1.9 4.1.4 1.3 2-3 2.5 1 1.2-.7.3.3 2.1 2.5.3.1-1.6 1.3 2.1-.4 1.3 1.7 1-.3 4.6-1.1 2.2 1.1 1.3-1 1.2 2 2.1-3.3 3.3 3.1 3.3-.7.2-1.3-1.6-2.3 1.3 0 1-1.9 2-3.1.4-.4 1.1 1.2 1.2 2.7 1 1.4 3.6 1 .4-.6 2.8 4.3 3.3 4.9 1.8 1.2-.5-.7-4.5.6.8.9-.2-.1-1 1.4-.1-.2 1.2 2.4.1.7 1.7 4.2-1.8.5-1.3.5.7 1.9-.4 1.6 3.6 2.1 1.2 3.7-3.4 0-2 1.7-.4 1.2 1.3 1.7 0 1.3-3.5-.2-1.5 8.8-1.7.6-1.5-.6-.6 2.6-2.1-2.2-1.6-.9.3.8-.7-.7-.6.3-1.3 2.6-1 1.5.4 1.1-1.2.8 3 1.3-.8-.7-.2 1.6-2.6 1.4-.7 3 1.4-1.6 2.6-.2 1.3 1.3 1.1 2.1-.8.7-1.6 2-1.1 1-2.3 1.1.1.1-1.5 1.2.3 1 2.6-.4 1.6-1.9.1.2 1.7-2 2.3 2.5 3.1 2.1.7 1.1 2.3 3.9.5.8-.9-1.3-1.1 2.2.7 2.5 4.2-.1 6-2.3 5.1z;Antalya|m191.5 391.8 2.7 3 .9 0 1.1 1.2.9-.6.3-.8-.3-.8 1.2-.2.4.5.7-.3 0 .7-.5.6.4 1.2.9-.5 2.5 1.4 4.6.1.9.6 1.3-.5 1.1.2-1 .1-1.4 1.2 1.3-.1.1-.7.6-.1 1 .1.4.4 0 1.2-.4 0-.1-.6-.5.9 1 .6.2.8 1.2-.4.3 1.5.5-1.1.8 0 .6-1 .8.5.5-.5.5.6 1.7-.3-1.6 1.1 1 .3.8-.4 1.9-1.6-1.5.1 1.2-.6-.1-.5.5.3 1-.9-1.2.2 1.1-.6.8.1-.5.3.2.2 1.5-.3.5-.6-.5-.7 1-.2-.2-.6 1-.6 1 .3.2.6 1.6 0 .4.6.4-.9 4-2.3.8.6 1.5.2 1.3-2.1.1.9.6-.6-.2-1.8 2.2-.9 4.3-.2 2.4 1.2 2.5 2.1 1.1-.7.2.4.7-.1.3.7-.8 1.2.4.4-.3.5.2 1.5.8-1.3.7-.2.2-.9.7-.3 0-.5.5.1.1-.6 1.3-.9 0-1.3-.9.1-.2-1.1 1.1-.2.4-.7.5.3.1-.6 1.1-.2-.1-.6-.8 0-.2-.8-.2.2.1-1.1-.4.3-.6-1.8-.5-.4.8-1.6-.6-.8 1.5-.4.4-1.1-.6-.7.8-.4-.2-.4 1.4-2-.2-.8.6.1-.1-.5.8-.4-.5-.1.1-.4 1.8-3.4-1.7-1.2 0-2.2-.3-.2 1.1-3.5-.7-1.8.7-4.8 1.1-1.6 1-.7-.6.2.1-.6.3.3 1.1-1.6 2.3-1.6 1.2-.1 1.5 1.8 1.4.8 1.6-.5.5.5 10.6-.8 3.9 1.1 7.3 1.4 1.3-.3 4.9 1.2 2.4 1.9-.1.9 4.7 1.4 4.3 2.1 3.9 2.6 1.9 1.9.7-.4 2 .8.5-.3 2 1.8-.1.5.3.3.5-.3 6.8 2.9 2.2.3 1.4 1.2-.2.9.8-.2.3-.8.8.1 2.9 2.5 2 2.5.9 1.9 1.6 1.3 2.5 5.2 3.2 3.4 0 1.7 1 1.8 2.9 1.8 2 3 1.2 0 .2.6 2.2 1.3 1.5 1.7.4-.1 2 1.1 1.4-.5 1.6-3.1-2.9-5.1 3.6-1.7.7-1.8-2.3-5.2-2.7-.5-.7-2.3 5.9-4.8-1.1-2-2.3-1.1-2.5-1.4-.6-3.5 1-2.4-1.7-1.7.7-.4-1.5-6.3-6.2-4.1-4-6.7-4.7-4.7-6.1-3.6-5-4.9-2.2-5.7.8-1.4-5-5.3-3.6-2.3-.1-2.2-2.2-.2-2.5 2.4.2 1.2-1.8.8.1 1.4-5 .4-9.2-5.9-3-3.1-3.5-.7-3.6 2.6-4.2.5-5.4 2.4-4.1-2-1 4.9-2.5 4-2.8.5-6-1.3-7.1 1.1-3-.8-2.7.7-.6-3.1-3.1-1.5-3.7.3-7.1-1.1-4 4.8-5.8 1.9-2-.2-3.5 2.2-1.9 5.8 3.6 4-5.6 4.5-2.2.8 1.6 1.3.3 6.5-1.4 6.5-2.3 2.6-1.4 5.6-9.2 9.6-1.9.9-3.1-.8-2.8 2.4-.9-.1.7 2.9-1.1.5.1 4.5z;Ardahan|m866.1 83.8.6.8-1.8 2.5 1-1.1 1.5.3-.3 2.6-.9.1-.6 1.9 1.4 0-1.1.3.4 1 2.7 1.2 1.6-1.9 2.7-.3 1.1 1.2-.6 1.1 1.2-.4 2.7 1 .5 1.6 1.1.5-.7.9 1 2.6 1 .9-.9 3.4 12.9-6.8.5-5.3 1.7-.5.6-4.3 2.3.4 3.3-4.7 3.3-1.8 3.7.4 2.8-1 7.2-7.4 4.1 1.7 2.3 2.4.2-2.2-1.3-2.1 1.4-1.6-1.3-3.6-4.2-1.8-7.1 2.1.4-.8-2.2-4.6-3.5 0 4.4-2.4 0-1.1-4-.8-2-2.6-4-1.2-2.7-5-3.5-1.9.1-1.4-1.3-.1-1.2 2.1-2.6-1.7-.2-1.4 2.2-4.8-2.4.1-.7.7-4.5-1.5-4.8 1-1.4 1.8 0 3.2-3.1 2.5.4 2.3 0 2 3.6 3.9-1 5.9-3.6 5.8-7.4 6.2 1 5.6z;Artvin|m866.1 83.8 2-4.1-1-5.6 7.4-6.2 3.6-5.8 1-5.9-3.6-3.9 0-2-3.7-.1-2.5-1.8-3.7-.1-2.3-1.7-4.1.1-1.4-1.5-4.8.3-2.3 1-4-2-7.2 6.3-1.8-2.1-4.1-.9.1-1.4-3.9.6-4.5-2.2-1.3 2.5-2.5 1.5-2.3 3.6 0-1-.9 2.1-3.6 1.1-4.9 3.3 2.1 4.9 2.4 2.2 2.1 6.3-2.8 7-3.9 2.4-1.5 4.7-3.3 2.8-1.2 2.7 1.8 1.1 2.8-1.9.7.7-1.5 1.2 2 3.1 3.4.2 3.7 3-2 1.6-2.5.6 1.2 3 .1 5.2 4.9-.8 3.3-4.1 2.3-.9 2.9-3 3.9.1 2.9 1.3.8-1.1 2.1 1.5 1.7-.2 1.1-6 .6.6.8-.9 1.4-3-.2-1.9-1.7-1.6.7-2.4 2-1.4.5-1.5 1.7.3 1.7-3.1 2.1-.7.9 1.1 2.7-.8.1.8 2.3.7 2.4-1 2.6.4.6 1.9 2.4 1.5 2.1-1z;Aydın|m158.1 312.6-2.2-3 4.1-.8 2.2-1.9.1-1.2 2.7-1.3 2.3-2.5.9-4 2.3-1 2.6.6-3.3-3.5-5-3.2-.3-8.9 4.2 1.2 1.1-1 .2-2.1-.5-.6-3.3.2-2.9-5.1-2.8-.3-1.1-1.7-2.2.3-.3-.8-5.4-1.7-2.6 2.4-3.1-1.4-.5-1.4-1.8.5.1 1.4-1.6 1.5.4 1.5-.9 0-.7 1.5-6.2-1.1-.9 1.8-4.6-1.1-2.3 4.8-2.1-2.2-3.4.4.3-1.4-1.4.2-1.2 2.7-.7-.5-1.5 1-1.8-.8-1.2 1.7-1.1-2.1-2.1-.1-2.1 1.4-1.5-.7 0-2.3-5.1 0-2.6 2.7 1.4 1.9-2.3.8.1 2-1.7 1.2.8 2.6-2.6 1.5-.8-1.5.9-.8-.7-1.8-3.2.4-2.3-3.3-.3 0-.1.2-.1.1.1.1-.2.2.1 0-.1.2.2.3.2-.1 0-.3.1.1.1.1-.2.1.2.2 0 .4-.2.1 0 .3-.2.1-.1.2.2.1-.1.1.1.1 0 .1-.1.1.1.1-.3.3.1 0 0 .3-.1 0 .1.1-.1.3-.3.1.1-.1-.2-.1.1.2-.1 0-.2 0 0-.2-.1 0 .1.2-.1.1-.1.1-.2-.1.1.4 0 .5-.1.3-.2 0-.1.1.2.2 0 .3.2.1 0 .4.1-.1.3.1.3 0 .2.1.4.5.1.4-.2 1.3-.4 1.9-.3.9-.1.1.1 0-.1.2-.7 1.1-.4.4-.2.1-.1-.1-.6.6-.4.3-.2-.1-.2 0-.1.2-.1-.1 0 .2-.2 0-.2 0-.6.3-.5 0-.4.2-.4.3-1.2.2-.6.4-.3 0-.3.1-.3.1-.7-.2-.3 0-.1 0-.2 0-.3-.2-.2.2-.7.2 0-.1-.2-.1.1 0-.1-.1-.4 0 0-.2-.3-.1-.3.1.1.2-.3-.1-.2.2-.1-.1 0 .2-.1.2-.1.6-.3.1 0 .1.2 0-.1.1.1 0 0 .2-.3.1 0 .1.2.3.3-.1.3.1-.3.3.2 0 0 .2.4-.1.2-.2 0 .2.2-.1.9.5.4 0 0 .1.9 0 .2 0 0 .1.2 0 .1-.1.2.1.3 0 .5.3 0 .2.4 0 .1 0 .6.1.4.5-.2-.4.1 0 .3.3.1-.1.1.3 0-.1.1 0 0 .2.1-.2.1 0 .3.3.6 0 .4.3.2.2.2.1 0 .2.5-.4.3.1.1.1.4-.1-.2.4.2.1 0 .3.1 0 .1.3.3.1.2.4.1.1.4.2 0 .1-.2-.1-.3.1.2 0 0 .2-.2 0-.1 0-.1-.3 0 .1.2.6-.2-.1 0 .1-.1-.1-.2.1-.3-.1-.2.1-.1.1.5.5 0 .1.1.1-.5-.1 0 .2-.3-.1 0 .2-.1-.2-.1.2-.2-.1.1.2-.1 0 .1.1-.2.1 0 .1-.2.2-.4.4.3-.2-.1.2.2-.1.1.2-.1-.4.2-.1.1-.1.2 0 0 .1-.1.1.4 0 .1.1-.1.1-.1-.1 0 .1-.1.2.2.1.2-.1.2.2 0 .2.2 0-.2.1-.1-.1-.3 0 0 .1.3 0-.2.2.2 0 0 .1-.1 0 0 .5.4.1-.1.4-.1.3.3.1-.4.4 0 .4.1.2.5.2.2.2.2 0 .2-.2.2.2 0 .1-.4.3.1 0 0 .1.2.1.1.3-.3.5.1.6-.2.1.1 0 0 .1-.2 0 .1.1.1.4-.1.6 0 .7-.1.4.2.2 0 .2-.1 0 0 .1.2.1 0 .1.2.1.1.1-.1.3-.3 0-.1.1-.3-.1-.1.2-.1 0 0 .3.2-.1.2.2 0 .1-.1 0 0 .1-.2.1 0 .1 0 .1-.2.3.1.1 0 .1.1 0-.4.3 0 .1.2.2-.2.1 0 .1-.1.2 0 .1-.5.3-.1.2.4 0-.1.1.1 0 .2.1.1-.1-.1-.1.3-.2 0 .2.6-.1-.1.3-.3.1.2.2.4 0 .5-.3-.1.2 0 .2-.1.1.3 0 0 .3.7.1.2 0 0-.1.1.1.1 0 .1.1.1.1.1 0-.2-.1.1-.1.1.1 0-.2 0-.2.1.1 0-.1-.1 0 0-.1.1-.1.2.1 0-.2.4-.2 0-.3.3-.2.3 0 0 .2.4.2.2-.1.1 0 .3-.1.1.1-.2 0 .1.2-.1 0 .4.5.1-.3.1.1.1.2.1-.2.1.1 0 .1.2-.1.2 0 0-.1.1 0 0-.1.1-.2-.3-.3.1-.1-.3-.1-.2-.3 0-.4-.1-.1.1 0 .1-.2.1 0 .3 0 0-.1-.1-.2 0-.1.1-.1.2.2.2.1 0 .1-.2 0 .2.2.1-.2.1 0 0 .1-.1 0 .1.1.3 0 .6-.2.1-.4.2-.2-.1-.5.1-.2.2-.4.2-.2.2-.2.7-.4.2.1.2-.2.1.1 0-.1.1-.1.6-.2.2.1.2.2.5.8 0 .8.1.4-.1.1-.3-.1-.3.1-.1-.2-.2 0-.1.1 0 .3-.3.5-.2.2-.6.1-.2.4-.2.2 0 .1 4.7-1.9.8-1.2 0-1.7-2.3-2.9.9-2 1.5-.2 1.2-2.5 3.4 1.2 2.3-2.2.2 3.4 2 1 3.1-2 2.3.7-.4 2 2.9 2.2 1.1-1.9 2.4-.3.7-1.4 1.9.3 0 1.3 1.2 1.2 4-1.3 3.2 1.9 2.9-1.3-.2-1.2 1.9 1.4.1-1 2-.8-.5-2.4 1.5-.5.3-4.2 1.6 1.7-.4 4.2 2.7-1.3 2.1 1.1 4.4.2 2.5 2.8 4.1-.2z;Balıkesir|m95.5 187.5 1.3-1.8 2.4-.6 4.8 4 4.3 1.2 5.1-2.2 1.1 2.7 1.7.9 2.2-1.7 2.1-.4 1.4-1.6 1.1 1.8.5 5.5 6.6 3.7 1.1 4.7 2.6 1.4.6 1.5 2 .7 6.2-.9 2.5-2.6 3.8-.9 7.1.3 1-2.6 2.1.3 1.1-1.7-1.9-3.5.5-2.1 1.9-.7 4.9.3 4.8-3.8 1-1.7 1-.1 0-2.1 3.1-.5 0-3.4-1.5-2.1.1-1.6 1.5-1.5 0-1.4 1.7-.5.6-2.1-.5.2.4-1.1-2.8-.8-3.9.7-3.6-.8-.2-.9-.6.2.4-.5-1.6-.8 1.1-2.7-2.7.3.3-4.7-.7.8-2.5-1.7-7.4 1.5-2-1.6-.2-2.1-1.7-.3-.8-3.1-3.8.2-4.9-4.8-.7-2.6-2.5-1.7-.7-5.3-4-4.9.9-2.5-1.2-3 .1-2.2 3.4.5-.6-3.8 1-1.5-.2-4.1-6.1 1.1-5.2 2-3.3-2.6 5.6-3.3 1.4-2.7-8.3-2.4-4-.2-.5.9-.4-1.3-1.2-.1-.4.7-.4-.6-2.8 1.6.2 1.9 3.3 1.5-.3 1.3 2.1 1.6.5 1.5 1.3-1.1 3 1.9-6.1 4.4-4.4-.1-2.2-1.3-6 1.6-.5 2.6-3.2 2.8-3.4 5.9 3.9-.4 2.5.8-1.2 6.1-1.7 2.9 1.6 1.2 2-.3 1.7 3.4-3.1 3.7-.7 5.7-1.2 2.2-2.1-.5-1.5.9-.5 2.3-3 2.2-5.8-.4-4.7-4.2-8.4-2.6-8.5 1.9-5.5 3.6-1.3 2.7.3 7.3.3-.2.3-.2.6.1.5.1.3 0 .3-.3.8-.1.5-.4.7.1.1.1 0-.1.1 0 .7.2.7-.5.5.1.9 0 .3.2.7-.1.3.1.7.6.2-.3.5-.3.7.1.4-1.1.1-.2.3-.1.1.1.3.2.4-.2.6.1.7 0 1.1.9.5 1 0 .3-.1.2-.4.2-.2.3.2.3-.2-.2.1.8-.5 1.4.1.6-.1.3-.1.4-.3.1.2-.2-.2.1 0 .1-.4.2-1.7.4-.5 0-.4-.2-.4 0 0 .5-.2.2-.1.7.2.1.1.3 0 .4-.2.3-.1 0-.1.3-.2-.1-.1.2-.3 0-.2.3-.2-.2-.1.1-.1-.1-.1.1-.2-.1-.2 0-.1-.1 0-.2-.1-.2-.3.4-.3-.1-.2.2 0 .3.1.3 0 .1.2.1 0 .1-.1.8 0 .2.2 0 .1-.2 0 .2.1.3-.1 0-.1.5-.1-.1-.2.2-.2.2-.2 0-.2.6-.6.6-.5 0-.7.6-.2 0-.1.2-.4-.1-.1-.1-.1.2.1.1-.2.2-.2.1 0 .1-.5.3-.3.3-.3-.1-.1.1-.3-.1.1.3-.2.3-.1.3-.3.6-.1.4-.1 0-.1 0 0 .1-.5 0-.7.6.1.2-.2.1.1.4.1-.1.1-.1.1 0 .3.7-.1.4-.3-.1-.3-.2 0-.3-.2.2-.1-.1 0-.1.3-.3-.1-.2-.2 0-.1-.2-.1 0-.2.3-.4.1-.2 0 0-.3-.2.1 0-.1.2-.3 0-.2.4.2.1-.4.2 0 0 .1.2.2.2-.1-.2-.4.3-.5-.2 0-.1-.4-.5.3-.3.4-.3-.1-.2.2-.2.4.2.4-.2.2-.1.7-.5.2 0 .3-.1.2 0 .2 1.2 0 .2.1 0 .2.1.1 1.9 0 1.5.1.9.5.7 1.2 0 .5-.2.2 0 .1.1 0 .2.3 0 1-.1.1-.3-.9-.1 0 .1.3.2.6 1.5 1.8.2.5 0 .2.1.2 0-.1 3.2-4.4 2.5-.2 2.7-3.7 2.4 0 1.1 1.2.9-1.2-.3-1.1 2.9-1 2-2.7 4-.9 1.8.7.3 1.8 5.4-2.8 1.1.5 1.4-.7zm8.4-84.5-.7-.9-1.2 1 .1 2.4 2.4 2 3-.3 5.7-3.5-3.6-1.9-1.6.3-.4-.8zm-47.4 85-.6.4-.5-1.5 2 .3.4-1-1.2.4-1.6-.8-.9.6 1 .5.3 1.5-.8.3.8 1.7 3.5-.4-.4-.7-1 .3zm50.5-75.4-.1-.8-1.2.1.5 1.9-1.3-.1-.2 1.3 4.5 1.1-.1-1.4-.7 1-.9-1.1.9-1.6zm-6.5 1.9 2-1.2-.6-.9 1.5-1.3-1.9-1.1-2 2.9z;Bartın|m377.9 41.1-.1-1.5 1.8-2 .6-4.7 1-1-1.2-1.7-3.8 1-2.8-1.4 0-1.7-1-1.4.5-.7-1.6-1.8.6-1.2-2.2 0-2 1.2-5 .2-.4 1.1-3.7.6-.8 1.4-2.8 1.3-.7 1.5-1.6-.8-2.3 1.8-3 .2-3.1 2.2.8.2-.8 0 .2 1-2.8 1.9-1 2.1-3 1.3 3.1 2.9.7 2 2.7-1.6.8 4.5 2.7 3.1-.8 1 1.1 1.7-.6 4.3 1 .8 8.3 0 .8-3.5 5.7 2.3 4.7 0 .8-.8-.1-2.3-2.6-5.5.7-.9-.8-1.3 2.8-2.7 1.4.4.6 1.2 3.5-.5-1.6-2.8 3.1-.1z;Batman|m816 246.4-.6 1.4-1.1-.2-2.1 1.1-1.5 2.2-1.3.4 0 2.5-1.1.6-1.1 2.9-1.1.3.6 1.7-.6 3 1.4.7 1.2 2.4-.9 7.7-1.6 1.2-1.5 3.7.4 1-1.7 1.1-5.8-.2.2 1.6 1.6 1.7-3 8.2 1.3 1.2.8-.6-.5 1.4 1.5-.5.8.9-1 2.2 4.4 12.9 3 3 1.8.2 1.3-1.1 3.6-.2 2.5.9 6.5-.3 2.2-1.6 1.8.1.8-2 3.3-3.1.4-1.8 1.5.9 2.2-4.4 2.3 1 1.9-.2.2-1.6.4-1.2-2.4-.1 0-1.2-2.8.4-.2 1.3-1-1.4-1.1.1-.5-1.1 1.9-5.8-2.4-3.1-2.6.4-.8-.6-3.5 1.2-4.2-2.3-4-4.1 0-1 3.7-1.9 2.4-2.5 2.6 1.7.8-3.1 3.2-1.5-.1-1.8 1.8-3.1-.6-4.6 1.5-2.7-1.1-2 .1-2.1-2.7-1.6 1.1-5.8 1.7-.9-.2-1.2 1.5-.6-.1-.8-6.7-1.8-2.2-2-1.5 2.8z;Bayburt|m750.8 109.8-1.8 2.6-5.5.8-2.1.9-1.7 2.1-4.4 9.2 2.4 2 .2 3.9-.9 1.6-8.9 6.4 1.4 6.3 5.9 4.7 5.8-7 7.4-3.1 2.7.5.2 1.9 1.2 1.2 8.3-.2 2.6-1 4 1.4 2.5-.2 1.5-1.4.7-2.3 6.7-1.8 1-1.9 2.2-.8-2.3-2.4 1.4-.9 0-1.6-2.8.9-2.9-3.1-2.1.5-2.2-1.3 1.9-1.9-2.8-4.1 1.1-.8 3.8 1.3 1.4-1.4-1.5-1.9-1.9.2 1.3-5.8 1.6-1.7-1.1-2.8-3 2.5-2.1-.7-3.4 1-2.1-.5-4.7.5-1.2-.4-.6-2.6-1.9.6-1.2-1.2-2.9 2z;Bilecik|m263.8 134.6-1.8-.3.7-1.8-1.7-1.3.2-1.6-1.3-2.9-3.9-.6-2-2.4.1-3.4-1.7.1-.3-.8-10.1 1.9-1.2 1.9-3.4-1.7-4.1-6.4-1.7 2.5-1.4-.6-1.5-3-.3-1.8.8-1-1.3-2.3-3.2 1.4-.3 2-2.5 2.3 1.8 1.3 0 2-4.5 3.1 2.8 2.7-1.2 5.7-2.7 3.6-2.6 1.6-.3 4.3 1.7 6.5-.7 1 3 3.6-2.6 2-.3 1.1 1 1.2.8 2.7-2.2 2.5-.2 2.6 3.5 2.7 4.3.4 3.7 2.5 4 .1-2.2-3.4 1.4-4.3 4.3-4 2.9-1.2 3.4-.3 3.8 1.5 0-1.1 1.3-.7-1.5-2.3 0-3.4 1.4 1.1 1.8-.2.6-1.4-1.2-1.1 1-.4 1.2-2.7-.2.8 3.6.1 4.5-6.1-.2-1.3 1.8-.1z;Bingöl|m742.1 205.4.9.8 3.7-.4 1.6-2 1.6-.2.9-1.6 6.2-2.6 2.6.7 1.4 2.1.1 1.2-3.2 2.9-1.4 3.5.3 1.1-2 3 1.7 2.5.5 2.8 2.1 1.9-1.5.3 0 1.5 3.2.7 1.7 1.9.2 1.8-2.4 2.2-3 0-1 2.2-2.1 1.9-4 1.7 1 2.2 6.3 4.4 1.6 3.7 1.5 1.2.6-.8 2.6 0 .6-.8-.6-2.1 4.5-3.2-.2-1.2 1-1.3 2.1.3 5.4 3.4 3.5-2.5 5 0 2.2 2.6 9.8-7.2 7.1-3 2-3.4-2-1-1.2-2 .3-7.8 2.9-2.7.6-2.3 2-1.7 1.9-.3-.8-2.1.9-1.2-.6-1.9-1.5-.8-.4-1.7-1.4-1.3-.7-3.6-2.3-.8.4-7.1 1.4-1.9.8-1-.8-1.7-2-1.3-1.5-.1-.3 1-1.7-.5-.5-1.8-2.5-1.4-1 .3-.1.9-3.7 0-5.6 2-3.6.3-.9.9-3.4-.9-.8-1.4-3-.6.9-.8-.1-2.2 1-.1 1.3-1.9-4.6-.2-5 1.3-1.6-1.4-.7-2.2-6.3 4.7.5 3.2-2.8 5.2-4.2 1.4-2.1 3-3.7-1.4-1.1.8.4 2.7-1.9 2-.6 2.1-1.9 1.2.4 4.5z;Bitlis|m884.5 214.9-1.8 2.1-1.3-.7-1.1 1.1-1.1-.3-.4 1.1-1.1-1.6-3.1.6-2.4-2.1-1.8-.2-2.3 2.1-2.5-1.5-1.9 1.3.2 1.1-1.7 1.7-4.8.7-.2 2.1-2.4.6-.4 3-1.2.8.4 1.4 1.1-.4-.1 1.8-4 2.5.1 2.5-5.6 1.8 1.2 4.3-2.3 1.9-3.5-3.7-3.5 0-3.6-1.5-5 .3-.4.8-4.2 1-1.3 2.4 2.2 2 6.7 1.8.1.8-1.5.6.2 1.2-1.7.9-1.1 5.8 2.7 1.6-.1 2.1 1.1 2 1.2 1.6 5.3.5 2 2.2 5.5 1.2 2 1.8.3-.7 3.3-.3 3.9-2.9 6.7-1.1-.5 3.5 2.7 4.1 2.2.6 3.1-1.2-.8 2.6.8 1.3 3-.1-.4.9 2.5 2.4-.3 1.4.9 1.2 2.4.8 1-.9 2.4.1 1.9-.8.2-1.5 1.5-.9.4-3.8-1.4-1.5.4-2.3 1.6-2.4 1.5-.6.4-1.7-1.8-2.8-1.8-.7-.4-3 2.7-1 3.1.6.8-.7.2-1.7-2.1-7.5 6.5-5.2 7.6-12.4 5.6-3.3 2.5-3.1.8-4.4-2-1.3-3.9-.3-2.5-5.4-1.8-1.2-2.4-.1-2.3 6-10.1-.3z;Bolu|m363.4 96.2-1.3-1.3 1.4-3.2-1.2-.8-1.9-1.4-1.1-2.3-4.9 1.8-4.5-.9-.3-.8 4-3.7-.1-1.8-2.6.9-.3-1.2 1.4-2.7-2.3-1.2-4.7-.3-3.4-1.2-.7 1.2-2 .1-.3 1.2-1.5.2-5.3-2.5-1.9.7-.9 1.5-3.8.3-3.7 3.1-1.7-1.8-5.1 2.2-.6 2.8-5.4 3.4.6 3.9-6.7 2.7-1.5 6.1-1.6 1.5-2.7 1.3-2.8-1-1.1 1.4-1.1 0-5.8-2.1-6.4 1.9-1.5-.4 0-1.3-1.1-.6-2.5 4.1.1 1.6.8-.1-.8.6.5 1.9-.9 1.8-2.2-.4-7 1.2-2.5-.6-1.5 1.5-2.1-.1 1.2 1.6-.5 5.5-.9 1.5 2.3 1.4-.1.6-1.8 0-.3 1.2 1.1 1.5 1.3 2.9-.2 1.6 1.7 1.3-.7 1.8 1.8.3.9-1.3 1.8 2 5.4 1 .8 2.9 2-.8-1.1-3.2 2.5-1.3 1.8.3 1-2.5 6-1.1.1-2.2-.9-.6.6-5.3 6.8-.2.7 1.1 3.3-.4 1.7.8.9-1.6.9.9 1.5-.6.3-1.4 2.8.4.7 2.5-1.4-.5-1.8 1.5 1.6 1.5-.1 1.5 2 .4-.1-2.3 2.6.5.3-1.3.5.9 1.2-.2 2.6 1.9 4.3-3 1.2-.4.2.7 2.5-1.5 5.3 1.8 3-2.7 1.4.1 3.8-2.3 1.1-2.3-.7-1.2.6-2.2-1.7-.3-.3-.9 1.9-1.6 3.2.4 1.2-2.1 2.2-1.1 4.9.3.1-1.2 2.1-.3 1.3-1.6 2.7.4-.6 3 4.5-1.3.7-1.5-1.7-.6.5-2.2-1.2-1.2.6-2.8 4.3.7.7-4z;Burdur|m224.3 293.2-4 6.2-2.8-.6-.9-1.4-2.7-.1-.6 4.1 2.4 2.1-1 1-4.5-1.7-.5.8-3.7.9-1.9 1.5 3.3 1.1.9 1.9-.1.8-4.3 1.5 3.1 4.3 1.6-.5 1.6.7-.2 5.6-1.4 1.5-.6 2.6-2.9-.1-4.2 6.4.4 2.2-1.1 8.2-2.4-1.8-.9 3.6.3 1.6 1 .5-2.4 3.7-.8 3.8 2.1 1.7.6 2 2.1.9 1.6-2.2 3.3-1.6 1.3-4.8 2.1-2.1 3.4-1.3 4.2 1.4 2.2-.8 5.6-4.5-3.6-4 1.9-5.8 3.5-2.2 2 .2 5.8-1.9 4-4.8 7.1 1.1 3.7-.3 3.1 1.5.6 3.1 2.7-.7 3 .8 7.1-1.1 6 1.3 2.8-.5 2.5-4 1-4.9-.2-1.8-2.4-2.2-1.2.1-5.4-16.1-4.4.2-4-2.4-3.8.9-2.9-2.6-.1-4.1-3-3.4-2.8.6-.2 1.8-3.4 1.4-3.4.3-5.1-1-2.3.6-1.2-1.1-1.6 0z;Bursa|m177.9 172.4 2.3-.9 5.9 1.2 2.1-.4 2.6-6.1 2-1.6-1.1-2.3 2.5-.9 0-1.3 1.5.5 3.1-1.2 1.1-2.2 2.5-.8 1.9-2.2 13 .3-1-1.2.3-1.1 2.6-2-3-3.6.7-1-1.7-6.5.3-4.3 2.6-1.6 2.7-3.6 1.2-5.7-2.8-2.7 4.5-3.1 0-2-1.8-1.3 2.5-2.3.3-2-.5-2.9-9.8-2.7-4.1 4.6-3.4.3-.4 1-2.8.1-.8-2.6-1.3 0-.6 1.5-5.1-1.9-1.6 3-3-.8-1.5 1.1-3.2-1.5-.9-2.2-2.5.5-.8-.5-1.2.9-1.5-1.2-1.9 6.2.8 1.1 3.7-.5 3.8 3.5-3.9.5-1.2 3.5-4.2.6-2.6 0-2.5-1.8-4.2-.8-6.2 1.3-1 1-7.5-2.4-17.1-.1.2 4.1-1 1.5.6 3.8-3.4-.5-.1 2.2 1.2 3-.9 2.5 4 4.9.7 5.3 2.5 1.7.7 2.6 4.9 4.8 3.8-.2.8 3.1 1.7.3.2 2.1 2 1.6 7.4-1.5 2.5 1.7.7-.8-.3 4.7 2.7-.3-1.1 2.7 1.6.8-.4.5.6-.2.2.9 3.6.8 3.9-.7 2.8.8-.4 1.1zm-24.3-60.6.8-.4-.3-2.1.9-1.1-1.8 0z;Çanakkale|m101.5 125.6-1.6-.4-2.8-1.1-4-2.1-1.6-1.1-.7-.9.1-.1-.1 0-.1-.1-.1-.7.1 0-.1-.1.1-.1.1.2 0-.1.3-.4.4 0 .6-.1-.3-.2-.2-.2.3-.2-.2-.2-.1 0-.2-.1-.1-1-.2-.5-.2-.2-.2 0-.1-.3-.3-.1-.1-.2-.1 0 0-.2-.1.1-.1-.2-.1 0 0-.2-.1-.1-.1-.2.1-.2-.2-.1-.5.2-.2.2 0 .3-.4.2-.1.2-.3 0-.3.2-.3 0-.6.4 0 .1-.2-.1-.4.2-.5.2-.1.2.1.1-.2.3-.9 0-.9-.6 0 .1-.3-.2-.5-.5-.3.1.1 0-.1.1-.2.1-.2-.1 0-.1-.3.2 0-.2-.1.1-.5-.1-.1.1-.1-.1 0 .1-.1.2-.6.2-.3.1-.3-.1-.1.1-.2 0 0 .2-.2.1-.1.1-.3 0 0 .4-.3.2-.6-.2 0 .1.3.2 0 .2-.1.1.1 0-.2.4-.4.3 0 .1-.5-.3-.2 0-.1.1.3-.1.4.3-.1.2-.4.3-.1.5-.4.2-.5 0-.1 0-.2-.1-.1.2-.4 0-.5.2-.1-.1-.1.1-.1-.1-.1.2-.4 0-.1-.1-.4 0-.3.2-.1-.2-.2.1-.1.1-.4-.1-.4-.2-.3 0-.5-.3-.8-.9-.3.1-.1-.1-.6.4 0 .1-.5.1-.4-.1-.1.1 0-.1-.4.1-.6-.2-.6 0-.2-.1-.3.2-.4-.1-.2.2-.2.1-2-.7-.7.2-.4-.1-.3.1-.8.8-.1.1-.3.1-.2.2-.2-.1.1.1-.2.1 0 .2-.2-.1-.1.1-.1.3-.5.4-.6.3-.1.2.2.5-.1.1.1 0-.1.1-.1.1-.2.1-.1-.1 0 .1-.2.1-.4.5-.4.2-.2.3-.4.2-.3.6-.4.2-.2.7-.3.1-.2.5-.4.2-.5.8-1.1-.1-.6.2-.3.2-.2.3 0 .2.3-.1-.2.2-.2.2-.3.2 0 .2.1 0 0 .2-.5.2-.2.7-.2.1 0 .5-.3.1 0 .2-.3.2-.3.6-.5 0 0 .2-1.1.4-.5.5-.5-.1-.4.4-.6-.2-.3.3-.3.1-.4-.2-.3.1-.7-.4-.7.3.3.2 0 .3-.1.1.1.2-.1.4 0 .1-.2 0 .1.6 0 .3.2.2.1.3-.2.2 0-.1-.1.1-.2.1.1 0-.2.1 0 .4.5.9.1.8-.5.5-.2.4-.5.1-.4-.1-.1.1-.3-.1-.3.4-.2.4.2.6-.4.5.1.3-.2.3 0 .6-.3.5-.1.2-.5.3 0 .5-.2.4-.3.2-.1.3-.3.3-.5 0-.6.2-.7.6-.3 0-.6.3-.2 0-.1 0 .1-.1-.3 0-.5.2-.3-.1-.3.1-.6-.3-1.4-.4-.2.3-.4.3-.2.4-.2.3-.4 1.4-.3.5 0 .9-.1.1-.2 0 .2.1-.1.1 0 .1-.1 0 .2.1 0 .1-.3.9-.1.4-.3.3 0 .4.4.5.1.3 0 .4 0 .4-.2.3-.1 0 .1.2-.2.2 0 .1-.1.1.1 0-.1.1-.2-.1-.1.2 0 .4.1.1 0 .2-.2.4 0 .5-.2.1-.2 0 1.1.8.4.6 0 .1 0 .6-.4.4.1.1-.2.5.1.4 0 1.1-.3.5-.3.3-.1-.1 0 .2-.2.1.3.4-.1.2.1.2.4.7 0 .4.4.7-.1.4.2 1.5.2.6-.2.5.1.9-.2.2-.1 1-.4.7 0 .4-.6 1.2-1.2 1-.4.3-.2.2-.1 1.1-.2.2 0 .1-.1 0 0-.2-.1.2.2.2-.3.9 0 .3-.2.6.1.3-.5.5.2.3 0 .3-.7.6 0 .4-.3.5-.1.8.2.2-.1-.2.1 0 .2.3.5.4.3 0 1 .3.6.5.4-.1.4.2.5-.1.2-.2.2-.1.4.1.3-.1.7 0 .4-.1.4-.1.1.1.5 0 .4-.6.5-.3.4 0 .3.3 0 .2.3.2.2-.3.2-.1 0-.3.2-.1.1-.2.4-.1.1-.2.6 0 .7-.2.2.1 1 .1.6.2 1.3-.5.3.1.2.2.2 0 .3.2 0-.5.2-.4.2-.2.8 0 .8-.4.5.1.3-.4.5-.2.4-.4.3-.1.4 0 .3-.2.5 0 .4-.3.6-.2.9.1.8-.3.8-.1.5.2.5-.4 1.2-.3.3 0 .4-.3.4-.1 0 .1.1 0 .2 0 0 .1 1.3-.8.7 0 .6.2-.3-7.3 1.3-2.7 5.5-3.6 8.5-1.9 8.4 2.6 4.7 4.2 5.8.4 3-2.2.5-2.3 1.5-.9 2.1.5 1.2-2.2.7-5.7 3.1-3.7-1.7-3.4-2 .3-1.6-1.2 1.7-2.9 1.2-6.1-2.5-.8-3.9.4 3.4-5.9 3.2-2.8zm-40.8-22.5.9-.1 1.5-.8 1.8.1.9 1.2-.2-.2.8 2.3 0 1.5-2 1.7-1.3.7-1.2-.1-.2-.2.1-.5-1.5 1.3-.7 1.8-.5.3-3.6-.1-1.9.8-1.3 1-.7.1-3 2.2-1.8.3-2.3 2-.7.1-.4.6-1.2.6-.2.5-1.3.8-.3.6-.5 0-.1-.3-.5.1-.8 1-1.6.3-2.5 2 1 0 .5.5.1.6-1 .7 1.7 1.2.9 1.2 0 2.5-.6.8.2.1 0 .6-1.8 2.5-1.3 3.4-2.3 3.4.5.7.8.1.8-.8.8.2.5-.7 3.4-1.7.8-1 1-.6.8-1.1 1.7-1.1-1-2.6-.1-1.4.8 0 1.2-.9 1.3-.3.2-.5 1.2-.5 1.5-1.2.7-1 0-.5 1-.9 1.9-.6.9-.5.4-.8.9-.2 2.1-2.8-.3-1.3.6-.4.1-.8.9-.5.9.4.4-.4-.1-.5 1-.2-.3-2.1 1-.3 1.4-1.4 5.8-2.2 2.8-1.8.3-7.1 1.1.3 2.3-2.6 1.8-.3 1.8-4.1-4.5-1.1-5.3 1.3-.9 1.2-1.9-.1-.8 1-4.2.3 0 1.4 1.4.1-.8.8.8.8zm-51 30.2-3.4 2.2-.3 1.9 2.1.6 1.7 1.6 12.1-2.2 2.1-1.5-.1-1-1.3 1.3-1.1-.4.5-4.4-1.4-.7-.1-.9-2.5.3-2.9 1.6-2.5-.1zm17.2 23.1-5.6 0 4.7 3.4 1.5-.9z;Çankırı|m417.7 126.1 1.7-2.4 4.1.8 2.2-1 .5 3.6 7.1.8.7.9.3-1.2 1.8-1.3 3.6-.2 1.9-2.1 0-1.9 1.3-2.4 1.6-.3-.1-1.9-.7.1-.7-1.9-2.7.5 2.4-5.2-.6-2.4-1.2-.3-.6-1.7 1.9-2 .5-1.9-.9-1.9-2.8-2.4.1-2.9 1.2-2.3-.3-2.1-4.3-.2-.1-1.4-3-.8-2.2 1.2-2.3-.1-2.7-2.7.7-1.8-2.1-1.9.8-1.8-.5-.7 1.2-.1 1.3-3.7 1.6-1.1-.1-2.1-.9-.5-2.9.3-7.5 4.1-5.4-.3-.1-1.2-1.7-.7-1.4 1.6-2.4.3.4 1.7-.7 1-4 .5-1.1-.8.6-.9-1.5-2.1-5.5-2.3-3.5 1.1-2.5-.5-1.7 1.9.6 2.8-8.3 2.9-3-1.1-2.5.8-1.8 5-9.2 3.4 1.2.8-1.4 3.2 1.3 1.3 4.5-.4 1.3 1.4.1 1.8 3.7 2.9 5.8 1.1-.5 2.9 1.9.9-2 1.8 0 2.8 2 0 2.4-1.8 4 5.1 4.4-1.4.2 1.6 1 0 1.4 2.6 1.6.8-.2 2.5 3 3.8 2.6-1.4 1.2.5.4-1.2-1.5-1.7-.1-2.2 2.4 1.3 1.6-.2.5 1.1.8-.9 1 1.1-.5 1.1 3.2 1.1-.3 1.6 2.3-.4 1.7-1.7.2 1 1.8.3z;Çorum|m491.7 74.3-8.1-1.4 3.1-3.1-1.1-1.5-.2-2-1.3 0-.3-1.8-2.5-2.2-1.7 3.6-3-2.4-3.2-.7-.9-3.3-8.3.2-3.3-3.7-1.2 3.1-3 3.5-.2-1.9-3.2-.8-1.3 1.5.5 1.1-1.1.9-.3 1.8-1.7.3-2.2 1.7.8 2.2-1.4.3 1.4 1.8-.2 2.4 1.4.5 1.9-1 1.7.8-.2 2.7 2.5 3.5-1.5 1-3.9-.4-1.4 7.2-2 1.3-.8-.4-.3 1-2.9-.1-2.3 1.1.3 2.1-1.2 2.3-.1 2.9 2.8 2.4.9 1.9-.5 1.9-1.9 2 .6 1.7 1.2.3.6 2.4-2.4 5.2 2.7-.5.7 1.9.7-.1.1 1.9-1.6.3-1.3 2.4 0 1.9-1.9 2.1-3.6.2-1.8 1.3-.3 1.2 1.7 4.3 3.4-.5 1.5 8.4 2.7 1.9 3.4 4.3 2.1 2.2 3.7.3 3.1-1 1.7-2.7 2.6.2 3.4.9.6 1.8 2.2.6 2.6-1.3 1.2-3.2 1.3-.5 5.8 1.6 2-.7 2.2-2.9 1.1 1.2 0 2.8 2.4-.9 6.4-.2 1.9-1.4 2.4.4 1.9-2.4.3-1.7-2.2-.7-.3-1 2.9-2.4-.1-.6-2.3.1 0-2.2-1-1.8.6-1.3 1.2-.6 1.1 2.4 2.6.7 5-4.1 2.3-2.1 1.3-3-1.6 0-1.3-3.6 2.2-1.3.8-3.8 1.2-1.7 3.4-1.6 1.5-2.4-.5-1.1-1.7-.3-.1-1.8-1.5-1.7-6.9-1.8.3-2.3-1.8-.9-3.7-.9-2.4.8-5.5-.8-2-1.2-.8-2.6-1.3-.5-.5-1.6 1.4-1.7.1-2.5 2.9-3.1 0-2.4-2.6-3.2 4.1-3 .4-1.5z;Denizli|m220 247-.9 1-6.2 0-1 1.6.7 1-2.7-.1-.2 2.2 1.8.9-1.7 1.9.8 3.7-.7.2-.2 2.9-1.3-.1.1-1-3.1-1.9-3.1.9-2.8-3.1-1.7-.3-4.4 1.8-2.7 3.8-1.6.1.2.9-.7 0 .8 2.3-.7 1.8-1.3-1.4 0-1.9-2.9-1.3-2.2-.2-2 1.2-.4-1.1-1.3.4-2-.9.1.8-1.5.1-1.8-1.2-2.1 1-2.1 1.4-1.1 2.6-1.2-.6-2.8.5-.6 3.8-2.1.6.1.9-2.1.3 1.1 1.7 2.8.3 2.9 5.1 3.3-.2.5.6-.2 2.1-1.1 1-4.2-1.2.3 8.9 5 3.2 3.3 3.5-2.6-.6-2.3 1-.9 4-2.3 2.5-2.7 1.3-.1 1.2-2.2 1.9-4.1.8 2.2 3 .8.6-.7 3.2 1.3 3.8 3.1.4 2 2.8-.3 3.3 2.5 2.2.1 2.9 2.3 1.9.3 1.9 5.5-.2 3.7 4.8 4 1.4-.2.8 1.9.9 1 2.7-1.3.8-.8-.4-.2 2.2 2.2 3.3 2.7.8 1.5-2.2 6.3-.7 2.4-3.7-1-.5-.3-1.6.9-3.6 2.4 1.8 1.1-8.2-.4-2.2 4.2-6.4 2.9.1.6-2.6 1.4-1.5.2-5.6-1.6-.7-1.6.5-3.1-4.3 4.3-1.5.1-.8-.9-1.9-3.3-1.1 1.9-1.5 3.7-.9.5-.8 4.5 1.7 1-1-2.4-2.1.6-4.1 2.7.1.9 1.4 2.8.6 4-6.2-.5-3.1-6 .8-1.2-.6-.3-2.4-3.2-1.4-.6-2.2 1.3-.2 1.5-1.9-2.9-1.3-.3-3 .4-.4 2 2.3 2-.5 1.7-3.2 1.7-1 0-1.3 4.2-1.5-1.2-1.5-.1-1.3.9-1 2.3-1.3 1.5.4.5 1.9 1.6-.4-.1-2.4 1.1-1.2 2.7.4 1.1-3.1-2-3.5-3.2-1.5-1.2-1.8 1.9-4.4-1.4-1.1-2.4.8-1.6-1-1-2.3z;Diyarbakır|m701 277.3.4 1.4 1.7-.6 2.3.6 2.4 1.7 4.2.7 1.8 1.8 5.3 1.6 2.8 3.8 2.3-.3.8.7 1.2 2.9.9.4 1.6 0 1.4-2.7 2.2-1.3 2.8-.2 2.4 8.5-.9 1.2.4 8.8 3.1 4.9 2.6-2 2.5 1.6 1.3-.4 5.3-2.9 5.7 2.9 4.5-.2 6.4-2.2.4-1.2-.9-1.7.6-.3 3.9.7 2.1 1.8 5.8 2.1.4-4.8-1.8-3.3.9-4.9.5-.3.4 1.9 1.5 1.7 2.7 1.6 5.4 1.2 4.6-2.4 4.4-4.1 1-2.2-.8-.9-1.5.5.5-1.4-.8.6-1.3-1.2 3-8.2-1.6-1.7-.2-1.6 5.8.2 1.7-1.1-.4-1 1.5-3.7 1.6-1.2.9-7.7-1.2-2.4-1.4-.7.6-3-.6-1.7 1.1-.3 1.1-2.9 1.1-.6 0-2.5 1.3-.4 1.5-2.2 2.1-1.1 1.1.2.6-1.4-3.7-1.9.8-1.6-1.1-.6-1.4-7-7.4-.9-.7-1.2.3-1.3 1.4-.9-7.1 3-9.8 7.2-2.2-2.6-5 0-3.5 2.5-5.4-3.4-2.1-.3-1 1.3.2 1.2-4.5 3.2.6 2.1-.6.8-2.6 0-.6.8-1.7 1-2.8-.3-1.1.7-12.8-1.1-1.4 1.4-2.5 5.9-2.9-1.3-2.7 2-2.6.8-.9-.7-1.3 2.2-3.8 1.7-2.4 3.4-3.6-4.8-2.8-1.2-3 .2-2.3-1.8-4.1 3.5-2.6-.4-1.6.6-.6 4.5-1.7 1.8 1 1.2 1.9.2 1.7-1.6 1.2 0 1.7 1.6.6 2-2.1 5.4-3.3 3.6z;Düzce|m325.2 78.8-3.2-1.4-8.2-1.4-12.4 2-3.5-.2.2-1.6-1.8-4.5-11.4 2.5-5.4.2-.6.8 1.3.1.2 1.2 1.3-.4-.3 1.2-2.7 2 .6 1-3.4 3.4.1 1.2-3.4.4-.5 1.1 0 .6 2.9 1-.6 1.9 2.6.2-1.3 1.4-2.8.8-.9 2 .9 2.3 2.4-.6.3 1.3 2.6 1.2-1.2 3.4 1.1.6 0 1.3 1.5.4 6.4-1.9 5.8 2.1 1.1 0 1.1-1.4 2.8 1 2.7-1.3 1.6-1.5 1.5-6.1 6.7-2.7-.6-3.9 5.4-3.4.6-2.8 5.1-2.2 1.7 1.8z;Edirne|m64.8 97.5.3-1.7-3-4.1-.6-3.1-1.5-1.2.1-2.6 2.6-1.8-1.4.1-.9-1.1.9-.9.4-3-2.7-1.9.8-1.8 4.6.8.7-3 1.4-.1 5.9-4.6-1.2-2.8 1.7-1.1-2-2.8.5-2-.8-1.8-1.7-.5 1.2-2.6-.7-3.6 1.7-3.1 2.7-2.4-.4-1 1.8-4.1-.4-2.3-2.2-.2-1.1 2-1.6-.9.2-2.6 4-3.1 2.1-5.8-.3-1.6-2.8-3.7.2-4 1.1-.9-1.3-3.4-4.9.3-1.5 1.5-2.8-1.4-1.9 2.1-6.6-1.4-3.2 3.6 1.2 1.5-.9 1.1.7.8-2.2 3.4-8.7.2-2 4.5 1.4 2.9 2.7 1.7 4.2.7-.1 1.2 2.1 2.2 3.4.7-.2 5.6 1.1 6.8.8.4-.1 4.7-2.2 1.7-2.1-1.4-1.3.2-1.6 2.3-1.1.3-.2 1.2-2.9 1.9-4.2 0 .3 2.3-1.2 2.9 1.5 2.1-1.7 2 1.7.3-1.2 2.5.7 2 2.1 1.4-.5 1.4-1.6 1 1.7 2.6-3.8.9.8 1.8-.4.7-.9 0-.7-1.4-.7 2.2-1.4-.6.1 1.6-.9 0-.1 1 .8 1.1-3.3 1.7-1.3 2.1-.3 2.3-4.6.8 1.5 3.6.2 3.4 3 2.3 9.2 0 3.6-1.2 2 .7 2.3-1.2 3.9 1.6 3.9-3 6-.3.5-1.2-.8-.8.8-.8-1.4-.1 0-1.4 4.2-.3z;Elazığ|m742.1 205.4-1.3.2-2.4 2.9 2 3.4-1.7 4.2.3 1.6-4 4.5.1 1.8-4.2-.9-1.2.9.5 1.4-1 0-2-1.2-2.5.4-.7-.9-1.9 1.1-.8-.6-1.2 3.3-1.3.3-2.4-1.5-2.2.9-1.2-2.1-3.1-.9-2.6-2.7-7.8-.9-2-1.2-8-.3-5.3 1.3-3.7-.8.6-2.8 2.1-1.9-.7-.7.5-1.9-1.2-1-3-.1-1.9-2.6-1.1.9.2 1.4-2.4 1.2.9.5-1.8.7.5 2.3-1.5 1.6 4 6.8.3 1.6-1.3 1.5.9 1.2-1.1.8-4.7-1.4-1.2 1.1-2-.1-.2 3.5-2.8.9-2.4 3.4-.2 6 5.5 4.5 5 .9 1.1 1.1 6.2 1.9 5.4-1.9 4 5.7 1.4.2 2.6 2.4 7.2-1.9 2.3 3.2 1.6-.6 2.6.4 4.1-3.5 2.3 1.8 3-.2 2.8 1.2 3.6 4.8 2.4-3.4 3.8-1.7 1.3-2.2.9.7 2.6-.8 2.7-2 2.9 1.3 2.5-5.9 1.4-1.4 12.8 1.1 1.1-.7 2.8.3 1.7-1-1.5-1.2-1.6-3.7-6.3-4.4-1-2.2 4-1.7 2.1-1.9 1-2.2 3 0 2.4-2.2-.2-1.8-1.7-1.9-3.2-.7 0-1.5 1.5-.3-2.1-1.9-.5-2.8-1.7-2.5 2-3-.3-1.1 1.4-3.5 3.2-2.9-.1-1.2-1.4-2.1-2.6-.7-6.2 2.6-.9 1.6-1.6.2-1.6 2-3.7.4z;Erzincan|m735.4 150.3.6.8-.9 1.4-5.4.8-2.1 1.5-1.1-.1-1-2.2-2.8.8 2 3.3-2.2 0-1.6-2.9-2 1.2-1.9 0-7.9-2.1-2.4-2.4-4.5-.8-3.7-4.5-7-3.3-1.7.9-7.7-1.4-.4 3.4-2.5 1.8-1.5-1.4-2.2.4-4.8 3.1-4.8-1.9-3.5 4.5.9 3.1 2.3 2.9-2.5 3.1-2.4 1.1-.2 4.1-2.2 3.7 1.9 3.9-3.6 3.5 1.2 2.9 4 3.1.9 1.7-1.5 1.6.7 1.5-2.1 0-.4.9-.1 1.3 1.9 2.3.1 3.5-2.3 6.6 3.4 2.4 4.1-1.8 2.1.1 1.4 1.4 3.6.8 3.3 3.7 1.9 2.6 3 .1-1.7-7.7 2.1-3.1-1.1-.6-.2-1.3 7-1.5 3-2.1-4.2-1.8-3.4-.1.2-3.3 1.7-1.1 3.9 1.8 1.4.1 1.1-1.9 1.3.9 3.2-3 1.7-4.6 10.3-2.4 1.2 2.3 1.6-.2 5.1-2.9 3.3.1 3.3-1.5-.7 3.3 1.5 1.9 2.2-.2 9.8-5.3-.8-3.4.7-2.4 13.4 4.2 5.6-1.9 3.6.7 6.3-1.4 2.1 1.7.7 2.2 1.6 1.4 5-1.3 4.6.2 6.3 0-.7-2.1-2.1.1-2.5-2.6 1.3-2.2.1-2.1-5.9-4.6-1.4-2.3-.7-1.9.3-.9 1.2-.2.8-2.6-1.3.4-1.3-2.7-2.2-1.2-4.4-.9-1.4-1.3-3.9.7-1.4-1-.8-1.4 2.6-3.3.2-1.4-8.3.2-1.2-1.2-.2-1.9-2.7-.5-7.4 3.1z;Erzurum|m877.4 150.1-.7-1.8.9-1.5-.8-1.4-3.5-3.2-1.8-.3-.7-2.8-.8-1.3-1.1.2-1.5-3.9-1.1.9-1.1-1.3-1.1.3-1.1-2.5-2.7.7-1.9-2.6-1.6.3-.2-.7-.9 1.1-1.9-1.9 1.1-.4-.6-1.9 1.1-1.3-.5-1.4.7-1.1 5.7.4 4.2-2.7.6.7 1.9-.2 1.1 1.1 2.6-2.2 1 .9 1.1-.6-.4-6.6-.9-1.4 2.4-2 1.9-4.1 2.9-1.6.9-3.4-1-.9-1-2.6.7-.9-1.1-.5-.5-1.6-2.7-1-1.2.4.6-1.1-1.1-1.2-2.7.3-1.6 1.9-2.7-1.2-.4-1 1.1-.3-1.4 0 .6-1.9.9-.1.3-2.6-1.5-.3-1 1.1 1.8-2.5-.6-.8-1.1-.3-2.1 1-2.4-1.5-.6-1.9-2.6-.4-2.4 1-2.3-.7-.1-.8-2.7.8-.9-1.1-2.1.7-1.7 3.1-1.7-.3-.5 1.5-2 1.4-.7 2.4 1.7 1.6.2 1.9-1.4 3-.8.9-.6-.6-1.1 6-1.7.2-2.1-1.5-.8 1.1-2.9-1.3-3.9-.1-2.9 3-2.3.9-3.3 4.1-4.9.8-.1-5.2-1.2-3 2.5-.6 2-1.6-3.7-3-3.4-.2-2-3.1 1.5-1.2-.7-.7-2.8 1.9-1.8-1.1-.8.3.3 2.1-1.6.7-5.8 1.1-2.7 1.9-2.5-.1.5 1.8-3 3.2 2.2 3.3-1.7 2.3-2.1-.3-1 1.8-.6-.9 1.1-1.2-3.6-1.4-2.8 1.4-.8 1.4-3.7.5 1.1 2.8-1.6 1.7-1.3 5.8 1.9-.2 1.5 1.9-1.4 1.4-3.8-1.3-1.1.8 2.8 4.1-1.9 1.9 2.2 1.3 2.1-.5 2.9 3.1 2.8-.9 0 1.6-1.4.9 2.3 2.4-2.2.8-1 1.9-6.7 1.8-.7 2.3-1.5 1.4-2.5.2-4-1.4-2.6 1-.2 1.4-2.6 3.3.8 1.4 1.4 1 3.9-.7 1.4 1.3 4.4.9 2.2 1.2 1.3 2.7 1.3-.4-.8 2.6-1.2.2-.3.9.7 1.9 1.4 2.3 5.9 4.6-.1 2.1-1.3 2.2 2.5 2.6 2.1-.1.7 2.1-6.3 0-1.3 1.9-1 .1.1 2.2-.9.8 3 .6.8 1.4 3.4.9.9-.9 3.6-.3 5.6-2 3.7 0 .1-.9 1-.3 2.5 1.4.5 1.8 1.7.5.3-1 1.5.1 2 1.3.8 1.7-.8 1 1.7.7 11.1.5 6.4 5 4 1.7-.7 4.6.8 1.8 4.6-.7 1.2 1 3.6-1.4.9-2.4 7.3-.1 3.4-2.8 1.2.3.8-1.6 4.2-.7 1.5-1.6 0-1.2 1.2 1.1 1.8-2.7-1.8-.6-1-2.4 3.3-3.6 4.3-1.7.7-1.5 1.7-.6.6-2.1 1.8.2 3.3-.9-.4-1.8 1.5-.8-.2-2.4 1-.8-3.2-5.5-8.1-3.5-1.1-4 1.9-1.7-.8-.7.5-.7 2.3.9 3.9-2.2.2-1.8 3.1 1.4z;Eskişehir|m311.8 209.2 3.6-1.3.8.8.3-.6 2.2.3 2.1-3.8 3.9-1.9-1.2-1.2.4-1.1 3.1-.4 1.9-2 0-1 2.3-1.3 1.3 1.6.7-.2-3.1-3.3 3.3-3.3-2-2.1 1-1.2-1.1-1.3 1.1-2.2.3-4.6-1.7-1 .4-1.3-1.3-2.1-.1 1.6-2.5-.3-.3-2.1.7-.3-1-1.2 3-2.5-1.3-2-4.1-.4-3.1-1.9-.8-1.5 1.3-4 1.3-.6.8.5 1.1-3.8 1.5.7 1-1.6-2.5.4-.2-.8 1.3-.6-.7-.8-3.5 0-2.6-3.4-.3-2.5-.7.4-1.1-.8.7-2.9-2.8.8.5-2.8-2.9 1.9-4-.9-1.6 1.1-2.1-1.7-1.3 1.6-1.9.3-.5-3-2.6 1.1-3.8-1.2-4.1 1.1-3.8-1.6-.7 1.1-2.7 0-2.5 1.6-3.2.1-4.3-2.2-1-2.4-.8-2.9-5.4-1-1.8-2-.9 1.3-4.9 2.9-1.8.1.2 1.3-4.5 6.1-3.6-.1.2-.8-1.2 2.7-1 .4 1.2 1.1-.6 1.4-1.8.2-1.4-1.1 0 3.4 1.5 2.3-1.3.7 0 1.1-3.8-1.5-3.4.3-2.9 1.2-4.3 4-1.4 4.3 2.2 3.4 1.5.6 3-1.3 5.4-.6-.7.5 0 1.5 1.3 4 1.4 1.9 4.1 2.4-.2 6.2 2.8 1.4-2 1.1-.5 1.5 2.6 3.9 0 3 2.7 3.4 2.3-.6.9.9 2.1 6.7 2.2 1.5 4 .1 1.3 2.3 2.1.5 2.6-1.5.6-3 6.3-.3.1-1.2-2.2-2.7.7-2.3 2.5-.2 4.4 2.1 1.5-1.1 2.5-.2.1-.9-1.8-1.4 2.1-1.4 7.6 1.7 3.3-2.1-.2 3 .9 1.9 3.9 1.8 2.1 0-.2 3.5 4.8 2.4.2 2.2z;Gaziantep|m621.9 312.8-1.7.4-3.3 5-2.9.6-.3 1.4-3.6 2.7-4 .5-1.6-.8-1.9.7-3.3 4.7-5 3.9-3.3.9-.5-1.5.7-1.9-2.1-2.2-.1-1.8-3.7-2-2.9 5.3-3.5 1-1.3-.6-2.7 1.4-.7 2.1-2.8 2.1-.4 2.3-2.3 1.7-.6 2.7-1.9 2.6-3.3 2.3-.9 3 2.6 2.7 6.9 2.6 1.9 1.8 2.5 0 .4-2.1 4.9-4.1 2.4 1.8 1.1-.2-.2-2.1 2.4-1.9 1.3-3.9 2.2-1.3 1.2 2.5 2.4 0-.8 1.6 1.2.5-.5 1.3 1.4 2.7 3.9 1.4 4.8.4 2.1 1.2.4 6 3.3 3 1.2-.3-.5-1.4.9-1.3-.9-.5-.1-1.8 1.2-.2.2-1.3 2.1.8.4 1.9 1.8.1 0 2.1 1.3 1 1.1-.4.3 1.4 1.5 1.1 4.4-2.9 1.2.3 1.1-.9 4.1.6 6.2-2.8 1.9-1.8 4.4-.8.7-3.5-1.5-2.2-.1-2.8-2.1-1.9.2-2.1-1-1 1.3.1.2-1-.9-.6-2.1 1.1-2.5-1.6.2-4.6-2.2-4.9.3-1.1 2.1.4-2.1-3.3 1.1-3.2 1.3-.7-.7-1.1 5.2-6.1 3.2-.5 1.3.9 1-1.3-.3-1-1.7-.6-10.6.2-5.5-3.8-4.7.7-.5 1.9z;Giresun|m691.5 141.8-.9-1.8 1.4-1.1-2.1-1.1-.9-1.9-.9.1-.8-3 1.9-2.1-.1-1.6 2.2-1.2 3.3-4.6 3.1-1.8-.2-1.1-2.2-.5-1.3-3.9-1.1-.7-5-1.1.1-.6-3.4-1.1-2.7-.2-.9-2 2.5-4.2 1.8-1.5 7 1.4.1-4.5-2.1-2.2 1.1-.7-1.1-2 1.3-2.1 2.9.4-.2-3.6 1.1-.5.9.5 1.8-1.4 2.9 4.1.2-1.7-.9-1.7 1.3-1.2.3-2.7-1.1-1.5.8-3.1-.9-2.3 1.2-1.2 0-2 1.3-2.4-.9-.3-2.4 1.8-4.5 1.2-5.6-.4-2.5 1.9-4.1.7-4 3.3-2.1.1-2.6-1.6-4.8 3.7-5.2.4-2.1-.9-1.6 1.1-3.9-2.5-4.8.5-3.8-1.3-2 3.9-2 0-1.4 2.2-.4 3.3.8 1.6 1.5.6-4.5 2.4.7 2.8-.6 1.5 2.6.7-.4 2.2 1.4 1.2.1 1.5 3.2 1.7.6 4 1 .5 1.6-1.3 1.6 1-2.2 10.6 2 3.8-.5 1.8 1.3.3-1.9 2.6 8.2 2.4.1 1.1 2.6 1.4 1.3-.2.7 1.8 1.4-.4.3-2.2 1.5-.1 3 .7-1.3 2.3 2.4.4.3 1.2 5.1-.8-.2 1.6 3.6-.4 2.3 1.5 7.7 1.4z;Gümüşhane|m750.8 109.8-1.4-2.9.7-1.7-.6-1.4-1.1.4-.9-1.7-2.5.3.6 4.3 1.7 1.2-3.5 2.3-2.5-2 0-3.1-4-.4-.9-4.1 1.6-3.4-1.2-1.4-.8 1.2-2.4.2-1.1 4.6-1.9 2.3-5-.4-2.6 1.8-6.7-1.8-.9-2.1-2-.4-1.9-1.8-.6-2.1-4.6.1-1.7-.8-.5-1.2-2.3 1.7-.8-3.3-2.9-4.1-1.8 1.4-.9-.5-1.1.5.2 3.6-2.9-.4-1.3 2.1 1.1 2-1.1.7 2.1 2.2-.1 4.5-7-1.4-1.8 1.5-2.5 4.2.9 2 2.7.2 3.4 1.1-.1.6 5 1.1 1.1.7 1.3 3.9 2.2.5.2 1.1-3.1 1.8-3.3 4.6-2.2 1.2.1 1.6-1.9 2.1.8 3 .9-.1.9 1.9 2.1 1.1-1.4 1.1.9 1.8 7 3.3 3.7 4.5 4.5.8 2.4 2.4 7.9 2.1 1.9 0 2-1.2 1.6 2.9 2.2 0-2-3.3 2.8-.8 1 2.2 1.1.1 2.1-1.5 5.4-.8.9-1.4-.6-.8-5.9-4.7-1.4-6.3 8.9-6.4.9-1.6-.2-3.9-2.4-2 4.4-9.2 1.7-2.1 2.1-.9 5.5-.8z;Hakkâri|m917.3 323.1 1.6 0 .5 1.3 6.6 4.4 3.4-1 4 2.6 2.4-1.2 5.2.4 1 .4 1.1 2 1.2-2 3.4-.1 1.9-3.1-.1-1.3 2-.5 1.3-1.9 2.6.9 2.9-.6 1.4 1.4 3.9 1.3 2.1 2.5.5 5.2-2.9.5-1.9 4.1 2.3 2.9.1 1-.7.2 1.7 3.5 3 1.3.3-1.4 2.7-2.7-.9-1 .4-.8 2.9 0 2.7-1.5 8.3-7.6 2.4 1.2 4.4.3 1.3 1.5-1.4-5.6 2.9-3.3-.8-2.1-3.4-2.2-.6-2.2-3.3-.7-1.3-3-2.7-1.1.3-3.9 1.4-2.6-.7-2.3.8-1.4-2.4-2.8.4-1.4 2.7-2.5-.4-1.6-3.4-3.6-5.2 1-.2-2.7-1.4.2-5.7 1.8-5.1 3.1-4.2-.2-1.5.8-1-1.2.3-2.8-1.8-2-10.8 4-8.6-1.4-9.2 2-1.2 7.3-4.1 5.9-4.6.5-.1 3 1.9 5.9z;Hatay|m536.2 352.2 3.3-2.7 6.6 4.2 3.6 5.3-.9.4 1 .5-1 3.1.8.3-1-.1 1.5 5.4-1.2 3.3-.2-.7-.3.7-1.6.1-5.8 3.8-2.8 3.9-4.1 2.4-2.5 4.6-2 .6-1.8 2.6 0 1.5 6.1 9.5 4.2 9.3-3 4 0 2.2 4.4-1.2.6 1.3-1 2.7 5.8 1.2 2.2 3.6 1-1.8.1-5.8.9-1.5 2.5-1.1 1.8.8.9-.5-.2-3.6 2.5 1.5 1.9-1.5.8-4.7-1.1-2.3 1-2-1.2-1.4 1.8-1.6-1-1.7.7-.5 3.6 1.9 1-2.4 1 .4-.1-1 1.7-.2 1 1.4.4-.9 3.3 1.5-.1-1.6 2.1.6 1.6-1-.8-1.8.8-1.5-2-.3 0-2.6-1.4-.5-1.3 1.2-.3-1.5 1-.5-1.1-1 .5-1.3-1 0-1.1-1.8-.2-2.9-.9-1.4 2.4-6.7-.9-4.9 2.9-3.1-.9-2.7 3.1-3.5-.4-1.8-1.9-1.8-6.9-2.6-2.6-2.7-3.8.1-6.9-2.2-1.5-.9.5-1.7-3 .7-5.2-1-5.7 5z;Iğdır|m975.9 166.7 7.6-6.5 2.5 4.2 2.7.3 4.9 5.8.4-1.7-1-.4.2-1.7-2.8-2.2-.2-1.8-1.1.1-.6-1.8-1.2-.2.3-1.3-1.9 0-2.3-1.5.3-.9-1.2.3-.1-2.3-2.1-1.6-.8-2.5-.9 0-1.9-3-3.3-2.3-2-.2-1.4-1.6-4-1.5-5.3 1.5-4.5-.5-5.1.3-1.4.9-3.2-.3-6.7-4.1-2 .3-2.6-1.2-1.5-2.3-8.8 1.7-5.3-1.7-1.5.9-.2 1.6 1.2 1.8-.4 1.5-1.9.1-1.9 2.7 4.9 1.3-.7 3.8 2 3.6.7 4.8 1.8 1.8 2-1.1 1.3-3.1 1.7-.4 3.5 2.9 6.6 2 4.1-.9 2.9 1.5 4.9.7 1.2 1.3 7-1 2.2 2 2.7.4 4.6 2.6 6.3.3z;Isparta|m234.4 291.8 5.1 1 3.4-.3 3.4-1.4.2-1.8 2.8-.6 3 3.4.1 4.1 2.9 2.6 3.8-.9 4 2.4 4.4-.2 5.4 16.1 1.2-.1 2.4 2.2.2 1.8 4.1 2 5.4-2.4 4.2-.5 3.6-2.6 3.5.7 1.5-8.6-.6-2.6-3.1-3.3 5.5-4.5 2.7-.3-.5-2.6 1.5-2.2.3-2.8-1-6.2 3.3-3.5.3-2.5 1.6-1.8-.9-4.8.7-2-1.1-3.6-6.1-.2-2.4-1.6-1.1-1.7-.4-4.5-3.2-4.5-3.7-.6.8-3.3-3.3-1.8-.3-2.6-7.3-.1-1.7 5-2.3 1.3-2.9.2-2.3 1.8-1.5 5.1-1.7.3-5.5 4.5-6.1 2.1-2.6-.1-3 3.8-1.8 5.4-3.2 1.4-3.6 3.1-3 .8-1.8 3.8-.1 4.2z;İstanbul|m127.1 77.1.9-.5.8-.1 1.4-.9 2.1-.3.5.1.1-.3.3-.2.6-.1.7-.1.4-.2 1.1 0 1.3.2.2-.1.3-.4.8 0 .3.2-.1.1.2-.1 0 .1-.1.1-.1-.1 0 .2.1-.1.4.2.5.4 1.3-.1 1.1.3.4.1 1.1.1.3-.1.6.1 0 .1.4.1.3.1.3-.1 2.2.6 1.9.9.9.5.6.5.1.1 1.3.7.1.2-.1 0 .1.1 0-.1.1.2.4.1 1 .6.2.2.1-.1.2-.9.1-.3.2-.3.6-.4 0-.1-.1.1 0-.2.1.1.1-.2.2 0-.1-.2-.3 0 .1-.2-.1-.1.5.1.1.1-.1.3.1.1 0-.1.1 0 .6.1.4.2.2.3-.2.7 0 .7.1.5-.2.5.2.3 0 .1 0 .1.2.1.2-.1.8.3 1.6-.1.3.2-.2-.2.2 0 .3 0 0 .1.1 0 0 .2.3.1-.1-.2-.1-.2.1-.1.1 0 0 .2.1 0 0-.2.1-.1.1-.1.1.3 0-.2.1-.1.1 0 0 .3.1-.4.1 0 0-.1.2-.1.2 0 0 .1.1-.2.3 0 .5.1.3.2-.2-.2.3.1 0 .1.2 0 0-.1.2-.1.7.1.1-.3.5-.3.5-.1.2 0 0-.1.1.2.3.2 1 .6.2.2.4.2.2.4.1-.1.1.1.5.1.1-.1-.2 0 .1-.1.1.1 0-.1.3.1.2-.1.2 0 .4-.7-.1 0 .1-.2.1-.1.2-.2.7.1 0 .3.4 0 0-.1.1-.1.2 0-.1-.2.6-.3.1 0 0 .1.1-.2.1 0 0 .1.1 0 .3 0 .3-.1.2-.3.3-.2.3 0 .2-.2.5-.6.1-.1-.1.2.1.1.4.1.3-.2.1-.2.2.1.3 0-.2-.1.2 0 .7.1.2-.2.3-.4-.1-.5-.5 0-.3-.2-.2 0-.5-.6-.2 0-.2-.2-.2-.6-.3-.1-.2-.5 0-.1.2-.2.4 0-.4.1 0 .3 0 .1.5.4.2.4.4.1.3.2 0 .4.2.2.2 0 .7-.4.2-.3.1 0 0-.2.2-.2 1.8-.8.2-.6.2-.2.1-.3.2-.1-.1-.6.5-.2.2-.2 0-.5-.2-.3 0-.2-.1.1.4-.8-.1-.3-.2 0 .2-.1.2.1.1-.2.3-.2.1-.3 0-.2-.4-.2-.1-.4-.4-.2.2 0-.2-.5-.5-.2-.1-.2-.3-.1 0-.2.8-.5.3-.1.1-.3.7-.3 0-.3.2-.4.2-.1.5-.9.4-.1.1-.2.2 0 .1-.1.2-.4.1-.1-.3-.2 0-.2.2-.2-.1 0 .3-.3.1-.4-.4-.1.2-.1-.1-.1-.2.1 0-.2-.2-.1-.1 0-.1.1-.1-.2-.2-.2-.1.2 0-.3-.3.1-.1-.2.1-.1-.3.1.1-.2-.2-.2-.1.4-.1.1-.1-.1 0-.2-.2 0 0-.1-.1.2-.2-.1 0-.2-.4 0-.2-.1-.3.2-.1-.1 0-.1-.2 0 0 .3-.2.2-.1.2-.4.1-.8-.1-.7-.2-.7-.2-.8-.1-.1-.1-.1-.2-.4-.3-.6 0-1.1-.6-.6 0-.4-.2-.8 0-.7-.2-1-.3-.4-.3-.6-.1-.4-.2-.4-.1 0-.1-.3-.1-.5-.5-.3.1-.4-.2 0-.4-.1-.2 0 .4-.3 0-.1-.3.1 0 .1 0-.5-.3-.3-.5-.3.1-.6-.4-.2.2-.3 0-.3-.1-.4.1-2.2-1-.1-.2.1-.1.1.2 0-.2-.1 0-.1-.2-.2.1-.1.3-.3 0-.6-.3-.2-.1-.6 0-1-.4-2.5-1.3-1-.8-1-.2-1.2-.6-2.5-1.4-3.3-1.6-4.5-2.3-1.9-1.2-.3 0-.2-.3-.4-.1-.1-.3-.2-.1-.3-.2-.1 0 0-.2-.5-.2-.3-.2 0-.2-.2-.1-.2.1-.2-.1-.1-.2.2-.1-.4-.2-.3-.4-.1 0-.4-.5.1-.2-.4 0 0-.2-.3-.1-.1-.3.1 0 0-.1-.2-.1-.1-.2 0-.1.3-.1-.2-.1 0-.2-.3-.1-.5-.1-.1 0 .1-.2-.1-.1-.7-.1-.4-.4 0-.3-1.4 1.8.1 2-2.5 1.7 0 .9 2.1 1.9.5 3.7-1.1.4-1 7-1.2 2-2.9 1.9 1.1 4-.5 1.2-1.8.6-.2 7.3zm98.3-7.2-.5-.1-.1.2-.1-.1-.5-.1-.1.1-.5 0-.4.2-.1-.1 0-.1-.5.1-.1-.2-.5.1.1.2-.2-.1 0 .1-.2 0-1.4-.3-.4-.3-.8-.4-.2 0-.2.2 0-.3-.3-.1-.1 0 0-.1-.2.2-.1-.1.1-.1-.5-.1-.4.1-.2.1-.1-.1-.1-.2 0 .2-.5-.1-.1.1-.1 0-.3.2-1.4-.3-.1-.1 0-.1-.3 0-.2 0-.1 0-.1 0-.2 0-.4.1-.3-.1-.2-.2-.1 0-.1.1-.2 0-.6-.2-.2-.1 0-.2-.2.2-.3-.1-.1-.1 0-.1-.4-.1-.1-.3-.1.1-.1-.1-.1.1-.1-.1-.1.1 0-.2-.2.1-.1-.2-.4.3.3-.2.1.1 0 .1-.2.1 0-.1-.1 0 .1.2-.4.3-.3 0-1.4-.2-2.3-.7-.7 0-2.4-.8-.9-.2-1.7-.7-.8-.1-.2-.2-.5.2-.2-.1-.4.1-.5 0-.3-.1-.3 0 0-.1-.5 0-.2-.1-.1 0-.2-.1-.4.1-.2-.2-.3-.1-1-.1-.6-.4-.3 0-.1-.1-.2.1-.1-.2-.4 0-.1-.3-.5.2-.2.3-.2-.1-.1.1-.1-.1-.3.1-.2-.2-.1.1-.2 0 0-.1-.2 0 0 .1.1.2-.1.2-.5.1-.3-.1.1.1-.2.1-.8 0-.2-.1-.1 0-.2-.2-.3 0-.3.5-.3-.1-.2.1.1.2-.3.2-.3-.1-.3.3-.3 0-.2.2.1.1 0-.1.1-.1.1.1 0 .2-.2 0-.1 0-.4.2.1.2-.1.6-.3.2 0 .1-.2-.1-.1.2-.2 0-.8.2.1.3-.1.2-.3.2-.3.1-.1.1 0 .2.2.5-.3.7.4.3 0 .1.3.1.3.1.1.3.2.3 0 .3-.1.3-.4.1-.3.5-.4 0-.4.3-.1.4.2.2-.1.1 0 .8-.1.3-.4.2.1.4-.3.4 0 .8-1.1.7-.9.8-.2 0-.2.3.3.6-.1.1 0 .1-.1-.1.2.3-.2 0 .1.1.2 0 0 .2-.1 0 0 .1.2 0 .2.2-.1.1.3 0 .1.1-.2.2-.3-.1.3.5 0 .3.1.2.1-.1.2 0 .3-.2.2.2-.1.2.1-.1.1.1-.1 0 .1.1-.2 0-.1-.1.2.4-.1.1-.1-.1 0-.2-.1.4.1.1.2-.2.2.2.2-.2.1 0 .3.1.1.2.1 0 0 .1.6 0 .1.3.3.1.2.2.2.1-.1-.1.2-.1.1.3.3.1-.2-.1.2-.1.4.5 0 .1.3 0-.1.3.5.4-.1.2.3.5.1.2.3 0 .2.5.7.7.1 0 .3 0 .2.1.9.6.3.3.2 0 .2-.1.5.3.3 0 .1.1.1 0 .7.4.4.3.6.2-.3-.2.1-.1-.1-.1.1 0 .1-.1.7.4.4.2-.1.1.1 0 .3.3-.3.2-.4-.1.5.3.3 0 0-.1.1-.1 0 .1.1-.1.2.1.6.1.2.6 0 .2-.2-.1-.2.2.1.1-.2.2.1.1-.1 0-.1.1-.4-.3-.2-.3.2-.2 0-.3-.2 0-.2.7.1 0 .2.1-.1 0 .1.1-.1.1-.2-.2.2.3.2.1.3 0 .2.4-.3.4-.3 0-.1.3-.5.1-.1-.1.2.5-.1.3.3-.1-.1-.3.2 0 0-.1.3-.1.3-.1.4.1.2-.1.5.1-.2-.1 0-.1.2-.1.2.1.4.3.2-.2.1-.2.1.2.2 0-.2-.2.1 0 .1.1.1-.1 0 .1.1-.2.2.1.3.2.1.2 0-.1.2.1.4-.9.8.4.4-1.3-.5-.7.3-1 .6-.6 1.8-.4.1-1.3 1.3-.2.8-.7-.2-.4-.5.1-.3-1.4 1-1.1.7.1.2-.4.2 0 .3-1.1 1.1-.9 0-.8-.7-.5.9-2.2.7-.1.3.7 1.5-.5 2.1.7 0 1.7.6-.2-.2 1.7 1.4.7.9.1.4.4.9-.1.8-1.6 1.4-1 0-.3-1.2-1 .5-.4 0-.4.7.5.7-1 .2.5.5.1.5.5 1.2-.1.7.6.8-.1.3.4.7.1 1.8-1.2.3-.6.6-.1.1-.9.6-.6-.3-1.1.2-.8 3.3.8.2-.9-.2-.3-1.4.1-.7-.3 0-1.2-.3-.1z;İzmir|m151.5 270.3-2.7-3.5 2.9-1.6-.4-3.7-4-.8-1.5.9-1-2.9-2.2-1.6-1.5.7-2.6-1.2-1.2 1.1.1-1.8-1-.5-.2-1.4-2.4.5-3.1-3-4.3 1.9-2-.1-2.6-2.6-2.3 2.4 1.2 2.8-1.5 2.1-2.2.1-1.1-2.1-2.1.7-1-2.3-1.4-.2-.4-5.6-4.2-3.6-1.3 2.2-2.4 1.2-5-6.4-2.8-.7-2.4 1.7-3.8-1.3-1.7-1.4-.8-4.4.6-.5-1.9-2.2 0-.6 1.1.1 0-1.5-3.9-2.1-1.8-3.7 3.7-1.4-1.4-2.2.5-1.4 1.1-.4 1.8 1.9.3-3.4 1.9 0 .4-1.2 1.4-.4.8 1.1.9-.4.6-2.3 2.5.6.4 1.3 2.7-.5.9-1.3-.2-2.7 1-1.1 2.2-1.7 1.1 1 .6-.5-3.5-6 .5-1-3.4-1.8.5-1.8 1.6-1 0-4.5-.8-2.6-2.9-1.4-.4-2.8-1.2-1-1.4.7-1.1-.5-5.4 2.8-.3-1.8-1.8-.7-4 .9-2 2.7-2.9 1 .3 1.1-.9 1.2-1.1-1.2-2.4 0-2.7 3.7-2.5.2-3.2 4.4 3.6 1.8 2.6 4.3-4.6 2.9 0 1.1.9-.7-1 2 .2 3 2.5 1.1.5 1.3 3.1-1.7.9.9 0-.8 1 0 2 1.7 1.2-.1-.8-.2 2.1-1.6.7 1.8-1 1.2 1.5 1.1-1.8 1.6-.3-1.2-2.9 1.8-.4 1.1 1.1.3-.5 1.3-1.6-.4.1-1.6-1.6 1.2-1.1-.4 2.4 3.9-.5.6-1.1-.7-.6 2.1-2-1.2-1.1.7-.6-1.3-2.3 1.7-2.1-.3-.5 3 .2 1.4 1.1.4-1.7 1.1 1.4 1.2.9-.5-.5 1.7 2.2.3 1.6 2.2.5-.6.3 1.8-.8.2.1-.7-1 1.6 4.9 3.8.8 2.1 1.5.7-.4 1.1 1.2-1.5.2 1.1.1-1.4.5.4 2.6-1.4.3.7 1-1 2.7 1.7 2.4-1.2.5 1.7-1-.4-1.5 2.4-1.7.8-1.3-1.1-.4.7-1.9-.9-1.9 1.5-9.1 2.7-2-.9-1.5-4-1.5-.4-1.6 2.8.7 2.7-.6-.5-.2.9 1 .1.6 1.7-1.5.5-1.6-1.9 0-2.1-1.7-3.4-.5.5-.9-.8 1-1.6-.9-1.2 2.8.3-.8-4.4-2.9-1.8-.4-2.9-1.9-1.8-.1-1.4-2.4-1.6-3-.4-2.9 1.4-.4 1.4 1.4 7.6-.3-1.2-.2.7 2.1 2.5-1 3.1 2.2-2 4.2 3.3-1.3 1.8-1.1-1.8-1 0 1.7 3.4-4.5 3.7-.6-1.9-.5 2.7-1.6-.8 0-.9-1.3.3-.2-3.1-.7 1.4-.9-1.4 1 3.7-1.1-.2-.5 2.2-2-.2-.1 1.6 2.8.3 2.6 2.6 1.6-.1 1-1.3-.4-1 .7.1.5 1.1-.7 1.3 2.2 1.7-.6-1.5 1.2.2.8 1.7 1.7-.2.3 1.2 1.1-.7.7 4 1.5.6.5-1.7 1.1 2.7 1.1-.5-.6-2.4 1.1.6.7-4.6 5 0 1.2-1 1.7 1.5-.9.2.1 2.3 1.2-.7 1.4 1 2.1 8.3 1.9-2 4.2-.7 3.2 1.6 1.6 2.4 1.1-.2 1.7 1.9 4.4-.3 1.6.7 1.3 4 2.3 3.3 3.2-.4.7 1.8-.9.8.8 1.5 2.6-1.5-.8-2.6 1.7-1.2-.1-2 2.3-.8-1.4-1.9 2.6-2.7 5.1 0 0 2.3 1.5.7 2.1-1.4 2.1.1 1.1 2.1 1.2-1.7 1.8.8 1.5-1 .7.5 1.2-2.7 1.4-.2-.3 1.4 3.4-.4 2.1 2.2 2.3-4.8 4.6 1.1.9-1.8 6.2 1.1.7-1.5.9 0-.4-1.5 1.6-1.5-.1-1.4 1.8-.5.5 1.4 3.1 1.4zm-92.2-28.1-.2 4.5 2.4 1.3.4-1.5-.9-1-.2-2.3z;Kahramanmaraş|m552.6 295.1-2.5 2.2 2.7 3.2-1.5 9.8 1.9 10.7 4.1-.3 1.2 1.1 1.5-.3.5-.9 2.8-.7-.2-2.5 2.8-1.8 3.5 1.9-3.2 3.8 5.3.6 3.3-.8-3.1 4 1.4 1.7 1.5-.4-.9 2.4 1 .1.2 1.6 2.7-1.4 1.3.6 3.5-1 2.9-5.3 3.7 2 .1 1.8 2.1 2.2-.7 1.9.5 1.5 3.3-.9 5-3.9 3.3-4.7 1.9-.7 1.6.8 4-.5 3.6-2.7.3-1.4 2.9-.6 3.3-5 1.7-.4-1.2-2.5.3-4.2-1.2-1.4-2.9 1.3-.6 1.6-1.3-.1-1-.7-.8-4.5 1.7-2.7-.8-4.4 1.6-.1 1.9-2.5 0-.7-.7.2.2-4.7-1.5-1.1 2.7-2.5 2.5 1.1 1.5-2.3-2-3.5.4-3.1 2.1-.4.8-2.4 1.4 0 2.7-2.5-.1-1.9 1.2-.4.7-1.6-1-2.3-2.7-1.6-1.9-4.9-5.5-2.9-3.5-2.9-8.6-3.4-1.7-1.8-.3-2.2 2.5-2.1-.6-1.8-12.2-1.3-5.8 1.3-3.6-.2-5.2 2.1-5.8 2.5 2.9 2.6.9 2.5-3.5 2-3.8.2-1.8 3.1.9 2.1-3.3 4.3-1.8.3-3.8-1.4-.7 1.3-.9-.9.1 3.1.7-.2-.3 1.8-1.9 2.5.5.5-.7 1.2 0 4.6-.8-.9-3.5.9-.5 1.8-1.1.3-1.7 5.3 1.8-.3 2.9 2.7-1.9 7.7.7 1.2z;Karabük|m347.4 58.1-2.1 2.2.3 2.1-3.8.5-2.4 1.9-1.6 3.7-1.9.1-.7 2.3-3.4 3.6 0 1.8 5.3 2.5 1.5-.2.3-1.2 2-.1.7-1.2 3.4 1.2 4.7.3 2.3 1.2-1.4 2.7.3 1.2 2.6-.9.1 1.8-4 3.7.3.8 4.5.9 4.9-1.8 1.1 2.3 1.9 1.4 9.2-3.4 1.8-5 2.5-.8 3 1.1 8.3-2.9-.6-2.8 1.7-1.9-1-1.5.2-1.6-2.5-2.7-2.6-.2.3-.8-2.1-2.2.5-3.4 1.9-2.7 2-1.8 3-.1 2.8-2.1.8-1.5-.7-4.1-1.3-1.6.4-1.1-2.2-.6-1.3-1.9 1-1.6-.6-3.2-2.3 1.1-.8-.3.2-1-1.8.1-2.3 1.8-1.9-1.1-2.2 1.3-3.1.1 1.6 2.8-3.5.5-.6-1.2-1.4-.4-2.8 2.7.8 1.3-.7.9 2.6 5.5.1 2.3-.8.8-4.7 0-5.7-2.3-.8 3.5-8.3 0z;Karaman|m361.6 376.9 6.8 0 4.6 2 4.2-.2 4.1 2.5 3.7-.6.3-2 1.9-1.8.9-3.6 2.8-.6 3.1 3.4 1.7.2-4.3-5.4-3.1-.3-.7-1-1.3-4.8-1.7-.6-.4-2.4.8-1.2-1.4-2.8.5-1-2.4-.6.7-1.6 6.9-1.8 1.4 2.7 1.6-1.7-.3-1.7 1.3-1.7 6 .5 1.8-1.1 2 .6 1-1 6.8-.5 1.2-.8 1.8-4.1 3.5-2 5.8 1.3 2.3-1.5 3.6-.6 4.2-3.5 3.2-1.4 2.7-.1 3.6 1.6 6.4-4.7.1-4.5-4.5-5.8-2.5-1.2-4.8-.1-1.6-2.2 1-2.7-1.4.5-2.2-.7-.7 2-2.5-3.7 1.2-.6-8.1-1.5.3-4.9-11.5 4-10.5 2.6-6.3-5-2.4.1-2.1 2.2-5.6 2.5-2.3 3.4-8.3 6.7.2 3.8-2 4.9 1.7 3-.3 4.1-1.3 1.9-1.3-.3 3.1 4.8-1.4 9.5-1.6 1.3-3-2.1-2.4.3-2.2-1.1-1.7.8-2.3-1.8-.8.4-.1 2.5 2.2 2.7-2.3 2.6-2-.2 1.5 6.3-.7.4 1.7 1.7-1 2.4.6 3.5z;Kars|m914.9 145.6 1.9-2.7 1.9-.1.4-1.5-1.2-1.8.2-1.6 1.5-.9 5.3 1.7 8.8-1.7.6-1.5 2.8-.5-.1-.7-3.1-3.5 1.6-.1 0-2.1-2.2-1-2.6-4.8 1.5-5.1-4-3.6 1.5-1.8 2.5-1.4.8.3-.3-1.2 1.1.5-.4-2.1 1.2-.4 4.2-7.1-.6-2.5.6-1.2-2.1-6-1.5-1.7-.3-6-4.9-3.7-4.8-1.5-.8-1.2-2.3-2.4-4.1-1.7-7.2 7.4-2.8 1-3.7-.4-3.3 1.8-3.3 4.7-2.3-.4-.6 4.3-1.7.5-.5 5.3-12.9 6.8-2.9 1.6-1.9 4.1-2.4 2 .9 1.4.4 6.6-1.1.6-1-.9-2.6 2.2-1.1-1.1-1.9.2-.6-.7-4.2 2.7-5.7-.4-.7 1.1.5 1.4-1.1 1.3.6 1.9-1.1.4 1.9 1.9.9-1.1.2.7 1.6-.3 1.9 2.6 2.7-.7 1.1 2.5 1.1-.3 1.1 1.3 1.1-.9 1.5 3.9 1.1-.2.8 1.3.7 2.8 1.8.3 3.5 3.2.8 1.4-.9 1.5.7 1.8 3.8-.1 8.4-2.5 20.5-1z;Kastamonu|m377.9 41.1 1.9 1.1 2.3-1.8 1.8-.1-.2 1 .8.3 2.3-1.1.6 3.2-1 1.6 1.3 1.9 2.2.6-.4 1.1 1.3 1.6.7 4.1-.8 1.5-2.8 2.1-3 .1-2 1.8-1.9 2.7-.5 3.4 2.1 2.2-.3.8 2.6.2 2.5 2.7-.2 1.6 1 1.5 2.5.5 3.5-1.1 5.5 2.3 1.5 2.1-.6.9 1.1.8 4-.5.7-1-.4-1.7 2.4-.3 1.4-1.6 1.7.7.1 1.2 5.4.3 7.5-4.1 2.9-.3.9.5.1 2.1-1.6 1.1-1.3 3.7-1.2.1.5.7-.8 1.8 2.1 1.9-.7 1.8 2.7 2.7 2.3.1 2.2-1.2 3 .8.1 1.4 4.3.2 2.3-1.1 2.9.1.3-1 .8.4 2-1.3 1.4-7.2 3.9.4 1.5-1-2.5-3.5.2-2.7-1.7-.8-1.9 1-1.4-.5.2-2.4-1.4-1.8 1.4-.3-.8-2.2 2.2-1.7 1.7-.3.3-1.8 1.1-.9-.5-1.1 1.3-1.5 3.2.8.2 1.9 3-3.5 1.2-3.1-2.7-9.2 5.5-3.6 3.2-4.5.2-4.1-4.7-4.2-2.8.6-7.7-1.2-3.4.2 2.3-2.9-.5-3.2.6-1.4-3.4-5.3.2-1.2-6.9-1.7-16.1.4-22.9-3-8.9 4.3-7.1 1.8-4.6 3.3-9.3 1.9-.6 1.2 1.6 1.8-.5.7 1 1.4 0 1.7 2.8 1.4 3.8-1 1.2 1.7-1 1-.6 4.7-1.8 2z;Kayseri|m560.3 261 3.8 1.4 1.8-.3 3.3-4.3-.9-2.1 1.8-3.1 3.8-.2 3.5-2-.9-2.5-2.9-2.6 5.8-2.5-2.6-3.1 2.6-1.1.7-2.7-2.4-2 .8-2.3-2-1.2 1.7-1.8 2.9-.7.4-1.6-1.5.7-.2-1.5 3.7-3.7-.6-2.9 2.6-1.1.8-1.9 2.3 0 0-1-1.8-1.4.2-1.8-2.5-2.4-.3-1.6.7-.8-2.1-1.4 0-1.2-3.9 1-.2-2.2-1-.2-.6-2.2-1.7.6-1.6-1.3-3.8 5.4-1.9-1-1 .9-1.2-.7-1.6 2.6-2.1-3.7-1.9-.6-.1 3.2-2.3.3-1.5 2.1-.2-1.3-2-1.5.3-.6-1.8.7-.5 2-4.9-2.4-.5.9-2.5.4-.4-1.6-2.6-2.1-1.7-.7-1.1.5-1.4-1.1.9-2.2-1.8-1.2-.3-2.2-1.2-.2 0-1.5-3.1-1.7.1-2-3.8 1.5-.1-.8-.7.3.4 1.2-1.6 1 .2 2.7-.9.8-3.4-.5-2.8 2.7-3.4-.2-.6.6-1.4-.9-.1.8-2.1.5-1.6 3.4.2 1 1.4 0-.7 1.3 1 0 .3 2.3-1.2.4-2-.8-2.2 2.5 3.5 2.2-3.2.1-1.1-1.7-3.7 1.8-1.9-1.1-.7.8-2.5-1.8-1.8.6-2.9-1.2-1.2-1.5-1.3 1.2.3 5.2-.9 0-.3 2-1.3 1 .9 3-3 1.3.2 2.5.7 1.2 3.5 1 1.7 1.8-.6.3 1.7 2.6-.9 1.3.3 2.6-.8.3 1.3 1.9-.3 2.3 2.3 2.1.3 2.3 1.2.5-1.5 2.3-4.9-1.2-1.9.9-.7 1.2.6 2.6-2.3.1-1.4-1.3-3.2-.6-1.2 1.2.3 2.8 1.4 1 5 4.3 1.7.1.4 1.5 1 .5-1.4 2.8.2 1.3.6-.4.7.7 0 2.2 2.7.8.8-2 1.1.1 1.2 1.8 2.3-.2.7 1.5 1.2 0-.5 3.3.8 2.3-1 3.6.7.9-1.6.6.4 5.7-3 5.9.5 1.4 2.8 1.6 4.7.5.3 2.3.5.8 4.3 1 3.6-2.2.4 1.1 1.8-.9.7-3.7-.6-1.6 2.2-.1.9.9 1.3-.9 1-2.6-1.9-2.9.4-1.3-1-2.4.8-1.2 4.2-1.6.9.6 1.7-5.9 1.4 1.5.7-.2-.1-1.8.8 1.1-.3-3.2 1.5-1.2.8.8-1.3 1.8.7.3 4.9-1 1.1-1.2.9.9 1.3-.9 1.5-4 1.5-1.3-1.1-.4-.5-1.9 6.9-7.7.8-.2.2 1.3 2.2-1.7-.3-2.3 5.2-1.4.6 1.4 4.2.3.7 2-1 .9-.6 2.4 2.7 1.2z;Kırıkkale|m406.1 185.8 1.4-2.3 3.5.8 8.4-6.1 2.3 2.8 1.1-.2 1.5-2.3-2.3-.5.1-1 5.9-2.9-.2-1.6 3.3-4.1 2.8-1.2-.1-1.9 2.1-2.5 3.3-3 2.7-.3-2.8-2.8.2-1.6 1.5-1.2.1-2.1 3.7-2 2.1-2.6-3.4-4.3-2.7-1.9-1.5-8.4-3.4.5-1.7-4.3-.7-.9-7.1-.8-.5-3.6-2.2 1-4.1-.8-1.7 2.4-1.8 2.5.4 1.1-1.3 3.6 2.2 1.8-.2 1.6-1.1.3.3 1.5-1.5.5.4.9-3.6.4-1.7 1.8-1.6.4 1.9.3.8 1.1-.4 3.5-3.2-.7-1.3 2.5-1-1.7-1.3 3.3-3.5 1.5-.4 3.7-2.1-.6.3 1.4 1.8.7-1.6 3.9-.1 1.1 1-.9-.1 1.5-1 0-.4 1.7-1.5-.7.1 1.8-2.2 2.4 2.7 1 1.2-2.2 2.4 1.8 1 1.6-.7 2.5.7.8-.8 1 .6 1-1.8-.3 1.7 1.3 0 1.2 1.2.4.1 2.9 2.4.5-.5 3.1z;Kırklareli|m71.4 58.8.5-.9 1.3.2.6-2.9 1.2.1.4 1 3.4.3 1.8 2.7-.3 1-2.4-.2.2 1.4 1.5-.5 1 1.1 1.1-1.3-.7-3.4 1.4 2 1.4-.7-.2-1.1.9-.4-1.4-1.2.8-.3 4.2 2.9 5.1 5.6 4.3.7 1.9-1.5 1 .3 1.3-1.2 2.5.3.8-1 .6-1.1-1.3-2.7 1.8-3.2-1.2-1.7 1.9-2.2 1.5.3 1.1-1.9 4.8-.5.7-1.6 2.7-1.5 1.2.5.1 1.2 1.5 0 3.1-4.2.8-2.9 1.3.2 1 1.9.4-1.9 1.6-1.6 1.1 1.8 4.2-.6-2.5-2.7.2-3.2-2.7-2.9-.3-2-3.1-5.1-.1-2.5 1.1-1.4 2.9.3-1.5-6.5-2.7-.5-3.3 1.2-.6-1.3-2-1-.3 1.1-.2-.8-1.7 1 .9 2.6-2.2 0-.5-1-2.1-.3-.3-.8-2.1.1.3.5-1-.1-.6 1.1-2.6-.2.4.6-.8.7-.5-.6-.8 1.1-.7-.4.1 1.2-.8.3.6.7-.7 0-2.5-3.6-2.2 0-3.8-3.1-1.6-3.5-1.4-.1-2.2-2.5-2.8-.5-2 1.5 0 1.5-3.7-.7-1.1-1.1-4.3.3.1 1.8-1 1.1-1.3.1-.8 2.7 1.3 3.4-1.1.9-.2 4 2.8 3.7.3 1.6-2.1 5.8-4 3.1-.2 2.6 1.6.9 1.1-2 2.2.2.4 2.3-1.8 4.1.4 1-2.7 2.4-1.7 3.1.7 3.6-1.2 2.6 1.7.5z;Kırşehir|m430 210.2 3.3-1.5 1.1 1.3 2-.5-2 4.3 3.8 1.3 1.9 5.3 4.5 3.4 3.8-.6.9-2.7-.6-.5 1.2-1.2 1.8.4 2.3 3 1.1-.8 2.3-4.7.9-.3.2-3.4 2.6.5-.7-1.4 1.7-.6 1.8-3.6 1.1.2.2 2.4 1.7.6 1.4-1.4-.9-2.4-1.3-.4-.6.9-3-1 .7-1.5 1.1 1 .5-.8-.4-.5 1.3-1.4-.8-1.1 1.5.8 2.1-2.3-2.3-.8.4-1.8 2.5-2 2.7 0 .5-2-1.5-1.3-.1-1.7-.7-.4-1.2.9-2.9-1.7 4.7-3.6-.5-1.3-1.3-.7-1.5.4-.6-1.3-5.1-2.6 0-6.8-1-.3 0-1.8-2.6-2.4 2-1.1.1-1.4-1.3.1-3.4-2-4.4.6-2.2-1.5-1.1-2.3-.9 0-1.4-3.1-3.5.4-2.7.3-3.3 3-2.1 2.5.1 1.9-2.8 1.2-3.3 4.1.2 1.6-5.9 2.9-.1 1 2.3.5-1.5 2.3-1.1.2-2.3-2.8-8.4 6.1-3.5-.8-1.4 2.3-.8 2.1 1.1-.2-.1 1 1.5-.1.6 1-1.2 1.3 1.1 1.3 2.2.6 2.7 5.5 9.3 6.8 1 1.9 4.1.2 1.3.7z;Kilis|m575.9 356.4 8.9 3.2 2-.6.5.9 3.3.5-.3 1.6 2.8 1-.3 1.6-1.3.5.3 1.9 3.4 2.1 1-2.4.9.4.9-.8 1.1 1.3 2.8-1.2 13.3 2.8 1.1-2.7 4-2.1-1.5-1.1-.3-1.4-1.1.4-1.3-1 0-2.1-1.8-.1-.4-1.9-2.1-.8-.2 1.3-1.2.2.1 1.8.9.5-.9 1.3.5 1.4-1.2.3-3.3-3-.4-6-2.1-1.2-4.8-.4-3.9-1.4-1.4-2.7.5-1.3-1.2-.5.8-1.6-2.4 0-1.2-2.5-2.2 1.3-1.3 3.9-2.4 1.9.2 2.1-1.1.2-2.4-1.8-4.9 4.1z;Kocaeli|m227.9 109.1 4.5-2.8 3.2-.9 2-3.7.1-3.2 4.9-1-1.9-6.3.7-1.8 1.5.2.5-1.4-1.7-2.3 1-.5 1.5 1 .5-1-.9-.6.8-2.5-1.5-2.1-1.2.5-.6-2.4 2-2.3-1.1-2.3 2.4-.7 1.7-1.8.4-2.2 1.8-1.6-1.9-1.4-3-.6-.8 1.3-1.6.2-.2 1.9-1.5-.2 0 1-.7-.4-1.2.9-12.2-.2-.5 1.4.3.1 0 1.2.7.3 1.4-.1.2.3-.2.9-3.3-.8-.2.8.3 1.1-.6.6-.1.9-.6.1-.3.6-1.8 1.2-.7-.1-.3-.4-.8.1-.7-.6-1.2.1-.5-.5-.5-.1-.2-.5-.7 1-.7-.5 0 .4-.5.4 1.2 1 0 .3-1.4 1-.8 1.6-.9.1-.4-.4-.9-.1-1.4-.7.2-1.7-.6.2 0-1.7-2.1-.7-1.5.5-.3-.7-.7.1-.9 2.2.7.5 0 .8-1.1.9-.3 1.1-.2 0-.2.4-.7-.1-1 1.1.3 1.4.5-.1.2.4-.8.7-1.3.2-.1 1.3-1.8.4-.6.6-.3 1 .5.7-.4 1.3-.8-.4-.4.9.5 1.1-.3.3-.4-.2-.2.4.8.2.3 1.9.9-.2.8.4 2-1.1 2.2-.2 1.1-.6.7.1.6.8.4-.1 0 .3.6 0 .9-.5 1 .3 2.4-1.1 1 .5 2.5-.2 1.3.3-.1.2.3-.2.5.4.4-.2.8.5-.3.1.1.2.4-.1.3.3-.1.4 1.4.6 1-.5 1.5.1.6-.3.7.2.5-.6.7-.1 2.4 0 .6.3.2.5-.3 1.8-.4 0-.6.4-2.3-.1.3-.5-.4.3-.1-.6-1.1-.1-.7.5-1.3-.2.3-.4-2.1.8-4.9 1.1-.6-.2-1.1.6-1.4 0-3.1.6-.4.8-1 .6.4.7-2 .7.1 2.3-.5 1.1.5.6-.4 1-.6.4.8 2.6 2.8-.1.4-1 3.4-.3 4.1-4.6 9.8 2.7.5 2.9z;Konya|m294.5 253.5 3.2 4.5.4 4.5 1.1 1.7 2.4 1.6 6.1.2 1.1 3.6-.7 2 .9 4.8-1.6 1.8-.3 2.5-3.3 3.5 1 6.2-.3 2.8-1.5 2.2.5 2.6-2.7.3-5.5 4.5 3.1 3.3.6 2.6-1.5 8.6 3 3.1 9.2 5.9 5-.4-.1-1.4 1.8-.8-.2-1.2 2.5-2.4 2.2.2.1 2.2 3.6 2.3 5 5.3-.8 1.4 2.2 5.7 5 4.9 6.1 3.6 4.7 4.7 4 6.7 6.2 4.1 2 .2 2.3-2.6-2.2-2.7.1-2.5.8-.4 2.3 1.8 1.7-.8 2.2 1.1 2.4-.3 3 2.1 1.6-1.3 1.4-9.5-3.1-4.8 1.3.3 1.3-1.9.3-4.1-1.7-3 2-4.9-.2-3.8 8.3-6.7 2.3-3.4 5.6-2.5 2.1-2.2 2.4-.1 6.3 5 10.5-2.6 11.5-4-.3 4.9 8.1 1.5-1.2.6 2.5 3.7.7-2 2.2.7 1.4-.5-1 2.7 1.6 2.2 4.8.1 2.5 1.2 4.5 5.8 4.5-5.3 2-.4 2.4 1.7.3-1.6-2.2-7-4.4-4-.6-6.7 4.2-5.8-1.4-5.3-3.3-5.4-1.6-1.3-3-.6-3.9-5.3-2.1-1.1-4.5.5-.7-.8.1-2 4-1.4 0-2.3-3.3-1.3-1.4-2.7-2.9-.1-3.3.5-1.7 2.4-1.9.6-4-2.2-5.2 1.1-2.8 2.1 1.7 3.4-.4.7-7.7.7-1.3-3.1-3.2-1.3-2.1 2.7-.3-1.6 1.4-3.1-1.5-3.1.2-3.1-1.2-4.7-1.1-.8-2.3.8-1.6-1.9 1.9-3.2 2.3-8.5 2.9-3.9.8-10.3 1-13.4 2.3-5.1.1-6-2.5-4.2-2.2-.7 1.3 1.1-.8.9-3.9-.5-1.1-2.3-2.1-.7-2.5-3.1 2-2.3-.2-1.7 1.9-.1.4-1.6-1-2.6-1.2-.3-.1 1.5-1.1-.1-1 2.3-2 1.1-.7 1.6-2.1.8-1.3-1.1.2-1.3 1.6-2.6-3-1.4-1.4.7-1.6 2.6.7.2-1.3.8-.8-3-1.1 1.2-1.5-.4-2.6 1-.3 1.3.7.6-.8.7.9-.3 2.2 1.6-2.6 2.1.6.6-.6 1.5-8.8 1.7.2 1.5-1.3 3.5-1.7 0-1.2-1.3-1.7.4 0 2-3.7 3.4-2.1-1.2-1.6-3.6-1.9.4-.5-.7-.5 1.3-4.2 1.8-.7-1.7-2.4-.1.2-1.2-1.4.1.1 1-.9.2-.6-.8.7 4.5-1.2.5-4.9-1.8-4.3-3.3.6-2.8-1-.4-1.4-3.6-2.7-1-3.9 1.9-2.1 3.8-2.2-.3-.3.6-.8-.8-3.6 1.3.1 1.8 4.2-.2 2.9 2.3-1.4 1.8-1.6-1.7-.6.9-2.9-.3.7 3.6-2.9 4.1 2-.2.7.8 0 2.5-3.9 6 0 2.2 1.5 1.2.4 1.8-5 5-8.2 5.3-1 3.2-1.4.8z;Kütahya|m252.6 197.5-2.7-3.4 0-3-2.6-3.9.5-1.5 2-1.1-2.8-1.4.2-6.2-4.1-2.4-1.4-1.9-1.3-4 0-1.5.7-.5-5.4.6-3 1.3-1.5-.6-4-.1-3.7-2.5-4.3-.4-3.5-2.7.2-2.6 2.2-2.5-.8-2.7-13-.3-1.9 2.2-2.5.8-1.1 2.2-3.1 1.2-1.5-.5 0 1.3-2.5.9 1.1 2.3-2 1.6-2.6 6.1-2.1.4-5.9-1.2-2.3.9-.6 2.1-1.7.5 0 1.4-1.5 1.5-.1 1.6 1.5 2.1 0 3.4-3.1.5 0 2.1-1 .1-1 1.7-4.8 3.8-4.9-.3-1.9.7-.5 2.1 1.9 3.5-1.1 1.7-.9 4.2 2.6.2 2.3 1.5 3.6 0-.1 1.7.6.2 1.2-.9-.4-.9 1-.2 4.2.7.5 1.1 1 .1-.5 1.9.7.4-1.8 3.5 2.6 1.7-.3 1.3 3 4.4 6.6-.8 2.7 1.3 3.1 3.5 1.3.1 2.8-1.6 3.6-3.7 4.2 1.4 1.4-1.1.1-2.1 2.5-.2 4.3-2.2 3.4 1.2 10.3.4 1.6 4.6 5.1 1.3 1.5.4 2-1.1 6.5-9.1 1.7-.7.3-1.4-1.3-3.8 1.3-2.1-.1-1.5 2.7-2.9 3.1.2z;Malatya|m700.4 266.1-1-1.2 1.7-1.8.6-4.5-2.3-3.2-7.2 1.9-2.6-2.4-1.4-.2-4-5.7-5.4 1.9-6.2-1.9-1.1-1.1-5-.9-5.5-4.5.2-6 2.4-3.4 2.8-.9.2-3.5 2 .1 1.2-1.1 4.7 1.4 1.1-.8-.9-1.2 1.3-1.5-.3-1.6-4-6.8 1.5-1.6-.5-2.3 1.8-.7-.9-.5 2.4-1.2-.2-1.4 1.1-.9-3.3-3.7-3.6-.8-1.4-1.4-2.1-.1-4.1 1.8-3.4-2.4-3.7.9-4.7 3.7-5.2-.9-6.5 1.9-5.5-1.5-2.5.6-1.1 2.7 1.3 2.1-1.8 2.5-7-2.9-4.3.5-.9-1.8-1.6-.5-.5 1.4 3.8 6.1-.5 5.4 1.2 3.7-3.6 4.8-3 1-1 1.5-.4 4.9-2 1-2.3-.3-1 2.1.6 1.8-2.5 2.1.3 2.2 1.7 1.8 8.6 3.4 3.5 2.9 5.5 2.9 1.9 4.9 2.7 1.6 1 2.3-.7 1.6-1.2.4.1 1.9-2.7 2.5-1.4 0-.8 2.4-2.1.4-.4 3.1 2 3.5 1.7-1.1 1.3.8 1.1-1.3-.4 3.4 2.1-.1 1.6-1.5.6 3.1 6.1 0 4.6 1.2 3.3-1.9 5.6-6.3.3-.8-2.2-2.8 1.1-3.8 1.4-.9 1.5 1 .3-2.5 1.1-.5 2.5-4.1.6.1-1 1.7 1.8 2.2-1.1.2.3.5 1.4.5.5-1.7-1.1-.2 1.6-.3-.9 2.2 1 .8-1 1 3.8-.9 1.9 1.1 1.4-4.8 2.6-1.1.2 2.2 3.6 1.2 6 5.9 2.6-.2 1.6 2.3-.2 2.1 7.3-4.3-2-1.6 3.6-.8.2 2 4.5-1.1 2.3-4.5z;Manisa|m159.4 272.5 2.1-.3-.1-.9 2.1-.6.6-3.8 2.8-.5 1.2.6 1.1-2.6 2.1-1.4-1.8-5-4.1-3.4 3.7-6.6-1.2-5.3 1.2-2.5.6-4.8 1.7-3.3 3.4-.4 4.7-2.2 5.5-8.5-6.6.8-3-4.4.3-1.3-2.6-1.7 1.8-3.5-.7-.4.5-1.9-1-.1-.5-1.1-4.2-.7-1 .2.4.9-1.2.9-.6-.2.1-1.7-3.6 0-2.3-1.5-2.6-.2.9-4.2-2.1-.3-1 2.6-7.1-.3-3.8.9-2.5 2.6-6.2.9-2-.7-.6-1.5-2.6-1.4-1.1-4.7-6.6-3.7-.5-5.5-1.1-1.8-1.4 1.6-2.1.4-2.2 1.7-1.7-.9-1.1-2.7-5.1 2.2-4.3-1.2-4.8-4-2.4.6-1.3 1.8.4 2.8 2.9 1.4.8 2.6 0 4.5-1.6 1-.5 1.8 3.4 1.8-.5 1 3.5 6-.6.5-1.1-1-2.2 1.7-1 1.1.2 2.7-.9 1.3-2.7.5-.4-1.3-2.5-.6-.6 2.3-.9.4-.8-1.1-1.4.4-.4 1.2-1.9 0-.3 3.4-1.8-1.9-1.1.4-.5 1.4 1.4 2.2-3.7 1.4 1.8 3.7 3.9 2.1 0 1.5-1.1-.1 0 .6 1.9 2.2-.6.5.8 4.4 1.7 1.4 3.8 1.3 2.4-1.7 2.8.7 5 6.4 2.4-1.2 1.3-2.2 4.2 3.6.4 5.6 1.4.2 1 2.3 2.1-.7 1.1 2.1 2.2-.1 1.5-2.1-1.2-2.8 2.3-2.4 2.6 2.6 2 .1 4.3-1.9 3.1 3 2.4-.5.2 1.4 1 .5-.1 1.8 1.2-1.1 2.6 1.2 1.5-.7 2.2 1.6 1 2.9 1.5-.9 4 .8.4 3.7-2.9 1.6 2.7 3.5 5.4 1.7.3.8z;Mardin|m799.3 296-4.4 4.1-4.6 2.4-5.4-1.2-2.7-1.6-1.5-1.7-.4-1.9-.5.3-.9 4.9 1.8 3.3-.4 4.8-5.8-2.1-2.1-1.8-3.9-.7-.6.3.9 1.7-.4 1.2-6.4 2.2-4.5.2-5.7-2.9-5.3 2.9-1.3.4-2.5-1.6-2.6 2-.5 1.7 3.4 5.2 1.6 6.8 1.3 2 .6 4.5 3.1 3.1 1.2-.6-.4 2 2.1 1.5-.4 1.6 1.7 1.3-.1 3.4 1.4 1.6-.6.8 3.3 1.7-1.3 1.3 1 1.6 6.4-3.4 2.8-3.4 6.2-.9 8.5-5 3-.5.6-1.1 2.3.1 1.2 1.3.8-1.1 3.4-.6 12.8 2.5 2.8 2.1 2.5-1.1 13 .1 7.5-2.7.8-3.9-1.6-4.6.5-1.1-1-.6-3.6 2.2-.3-1.8-.9-.6 1.6-1.3-.7-4.6.6-1.5 1.2.4-.3-1.6 1-.1-.2-1.3-.9-.3.8-1.9 2.2 3.6 2.1-.4.4-2 3.2 2 1.1-.6 2.1 1.1 1.1-.8-.1 1 1 .2 1.1-.9-1.8-2 .7-1.1-1.1-4.2.9-.7-.1-1.3 1.9-.3.3-1.5-1.2-1.8-2.2-1.3-.9-4.7-.2 1.6-1.9.2-2.3-1-2.2 4.4-1.5-.9-.4 1.8-3.3 3.1-.8 2-1.8-.1-2.2 1.6-6.5.3-2.5-.9-3.6.2-1.3 1.1-1.8-.2-3-3z;Mersin|m475.9 316.9-3.7-.7-1.7 1.5-5.3 2.3-1.2 1.5-5.5 1.4-.3 1.6-2.4-1.7-2 .4-4.5 5.3-.1 4.5-6.4 4.7-3.6-1.6-2.7.1-3.2 1.4-4.2 3.5-3.6.6-2.3 1.5-5.8-1.3-3.5 2-1.8 4.1-1.2.8-6.8.5-1 1-2-.6-1.8 1.1-6-.5-1.3 1.7.3 1.7-1.6 1.7-1.4-2.7-6.9 1.8-.7 1.6 2.4.6-.5 1 1.4 2.8-.8 1.2.4 2.4 1.7.6 1.3 4.8.7 1 3.1.3 4.3 5.4-1.7-.2-3.1-3.4-2.8.6-.9 3.6-1.9 1.8-.3 2-3.7.6-4.1-2.5-4.2.2-4.6-2-6.8 0 2.3 1.1 1.1 2-5.9 4.8.7 2.3 2.7.5 2.3 5.2-.7 1.8-3.6 1.7 2.9 5.1-1.6 3.1 5.4 3.8 7.1 1.8 3.3-3.6 4.1-2.1 5.3.5 1.6 1.7 2.2-4 1.1-.5 7.4.5 3.2-1.6 2.2 1.9 1.8-1.6 2.3-.7 4.5 2.3 1.7-3.4 2.8-1.2 2.2 4 .2-2.4 5.9-4.6.2-2.2 1.5-.2-.5-.6 1.9-2.1 3.4 1.8 1.5 3.7.7-2.1 2.2-2.3-.3-.9 1.5 1.4 1.6-1.9.3-5.9 1.6-1 .3-1.5 2.6-1.3 5.3-7.5 8.2-5.5 2.3-3 3.5-2 1.2-2 4-1.1-.9-.3 1.5-1.2-.6 1.4 1.3-1.4 4.4-.2 4.2 1.4 4 4.1.8-1.1 1.6.2.5-1.2 2.1.6-.2-1.1 1.2.6-.1-1.3.8.9 1.7-2.3 1.1 1 2.6-1-1.1-1.6 1.4-2.3-.8-.3.4-3.2-.7.2-.6-2.3-1.2-.4-.4-1.3 0-.7 1.7-.4.1-3.7-2.2-.7 0-.9-3.5 0-4.2-8.9 1.6-1.4.6-3.2-2-1.6-6.1-1.2-2-1.4.5-3z;Muğla|m215.7 347.6-4.2-1.4-3.4 1.3-2.1 2.1-1.3 4.8-3.3 1.6-1.6 2.2-2.1-.9-.6-2-2.1-1.7.8-3.8-6.3.7-1.5 2.2-2.7-.8-2.2-3.3.2-2.2.8.4 1.3-.8-1-2.7-1.9-.9.2-.8-4-1.4-3.7-4.8-5.5.2-.3-1.9-2.3-1.9-.1-2.9-2.5-2.2.3-3.3-2-2.8-3.1-.4-1.3-3.8.7-3.2-.8-.6-1.4.9-4.1.2-2.5-2.8-4.4-.2-2.1-1.1-2.7 1.3.4-4.2-1.6-1.7-.3 4.2-1.5.5.5 2.4-2 .8-.1 1-1.9-1.4.2 1.2-2.9 1.3-3.2-1.9-4 1.3-1.2-1.2 0-1.3-1.9-.3-.7 1.4-2.4.3-1.1 1.9-2.9-2.2.4-2-2.3-.7-3.1 2-2-1-.2-3.4-2.3 2.2-3.4-1.2-1.2 2.5-1.5.2-.9 2 2.3 2.9 0 1.7-.8 1.2-4.7 1.9.1 1.8 1.4 1.5 2.8-.7.4-2 1 1-.3 2.5-1.7 2.5 3.3-1.4.3 1.3-1.3 1.3.3.5 1.1.1.5-1.5.8.4-.6-.6.9-1.6 1.2.5.5-1.1 1.4.9-.4.9 1.4.4-1.3-.3-1.9 2.9 2.1 1.8-2.3-1.6-.8 1.2-1.5 0 1 .6-.1 2.1 1 0-.7 1.1 1.6 0-2.2.5-3.5 3.2-2-3.1-.9.7-.2-1.2-1.2.9-.5-.8.7-.8-1.3-.7-1 1.7-.1-1.3-1.1-.6-.5 2.9-2-1.7-.5 1.4-.6-.6.1 1.1 1.3-.6.7.6-2.8 2-.7 1.6 1.2 1.7.8 4.5 1.1.5.4-.7.5.7-.2-1 2.1-1.7-.4-1.2 2.6-.7-.4 1.8 1.1-2 .8.8.6-1.2 3 3.3 1.9-.6 2.4 1.3.5-.6-.7-.3 1.2-.4 2.7 1.1.6-1.3 1.9-.4 2.5.7 1.2-.5.1.7 1.2-.1.3-1 .6.8 1.1-1.2 3.7-1 1.8-.2.9 1 1.7-1.1 2.5.7 3.2-.5.6 1.2.8-.3-.8-1.3 3.3.4 8.5-1.5.1 1.2-4.4 2 .2 1-1.8-.7 0 .9-.9.2 1 .3-.8.6.1 1.4-2.3.2.8 1.2-.5 1.4-.3-1.3-.6.4-1.2-1.2-1.4-.2-.2.7-1-.8-1.5.5 1.5.4-2.7.2 1.2 1-1.5.3 1.9.6-.6.9 1 0-.7.9.7.1-1.5.8-.8-.5-.7.7 1.6.9-1.5.3 2.8-.1-.3.7.7.1-.3 1.6-1.4.9-2.1-.9-3.7.2-.8-.8-4.5-.3-2.3 1.7-2.7.3-4.1-1.8-1.6 3.1-5.5 1-2-.9-.8 1.2-1.1-.3-.3 2.4-1.3.8-1.8-.5.1 1.6 2 .3.1 1.1 3.3.1.5 1 2-2.1.8.5 1.2-.7.3.6.7-.8 5.4 1.8-.2-2.9 1.1-.7-.5-.9 2-2.4 3.6.4.6-.6 2.6 1.5.9-1.1 1.2 1.1-.2-1 1.3.1.5.8 1.3-1.2.5.7.6-.8 2.1.2 1.7-1.8-.5.9.6.9 1.4-1 .1-1.4 2.4-.6.2 3.4-1-1.4-1.4 1.8 2.3 1.5-.8-.2-.8 1.5-.7-.8.7-.6-1.8.2-1 1.4-1.4-.4-2.7 1.7 3.1 1 .9-1.7.3 1.3 1.3-.1-1 1.4.8.4.7-.9.6 1.1-1.6 2.7-4.7-.5-.8.7 1.2 1-.7.4.6 1.8 1-1 1.1.2-.4-.7 1.2.9 1.6-2.2 1.2.9 1.4-1.2 2.5-5.6 3.2-.3 1.6-2.8 1-.4.7 1.1.7-.6-.6-1.2-1.2 0 0-1.2-1-.5.4-1.2-1.3-.9 1.6-2.9.9-.3 1.8 1.8-2.5.8.4 1.2 2 .1-.2-1.5 4.6 2.1 1.4-3.3-2 .1-.4-.9 1.2-1.3.9.7 2.1-1.5.4 1.5-.9 1.3.5 1.6 1.9-.4-.4 1.3.7.5.8-.6 1 1-.5-1.4 1-.5.1-1.1 2 1 2.1 2.3-.9 1.4 1.1.3-1.3 1.5.9.3-.4 1.6.8.3.8-1.6 1.3 1.1-.2 1 2.8-.9 3.2 1.3 1.1 1.1-.7 1.2 1.3-.5.6 1.3 1.1.1-1.4.8 1.1 2.5 1.5-.9-.4-1.4 2.1-1.7-1.5 0-.4 1-1.1-.6.8-.8-.8-.5.9-.6-.2-1.7 1.9-.1.4-.7-.9-.1 2-1.6-.1-1.4 1.9 2.2.3-.6 1.3 1.5 1.2-.5-.3.8 1-.3 1.2 1.8 2.1.4 1.3 1.8-.3 1.5-1.4.4.7-1.4-1.3-.3-.1 2.1-1.8-.4-.9 2.5 1.3 1.6-2 .9 2.2.3-.2-1.3 2.1-.5.5 1.4 1-.4.5 3.6-1.4 1.5 1.3.9.4 2.2-.8.2.7.7-1.5.7-.1 1.1 2.4.6-.4 1.3 3.5 2.4 1-.4 1.8 2.4 2.8-1.8-.1-4.5 1.1-.5-.7-2.9.9.1 2.8-2.4 3.1.8 1.9-.9 9.2-9.6 1.4-5.6 2.3-2.6 1.4-6.5-.3-6.5zm-118.9-2.1.6.2.4 1.1.8.5.4-.2.5.5.8-.6-.5-.6-2.7-1.3-.4 0z;Muş|m870.3 176.6-1.8-.2-.6 2.1-1.7.6-.7 1.5-4.3 1.7-3.3 3.6 1 2.4 1.8.6-1.8 2.7-1.2-1.1 0 1.2-1.5 1.6-4.2.7-.8 1.6-1.2-.3-3.4 2.8-7.3.1-.9 2.4-3.6 1.4-1.2-1-4.6.7-.8-1.8.7-4.6-4-1.7-6.4-5-11.1-.5-1.7-.7-1.4 1.9-.4 7.1 2.3.8.7 3.6 1.4 1.3.4 1.7 1.5.8.6 1.9-.9 1.2.8 2.1-1.9.3-2 1.7-.6 2.3-2.9 2.7-.3 7.8 1.2 2 2 1-2 3.4-1.4.9-.3 1.3.7 1.2 7.4.9 1.4 7 1.1.6-.8 1.6 3.7 1.9 5-1.7 1.5-2.8 1.3-2.4 4.2-1 .4-.8 5-.3 3.6 1.5 3.5 0 3.5 3.7 2.3-1.9-1.2-4.3 5.6-1.8-.1-2.5 4-2.5.1-1.8-1.1.4-.4-1.4 1.2-.8.4-3 2.4-.6.2-2.1 4.8-.7 1.7-1.7-.2-1.1 1.9-1.3 2.5 1.5 2.3-2.1 1.8.2 2.4 2.1 3.1-.6 1.1 1.6.4-1.1 1.1.3 1.1-1.1 1.3.7 1.8-2.1.9-.5-.6-2.8-.8-.3 1.3-4.4-1-.4.1-2.7 1-1.7-1.7-.2.7-.8-.8-.9.2-3.4-1.5-2.5-2.6-.6 1.2-2.3-2.3-1.7 0-1.7-3.1-.2-1-3.7.5-4.3-2.3.6z;Nevşehir|m461.8 252.8 1.1 2.2 3.3 1.7-.6 1.5 1.6 1.6 4-4.3.7.8 4.6-.4 1.7 2.5.6-3.2 2.5-1.1-1.4-1-.3-2.8 1.2-1.2 3.2.6 1.4 1.3 2.3-.1-.6-2.6.7-1.2 1.9-.9 4.9 1.2 1.5-2.3-1.2-.5-.3-2.3-2.3-2.1.3-2.3-1.3-1.9.8-.3-.3-2.6.9-1.3-1.7-2.6.6-.3-1.7-1.8-3.5-1-.7-1.2-.2-2.5 3-1.3-.9-3 1.3-1 .3-2 .9 0-.3-5.2-.5-2.1-.3.9-1.3-2.3.3-3.6-3 0-1.1-2.1 2-2.9-.1-2-2.2-.2-.3-.7 1.8-3.3-.9 0-1.2-2 .5-2.2-.9 0-.7 1.4-1.1-.3-.7 2.3-4.2 1.1-5.3-5.3-4.7 3.6 2.9 1.7 1.2-.9.7.4.1 1.7 1.5 1.3-.5 2-2.7 0-2.5 2-.4 1.8 2.3.8-2.1 2.3-1.5-.8.8 1.1-1.3 1.4.4.5-.5.8-1.1-1-.7 1.5 3 1 .6-.9 1.3.4.9 2.4-1.4 1.4-1.7-.6-.2-2.4-1.1-.2-1.8 3.6-1.7.6.7 1.4-2.6-.5-.2 3.4-.9.3-2.3 4.7-1.1.8-2.3-3-1.8-.4-1.2 1.2.6.5-.9 2.7.3.8 2.5.6-1.6 4 .8.3.5 2.3-.4 2.4-2 1.6-.1 1.7 2.3.7.6 1.1 3.1.4 3.7 3.4-.6 1.6 1.1 1.9-.2 2.7 1.3.7.6 2.2z;Niğde|m503.6 297.2-.3-2.3-4.7-.5-2.8-1.6-.5-1.4 3-5.9-.4-5.7 1.6-.6-.7-.9 1-3.6-.8-2.3.5-3.3-1.2 0-.7-1.5-2.3.2-1.2-1.8-1.1-.1-.8 2-2.7-.8 0-2.2-.7-.7-.6.4-.2-1.3 1.4-2.8-1-.5-.4-1.5-1.7-.1-5-4.3-2.5 1.1-.6 3.2-1.7-2.5-4.6.4-.7-.8-4 4.3-1.6-1.6.6-1.5-3.3-1.7-1.1-2.2-4.1 4.9.8 3.4-.5 2.5-3.3-.2-1 .7-3.6 6.8-5.6-.8-1.3 2.7-4.1 1.6 0 2.3-4 1.4-.1 2 .7.8 4.5-.5 2.1 1.1 3.9 5.3 3 .6 1.6 1.3 3.3 5.4 1.4 5.3-4.2 5.8.6 6.7 4.4 4 2.2 7 5.5-1.4 1.2-1.5 5.3-2.3 1.7-1.5 3.7.7 1.2-.7.2-2.3 1.6-1.1.9-2.1-.1-1.7 1.1-1.4-1.1-3.2 2.3-5.4 2.3-.2 6 2.9 1.9 0z;Ordu|m648.3 82.1-2.6-1 .4.6-10-1.5-.7-1.9-3-.7-1.7-2.5.6-3.5-4.2.2-1.1-1.5-3.9 5.8-3.7 1.8-1.7-.6-1.3-2.1-2.9-1.1-1.3-1.6-5.1-1.3-.3-1.5-6.3-.2-.4 1.8-2.2 1.7-5.3-.4-1.5 1.1-.2 1.7-1.3-.3-.2 1.6 1.4 1.2-2.2 2.7-1.3.3 0 2.8-1-1.7-2.3 1 .1 1.7-3.7-.7-5.1 2.8 1.6 3.2 2.9.5.4 2.1 3.8 2.2-.5 3.6 1.3.5 4-1 2.6 2.3 5.8-2.4 4.2-.6.8 3.5 1.8.7-.5.7.8.9-.1 2 5.1 1 2.7 3.6 1.2 0 1.3-1.4 3.9 2.2 4.9-1.1-.5 1.7 1-.2-.4 1.4.7.4-1 1.3.3 1.4 1.2.1-.1 1.5 1.5 1.5-1.1 1.7 1.7.8.9 2.8 3.3-.1-.1-4 2.6.9 1.9 2.6 2.6-2.3 2-3.6.7-3.4 1.3 1.1 3.2-4.6 1.8-1.3.3 2 1.8.7-.6-4-3.2-1.7-.1-1.5-1.4-1.2.4-2.2-2.6-.7.6-1.5-.7-2.8 4.5-2.4-1.5-.6-.8-1.6.4-3.3 1.4-2.2 2 0z;Osmaniye|m542.1 344.3 5.2 1 3-.7-.5 1.7 1.5.9 6.9 2.2 3.8-.1.9-3 3.3-2.3 1.9-2.6.6-2.7 2.3-1.7.4-2.3 2.8-2.1.7-2.1-.2-1.6-1-.1.9-2.4-1.5.4-1.4-1.7 3.1-4-3.3.8-5.3-.6 3.2-3.8-3.5-1.9-2.8 1.8.2 2.5-2.8.7-.5.9-1.5.3-1.2-1.1-4.1.3-1.9-10.7 1.5-9.8-2.7-3.2 2.5-2.2-5.9 1.1-4 6.1-5 5-1.3 5.1-1.7 1.7.3 7.8-.9 4.1.7 2.7-2 3.9 1.1.7-.1-.6 3.9-2.5 5.2 1.4.2 2.3 1 .7-.9 3.3 1 1.3-.3 1.8-1.8.8z;Rize|m809.8 57.9-4.9 2.6-5 4.6-6.4 2.5-3.5 0-.1-.6-1.7.6-6.1 6.2-8.7 3.7-2.4-.9-5.8 1-2.7 2.5 1.2 1.4 2.3.4 1.1 3.8 3 3.5-3 3.1.7 1.7-.8 1.5 1.3 1.6 2-.3 1.4 1.5-3.7 6.1 1.5 2.6.5 3.6 2.1.7 3-2.5 3.7-.5.8-1.4 2.8-1.4 3.6 1.4-1.1 1.2.6.9 1-1.8 2.1.3 1.7-2.3-2.2-3.3 3-3.2-.5-1.8 2.5.1 2.7-1.9 5.8-1.1 1.6-.7-.3-2.1.8-.3 1.2-2.7 3.3-2.8 1.5-4.7 3.9-2.4 2.8-7-2.1-6.3-2.4-2.2z;Sakarya|m259.9 126.7-1.1-1.5.3-1.2 1.8 0 .1-.6-2.3-1.4.9-1.5.5-5.5-1.2-1.6 2.1.1 1.5-1.5 2.5.6 7-1.2 2.2.4.9-1.8-.5-1.9.8-.6-.8.1-.1-1.6 2.5-4.1 1.2-3.4-2.6-1.2-.3-1.3-2.4.6-.9-2.3.9-2 2.8-.8 1.3-1.4-2.6-.2.6-1.9-2.9-1 0-.6.5-1.1 3.4-.4-.1-1.2 3.4-3.4-.6-1 2.7-2 .3-1.2-1.3.4-.2-1.2-1.3-.1.6-.8-10.8-.8-4.4-2.3.6-.2-9.5-1.4-6.9-2.3-1.8 1.6-.4 2.2-1.7 1.8-2.4.7 1.1 2.3-2 2.3.6 2.4 1.2-.5 1.5 2.1-.8 2.5.9.6-.5 1-1.5-1-1 .5 1.7 2.3-.5 1.4-1.5-.2-.7 1.8 1.9 6.3-4.9 1-.1 3.2-2 3.7-3.2.9-4.5 2.8 1.3 2.3-.8 1 .3 1.8 1.5 3 1.4.6 1.7-2.5 4.1 6.4 3.4 1.7 1.2-1.9 10.1-1.9.3.8 1.7-.1-.1 3.4 2 2.4z;Samsun|m561.2 88.3 1.2-1.1 2.2.5 5.4-2.3.8 1 1.4-1.1 2.1 1.5 5.1-2.8 3.7.7-.1-1.7 2.3-1 1 1.7 0-2.8 1.3-.3 2.2-2.7-1.4-1.2.2-1.6 1.3.3.2-1.7 1.5-1.1 5.3.4 2.2-1.7.4-1.8-3.9-.7-3.1-1.9-.5-4.8-1.4-1.6-7.3-4-8.9-1.6-1.1-.9-2.1 1-3.1 5.3-3.6 2.6-5.5-.5 0-1.1-1.8-.7 0-1.7-.1 1.4-.6-.6.2-1.2.8.3-5.9-3-5.7-7.1-.9-10.8-2.4-3.7-5.8-3.8-5.1 3.1-13.4 3.8-6.4-.9-3.1-2.5-2.8 3.2-1.1 2.2.5.6-1.6.1 2.3 3.6.5 3.8 3.3 1.9.7 2.8-.6.9 2.2 3.7-2.1 1.8-2.8-2-1.5.3 2.5 4.9-4.4 2.1-6.5-2.2.2-2.5-2.3-1.2-1-2.5-2.9 2.1-1.2.2-2-1.2-3.4 1.1-.9 1-.1 2.2-2.1.4-.4 1.1 2.5 2.2.3 1.8 1.3 0 .2 2 1.1 1.5-3.1 3.1 8.1 1.4 6.7 0 2.9 2.8 3.8-.2.9 2.1 4.6-1 2.8 4 6.5 1.5.9 1.5-.5 1.3 1.5-.1.3 1.5 1.3.7 2-1.1 1.7.8 1.1-1.2.9.9 3 .2 8.2 3.1 3.1-1.5.9-3.1 1.5-.7 1.7.8 1.9-6 .9.4.5-.7.5.6 5.2-.1.7 2.5 1.5-.1 1.6 3.2-.7 1.9z;Siirt|m839 298.7 3.2.8 6.2 3.8 7.9-.3.3 1.6 4.8 1.6 1.8-1.5-1.3-3.4 3 1.1.5-1.4 2-.9 0-2.4 1.4-.1 1.6 1.3 2.1-1.6 3.5-.7 16 4.5 2.3-7.2-5.8-11-1.4-.5-.5-3.9-2.7-2-1.5.9-.2 1.5-1.9.8-2.4-.1-1 .9-2.4-.8-.9-1.2.3-1.4-2.5-2.4.4-.9-3 .1-.8-1.3.8-2.6-3.1 1.2-2.2-.6-2.7-4.1.5-3.5-6.7 1.1-3.9 2.9-3.3.3-.3.7-2-1.8-5.5-1.2-2-2.2-5.3-.5-1.2-1.6-1.5 2.7.6 4.6-1.8 3.1.1 1.8-3.2 1.5-.8 3.1-2.6-1.7-2.4 2.5-3.7 1.9 0 1 4 4.1 4.2 2.3 3.5-1.2.8.6 2.6-.4 2.4 3.1-1.9 5.8.5 1.1 1.1-.1 1 1.4.2-1.3 2.8-.4 0 1.2 2.4.1z;Sinop|m481.3 62.3.4-1.1 2.1-.4.1-2.2.9-1 3.4-1.1 2 1.2 1.2-.2 2.9-2.1 1 2.5 2.3 1.2-.2 2.5 6.5 2.2 4.4-2.1-2.5-4.9 1.5-.3 2.8 2 2.1-1.8-2.2-3.7.6-.9-.7-2.8-3.3-1.9-.5-3.8-2.3-3.6 1.6-.1-.5-.6 1.1-2.2 2.8-3.2-7-2.1-.6-1.4-2.8-1.8-.9-1.9.7-.6-3.9-3.6-1.3-2.5-.9-2.4 1.3-4.8 1.4-1.4 3.3.7-.6-1.7-3.7 1-3.2-.6-2.2-4-3.7-.3.2 1.5-2.1 3.3-5.6 4.7-9.1.8-5.8-1-1.1-1.3-8.8 2.3-4.7-.8-.2 1.2 3.4 5.3-.6 1.4.5 3.2-2.3 2.9 3.4-.2 7.7 1.2 2.8-.6 4.7 4.2-.2 4.1-3.2 4.5-5.5 3.6 2.7 9.2 3.3 3.7 8.3-.2.9 3.3 3.2.7 3 2.4z;Sivas|m682.1 141.3-2.3-1.5-3.6.4.2-1.6-5.1.8-.3-1.2-2.4-.4 1.3-2.3-3-.7-1.5.1-.3 2.2-1.4.4-.7-1.8-1.3.2-2.6-1.4-.1-1.1-8.2-2.4 1.9-2.6-1.3-.3.5-1.8-2-3.8 2.2-10.6-1.6-1-1.6 1.3-1-.5-1.8-.7-.3-2-1.8 1.3-3.2 4.6-1.3-1.1-.7 3.4-2 3.6-2.6 2.3-1.9-2.6-2.6-.9.1 4-3.3.1-.9-2.8-1.7-.8-1.1-.2-1.5 4.6-3.9 4.2-4.4 2.2 1.5 1.8-.8 1.8-4.2-.3-.8-2-13.1-2.8-1.6 3.5-3-2.2-4.4 1.5-2.6-2.1-4.3.5-.9.4-1.4 5-4.9 4.5-.4 1.2 1.1 2.2-.6 3.3-1.2-.8-5.8 2.2-6.2-1.5-4.1.3-4.5 1.5-.4 1.1-4.3.4.8 2.3-1.4.1-2.2-.5-.7-2.1-3 .4-1.6-1.7 1.2 4 3.9 2.2-1.4 6.1 2.8 2.9 2.6.8.7 1-1.3 2.7.6 3.5-.6 3.2-3 2.7-3.4.4-4-2.4-3 .9-1.2 4.7 1.4 4.4-1.6 4.7-.1 2 3.1 1.7 0 1.5 1.2.2.3 2.2 1.8 1.2-.9 2.2 1.4 1.1 1.1-.5 1.7.7 2.6 2.1.4 1.6 2.5-.4.5-.9 4.9 2.4.5-2 1.8-.7-.3.6 2 1.5.2 1.3 1.5-2.1 2.3-.3.1-3.2 1.9.6 2.1 3.7 1.6-2.6 1.2.7 1-.9 1.9 1 3.8-5.4 1.6 1.3 1.7-.6.6 2.2 1 .2.2 2.2 3.9-1 0 1.2 2.1 1.4-.7.8.3 1.6 2.5 2.4-.2 1.8 1.8 1.4 0 1-2.3 0-.8 1.9-2.6 1.1.6 2.9-3.7 3.7.2 1.5 1.5-.7-.4 1.6-2.9.7-1.7 1.8 2 1.2-.8 2.3 2.4 2-.7 2.7-2.6 1.1 2.6 3.1 5.2-2.1 3.6.2 5.8-1.3 12.2 1.3 1-2.1 2.3.3 2-1 .4-4.9 1-1.5 3-1 3.6-4.8-1.2-3.7.5-5.4-3.8-6.1.5-1.4 1.6.5.9 1.8 4.3-.5 7 2.9 1.8-2.5-1.3-2.1 1.1-2.7 2.5-.6 5.5 1.5 6.5-1.9 5.2.9 4.7-3.7 3.7-.9 2.3-6.6-.1-3.5-1.9-2.3.1-1.3.4-.9 2.1 0-.7-1.5 1.5-1.6-.9-1.7-4-3.1-1.2-2.9 3.6-3.5-1.9-3.9 2.2-3.7.2-4.1 2.4-1.1 2.5-3.1-2.3-2.9-.9-3.1 3.5-4.5 4.8 1.9 4.8-3.1 2.2-.4 1.5 1.4 2.5-1.8z;Şanlıurfa|m646.5 315.1-1 1.3-1.3-.9-3.2.5-5.2 6.1.7 1.1-1.3.7-1.1 3.2 2.1 3.3-2.1-.4-.3 1.1 2.2 4.9-.2 4.6 2.5 1.6 2.1-1.1.9.6-.2 1-1.3-.1 1 1-.2 2.1 2.1 1.9.1 2.8 1.5 2.2-.7 3.5.6-2 6.4-2.5.4-.8 2.4.1 1.4-1 5 1.6 2.7-.2 8.4 3.9 9.5 9 7.8.5 6.7-.6 9.9 2.7 14.4-2.1 7.7-1.6 3.7-1.7 5.6-.4 10.9-4.6 1.6-2 6.2-1.4 2.6-2.3-1-1.6 1.3-1.3-3.3-1.7.6-.8-1.4-1.6.1-3.4-1.7-1.3.4-1.6-2.1-1.5.4-2-1.2.6-3.1-3.1-.6-4.5-1.3-2-1.6-6.8-3.4-5.2.5-1.7-3.1-4.9-.4-8.8.9-1.2-2.4-8.5-2.8.2-2.2 1.3-1.4 2.7-1.6 0-.9-.4-1.2-2.9-.8-.7-2.3.3-2.8-3.8-5.3-1.6-1.8-1.8-4.2-.7-2.4-1.7-2.3-.6-1.7.6-.4-1.4-2.6.7-1.5 1.5-1.7 4.5-2.7 1.1 1 1-1 1.7.2 2.4-2.9-.2-1.2 1.4.2.9 2.5-.9.5 3.5-2.8.8.4 1.8-2.8 1.4-2.5-.1.3 1.6 2.1 1.2-5.5 1.6-5.1.2-7.8 8.4-6 1.1-3.8-.4-.2 1-1.8-.2-1.2 2.1-2.5-.5-1 2.7z;Şırnak|m926 295.6-7.1-.9-7.8 1.3-16.8-2.1-2.3 7.2-16-4.5-3.5.7-2.1 1.6-1.6-1.3-1.4.1 0 2.4-2 .9-.5 1.4-3-1.1 1.3 3.4-1.8 1.5-4.8-1.6-.3-1.6-7.9.3-6.2-3.8-3.2-.8.9 4.7 2.2 1.3 1.2 1.8-.3 1.5-1.9.3.1 1.3-.9.7 1.1 4.2-.7 1.1 1.8 2-1.1.9-1-.2.1-1-1.1.8-2.1-1.1-1.1.6-3.2-2-.4 2-2.1.4-2.2-3.6-.8 1.9.9.3.2 1.3-1 .1.3 1.6-1.2-.4-.6 1.5.7 4.6-1.6 1.3.9.6.3 1.8 3.6-2.2 1 .6-.5 1.1 1.6 4.6-.8 3.9 6.7-.7 12.4-3.5 2.8-1.8 6.1-7.3 1 .3-1.1 2.2 2.9.6 1.2-.6.4 1.3 2.6 1.9.3 1.3-1.4 1.8 1.6 5.4 2.7-.6 3.1-1.9 5.9-.2 1.8-4.6 2.1-2.1 0-1.3 1.5-.3.7-1.4-.5-1.1 2.5-.7-.1-1.2 2.9-2.9 1.8.6.5 1.9.9-.4 5.4 2.4 2.8-1.3.6-1.6 4.6-1.1 6.4 1.7 3.4 2.9 1.5-1.6.6-4.9-1.9-5.9.1-3 4.6-.5 4.1-5.9z;Tekirdağ|m70.1 110 4.5-1.2 2.5-2.8 6.9-1.9 6.8-5 1.8-4.2 5.7-5.3.8-4.6 2.2-4 12.6-2.6 4.4 1.5 1.8 1.7 4 .1 3-4.6-2-.6.2-7.3 1.8-.6.5-1.2-1.1-4 2.9-1.9 1.2-2 1-7 1.1-.4-.5-3.7-2.1-1.9 0-.9 2.5-1.7-.1-2 1.4-1.8-4.2.6-1.1-1.8-1.6 1.6-.4 1.9-1-1.9-1.3-.2-.8 2.9-3.1 4.2-1.5 0-.1-1.2-1.2-.5-2.7 1.5-.7 1.6-4.8.5-1.1 1.9-1.5-.3-1.9 2.2 1.2 1.7-1.8 3.2 1.3 2.7-.6 1.1-.8 1-2.5-.3-1.3 1.2-1-.3-1.9 1.5-4.3-.7-5.1-5.6-4.2-2.9-.8.3 1.4 1.2-.9.4.2 1.1-1.4.7-1.4-2 .7 3.4-1.1 1.3-1-1.1-1.5.5-.2-1.4 2.4.2.3-1-1.8-2.7-3.4-.3-.4-1-1.2-.1-.6 2.9-1.3-.2-.5.9-.5 2 2 2.8-1.7 1.1 1.2 2.8-5.9 4.6-1.4.1-.7 3-4.6-.8-.8 1.8 2.7 1.9-.4 3-.9.9.9 1.1 1.4-.1-2.6 1.8-.1 2.6 1.5 1.2.6 3.1 3 4.1-.3 1.7 1.9.1.9-1.2 5.3-1.3 4.5 1.1-1.8 4.1-1.8.3-2.3 2.6-1.1-.3z;Tokat|m509.9 129.6 3.6 3.2.3 1.3-1 2.3 8 1.8 2.8 3 3.1-.5 1-1.6 13.4-.3-.6 1.4-4.3 2.1-.1 2.3 1.9 4.3 1.6 1.7 3-.4.7 2.1 2.2.5 1.4-.1-.8-2.3 4.3-.4.4-1.1 4.5-1.5 4.1-.3 6.2 1.5 5.8-2.2 1.2.8.6-3.3-1.1-2.2.4-1.2 4.9-4.5 1.4-5 .9-.4 4.3-.5 2.6 2.1 4.4-1.5 3 2.2 1.6-3.5 13.1 2.8.8 2 4.2.3.8-1.8-1.5-1.8 4.4-2.2 3.9-4.2 1.5-4.6 1.1.2 1.1-1.7-1.5-1.5.1-1.5-1.2-.1-.3-1.4 1-1.3-.7-.4.4-1.4-1 .2.5-1.7-4.9 1.1-3.9-2.2-1.3 1.4-1.2 0-2.7-3.6-5.1-1 .1-2-.8-.9.5-.7-1.8-.7-.8-3.5-4.2.6-5.8 2.4-2.6-2.3-4 1-1.3-.5.5-3.6-3.8-2.2-.4-2.1-2.9-.5-1.6-3.2-2.1-1.5-1.4 1.1-.8-1-5.4 2.3-2.2-.5-1.2 1.1-.6 3.5 5 2.8-3.4.6-2.6 1.9.1 3.8-5.2 6.3-.3 2.3-2.6 2.8-5.3 2-1.7 2.1-4.8-1.7.2-1.1-2-1.2-7.8.3.3 1.8-1.4 3-3.4-.1-1.6 4.1-9.6 3.6z;Trabzon|m770 110.6-.5-3.6-1.5-2.6 3.7-6.1-1.4-1.5-2 .3-1.3-1.6.8-1.5-.7-1.7 3-3.1-3-3.5-1.1-3.8-2.3-.4-1.2-1.4-5 4-5.7 1-2.3-.7-2.1-2.3-8.5.2-4.6-3.2-2 .2-1.1-.8-3.4 1.1-4.7-1.9-4.1-4.5-3.5-1-7.3 3.8-5-1.6-1.3 2.4 0 2-1.2 1.2.9 2.3-.8 3.1 1.1 1.5-.3 2.7-1.3 1.2.9 1.7-.2 1.7.8 3.3 2.3-1.7.5 1.2 1.7.8 4.6-.1.6 2.1 1.9 1.8 2 .4.9 2.1 6.7 1.8 2.6-1.8 5 .4 1.9-2.3 1.1-4.6 2.4-.2.8-1.2 1.2 1.4-1.6 3.4.9 4.1 4 .4 0 3.1 2.5 2 3.5-2.3-1.7-1.2-.6-4.3 2.5-.3.9 1.7 1.1-.4.6 1.4-.7 1.7 1.4 2.9 1.2.2 2.9-2 1.2 1.2 1.9-.6.6 2.6 1.2.4 4.7-.5 2.1.5z;Tunceli|m766.3 174.6-2.1-1.7-6.3 1.4-3.6-.7-5.6 1.9-13.4-4.2-.7 2.4.8 3.4-9.8 5.3-2.2.2-1.5-1.9.7-3.3-3.3 1.5-3.3-.1-5.1 2.9-1.6.2-1.2-2.3-10.3 2.4-1.7 4.6-3.2 3-1.3-.9-1.1 1.9-1.4-.1-3.9-1.8-1.7 1.1-.2 3.3 3.4.1 4.2 1.8-3 2.1-7 1.5.2 1.3 1.1.6-2.1 3.1 1.7 7.7 1.2 1-.5 1.9.7.7-2.1 1.9-.6 2.8 3.7.8 5.3-1.3 8 .3 2 1.2 7.8.9 2.6 2.7 3.1.9 1.2 2.1 2.2-.9 2.4 1.5 1.3-.3 1.2-3.3.8.6 1.9-1.1.7.9 2.5-.4 2 1.2 1 0-.5-1.4 1.2-.9 4.2.9-.1-1.8 4-4.5-.3-1.6 1.7-4.2-2-3.4 2.4-2.9 1.3-.2.9-1.4-.4-4.5 1.9-1.2.6-2.1 1.9-2-.4-2.7 1.1-.8 3.7 1.4 2.1-3 4.2-1.4 2.8-5.2-.5-3.2z;Uşak|m231.4 223.9-5.1-1.3-1.6-4.6-10.3-.4-3.4-1.2-4.3 2.2-2.5.2-.1 2.1-1.4 1.1-4.2-1.4-3.6 3.7-2.8 1.6-1.3-.1-3.1-3.5-2.7-1.3-5.5 8.5-4.7 2.2-3.4.4-1.7 3.3-.6 4.8-1.2 2.5 1.2 5.3-3.7 6.6 4.1 3.4 1.8 5 2.1-1 1.8 1.2 1.5-.1-.1-.8 2 .9 1.3-.4.4 1.1 2-1.2 2.2.2 2.9 1.3 0 1.9 1.3 1.4.7-1.8-.8-2.3.7 0-.2-.9 1.6-.1 2.7-3.8 4.4-1.8 1.7.3 2.8 3.1 3.1-.9 3.1 1.9-.1 1 1.3.1.2-2.9.7-.2-.8-3.7 1.7-1.9-1.8-.9.2-2.2 2.7.1-.7-1 1-1.6 6.2 0 .9-1 .9-4.4 3.2-5.8 1.8-.7-1.5-1.5.3-3.2 2.9-1.8 1.8 0 1-3.4-.4-1.2z;Van|m900.3 210.8 1.8 1.2 2.5 5.4 3.9.3 2 1.3-.8 4.4-2.5 3.1-5.6 3.3-7.6 12.4-6.5 5.2 2.1 7.5-.2 1.7-.8.7-3.1-.6-2.7 1 .4 3 1.8.7 1.8 2.8-.4 1.7-1.5.6-1.6 2.4-.4 2.3 1.4 1.5-.4 3.8 2.7 2 .5 3.9 1.4.5 5.8 11 16.8 2.1 7.8-1.3 7.1.9 9.2-2 8.6 1.4 10.8-4 1.8 2-.3 2.8 1 1.2 1.5-.8 4.2.2 5.1-3.1 5.7-1.8-1.5-1.3.6-1.5-.8-1.1-3.6-1-2.9.6-2.1-1.3.1-1.3 1.4-2.4-.6-1.4 3.2-4.5 1.4-4.4 1.8-.3-.7-2.1 2.2-.7 1-4.9-.5-2.2 4.7-3.4 1-2.5-2.6-1.2-.7-1.7-3.6 1.8-.9-1.1-2.2.1-1-1.4 1-.9-.9-2.6 1.2-3.7-.8-1.8.6-6.3-2.5-1.4.5-1.9-1.5-2.9 1.4-1 .3-3.3 1.5-1.7-1.1-1.2.3-.9-1.2-.9-1.6.2 0-1.3-1.8-1.3.4-1.8-1.5-1.1.6-1-1.1-.5.6-1.2-1-1.2.5-1.2 1.5-.7-1-3.6 1.8-1.3-1-1.3.3-1.1-2.4-3.1-3.6-1.8.3-2.5-.9-.9 1.2-1.9-1.4-.6-.4-2.8-1.8-1.7-2.9-.6-3.7 1.4-3 2-6.1 7.9-1.2.1-3.4-.1-6.8-7.9-4.1-2.4-5.5-.7-3 .8-2.7 1.5-3.5 10-7.5 6.5-.8 2.3z;Yalova|m202.9 108.3.6-.4.4-1-.5-.6.5-1.1-.1-2.3 2-.7-.4-.7 1-.6.4-.8-.4-.3 0-.1-.3-.4 0-.1-.1-.1-.1-.1-.3-.6-.7-.6-.2-.7 0-.5-.2-.1 0-.1-.1.5-.3.4 0-.2-.2 0 0 .2-.1.1-.1.2-.1.1-.2-.3-.1.2-.3 0 .1.1-.2 0-.2.3-.2.1-.1.3-.1.1-.2-.1.3.3-.3-.1.1.1-.2.5-.2-.1 0 .2-.3.1.1.2-.6 0-.2.2 0-.1-.1 0 0 .2-.1 0-.3-.1-.3.2-.6-.2-.4-.2 0-.1-.1 0-.6-.4-.3.1-.3 0-.6.3-.7.9-.7.6-1.6.3-.7.3-.4 0-.5.3-.1-.1-.1.1-.1-.1-.1.1-.3 0-.1.1-.3.1-.6-.1-.2 0-.1.1.2-.3-.1.1-1.1.2-1.1.1-.6-.1-.9.1-.7 0-.4-.3-.4-.1.1.3 0 .1-.4.5-.4 0 .1-.1-1.4.4-1.3-.2-.6.2-.7-.3-.4 0-.6.1-.5 0-.6.2-.3-.2-.2.1-.4-.1-1.5.9-.7 1 .1-.1-.1.4-.6.4-.5.4-.6.4-.7.2-.8.6-1.2.5-.9.2-.6.2-.2.2-1 .2-.3.3-.2 0-.1.2-.5.3-.3.8-.3.1-.1.2 0 1.1.6.1.3.2 1.1.1.3.2 0 .1.2 0-.2-.1.2 0 .5.1.1-.1.4.2.3 0 .3.5.7.5.5.8 0-.1.1.2.6.1.1.2.6.1.7.4.3 0 .3.2.5 0 .2-.1.9.2.2.1.2.2.1 0 .3-.5.3 0 .1-.2.6-.1.1-.1.4 0-.8-1.1 1.9-6.2 1.5 1.2 1.2-.9.8.5 2.5-.5.9 2.2 3.2 1.5 1.5-1.1 3 .8 1.6-3 5.1 1.9.6-1.5z;Yozgat|m505.1 128.8-5 4.1-2.6-.7-1.1-2.4-1.2.6-.6 1.3 1 1.8 0 2.2 2.3-.1.1.6-2.9 2.4.3 1 2.2.7-.3 1.7-1.9 2.4-2.4-.4-1.9 1.4-6.4.2-2.4.9 0-2.8-1.1-1.2-2.2 2.9-2 .7-5.8-1.6-1.3.5-1.2 3.2-2.6 1.3-2.2-.6-.6-1.8-3.4-.9-2.6-.2-1.7 2.7-3.1 1-3.7-.3-2.1-2.2-2.1 2.6-3.7 2-.1 2.1-1.5 1.2-.2 1.6 2.8 2.8 3.5-.4 1.4 3.1.9 0 1.1 2.3 2.2 1.5 4.4-.6 3.4 2 1.3-.1-.1 1.4-2 1.1 2.6 2.4 0 1.8 1 .3 0 6.8 5.1 2.6.6 1.3 1.5-.4 1.3.7.5 1.3 5.3 5.3 4.2-1.1.7-2.3 1.1.3.7-1.4.9 0-.5 2.2 1.2 2 .9 0-1.8 3.3.3.7 2.2.2.1 2-2 2.9 1.1 2.1 3 0-.3 3.6 1.3 2.3.3-.9.5 2.1 1.3-1.2 1.2 1.5 2.9 1.2 1.8-.6 2.5 1.8.7-.8 1.9 1.1 3.7-1.8 1.1 1.7 3.2-.1-3.5-2.2 2.2-2.5 2 .8 1.2-.4-.3-2.3-1 0 .7-1.3-1.4 0-.2-1 1.6-3.4 2.1-.5.1-.8 1.4.9.6-.6 3.4.2 2.8-2.7 3.4.5.9-.8-.2-2.7 1.6-1-.4-1.2.7-.3.1.8 3.8-1.5 1.6-4.7-1.4-4.4 1.2-4.7 3-.9 4 2.4 3.4-.4 3-2.7.6-3.2-.6-3.5 1.3-2.7-.7-1-2.6-.8-2.8-2.9 1.4-6.1-3.9-2.2-1.2-4-1.9-4.3.1-2.3 4.3-2.1.6-1.4-13.4.3-1 1.6-3.1.5-2.8-3-8-1.8 1-2.3-.3-1.3-3.6-3.2-3.7.6z;Zonguldak|m337.7 40.2-3.4 1-1.8 1.8-4.8 1.2.1.8-3.1 1.2-3.3 2.7.4.4-1.6-.1-.4 1.2-6.7 3.6-4.5 1.2-3.4 2.4-3.3.8-.5 1.5 1.5 1.2-.2.8-.7-.7-.4 2.2.7 1.8-3.5 5-2.5 1.5 1.8 4.5-.2 1.6 3.5.2 12.4-2 8.2 1.4 3.2 1.4 3.8-.3.9-1.5 1.9-.7 0-1.8 3.4-3.6.7-2.3 1.9-.1 1.6-3.7 2.4-1.9 3.8-.5-.3-2.1 2.1-2.2.6-4.3-1.1-1.7.8-1-2.7-3.1-.8-4.5-2.7 1.6-.7-2z';
+const TR_TONES='250430053503454320544242241550111320011020100331152242151333211504435204455312342';
+</script>
+<script>
 'use strict';
 const $ = id => document.getElementById(id);
 const KEY = 'ders-linkleri-v1';
@@ -466,8 +609,13 @@ const COLORS = [['Mavi','#8fb8ea'],['Yeşil','#8fd0ac'],['Kırmızı','#f0989c']
 const OLD_COLORS = ['#2477c9','#2c9560','#d0444f','#8457c5','#dd7a1f','#14939c','#cc4b91','#bf9a13'];
 const pastel = c => COLORS[OLD_COLORS.indexOf(c)]?.[1] || c;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const EMPTY = () => ({ courses: [], items: [], events: [], slots: [], hours: [], study: [], trips: 0, city: '', visited: [] });
-const PAGES = { today: 'Bugün', study: 'Çalışma planı', summary: 'Haftalık özet', events: 'Ödev ve sınavlar', program: 'Ders programı', courses: 'Dersler', home: 'Susam’ın evi' };
+const EMPTY = () => ({ courses: [], items: [], events: [], slots: [], hours: [], study: [], exams: [], topics: [], trips: 0, city: '', visited: [] });
+const EXAM_TYPES = { tyt: 'TYT', ayt: 'AYT', lgs: 'LGS', ders: 'Ders denemesi', diger: 'Diğer' };
+// Hazır satırlar: ders adı ve soru sayısı
+const AYT_FIELDS = { say: ['Sayısal', 'Matematik 40,Fizik 14,Kimya 13,Biyoloji 13'], ea: ['Eşit ağırlık', 'Matematik 40,Edebiyat 24,Tarih-1 10,Coğrafya-1 6'],
+  soz: ['Sözel', 'Edebiyat 24,Tarih-1 10,Coğrafya-1 6,Tarih-2 11,Coğrafya-2 11,Felsefe grubu 12,Din 6'], dil: ['Dil', 'Yabancı dil 80'] };
+const PRESETS = { tyt: 'Türkçe 40,Sosyal 20,Matematik 40,Fen 20', lgs: 'Türkçe 20,Matematik 20,Fen 20,İnkılap 10,Din 10,İngilizce 10' };
+const PAGES = { today: 'Bugün', study: 'Çalışma planı', summary: 'Haftalık özet', events: 'Ödev ve sınavlar', exams: 'Denemeler', program: 'Ders programı', courses: 'Dersler', home: 'Susam’ın evi' };
 // 81 il: ad ve şehir merkezinin enlemi, boylamı
 const CITIES = Object.fromEntries(('Adana 37 35.32,Adıyaman 37.76 38.28,Afyonkarahisar 38.76 30.54,Ağrı 39.72 43.05,Aksaray 38.37 34.03,Amasya 40.65 35.83,Ankara 39.93 32.86,Antalya 36.89 30.7,Ardahan 41.11 42.7,Artvin 41.18 41.82,' +
   'Aydın 37.85 27.84,Balıkesir 39.65 27.89,Bartın 41.64 32.34,Batman 37.89 41.13,Bayburt 40.26 40.23,Bilecik 40.14 29.98,Bingöl 38.88 40.5,Bitlis 38.4 42.11,Bolu 40.74 31.61,Burdur 37.72 30.29,' +
@@ -534,7 +682,17 @@ function clean(d) {
     if (city) visited.push(city);
   }
   visited = [...new Set(visited)];
-  return { courses, items, events, slots, hours, study, trips, city, visited };
+  // Denemeler ve tekrar edilecek konular (eski yedeklerde yoktur)
+  const int = v => Number.isInteger(v) && v >= 0 && v <= 9999;
+  const exams = list(d.exams).filter(x => x && str(x.id) && isDate(x.date) && Object.hasOwn(EXAM_TYPES, x.type)).map(x => ({
+    id: x.id, date: x.date, name: str(x.name).slice(0, 120), type: x.type, field: x.type === 'ayt' && Object.hasOwn(AYT_FIELDS, x.field) ? x.field : '',
+    rule: [0, 3, 4].includes(x.rule) ? x.rule : 4, at: Number(x.at) || 0,
+    rows: list(x.rows).filter(r => r && str(r.name).trim() && int(r.right) && int(r.wrong))
+      .map(r => ({ name: r.name.trim(), count: int(r.count) && r.count >= r.right + r.wrong ? r.count : 0, right: r.right, wrong: r.wrong })) }))
+    .filter(x => x.rows.length);
+  const topics = list(d.topics).filter(t => t && str(t.id) && str(t.title).trim() && isDate(t.date)).map(t => ({
+    id: t.id, title: t.title.trim(), course: ids.has(t.course) ? t.course : '', courseName: str(t.courseName), date: t.date, reviews: list(t.reviews).filter(isDate).slice(0, 3) }));
+  return { courses, items, events, slots, hours, study, exams, topics, trips, city, visited };
 }
 function load() {
   const raw = localStorage.getItem(KEY);
@@ -634,7 +792,7 @@ function fillCourses(sel, value, first) {
     ...state.courses.map(c => el('option', { value: c.id, textContent: c.name })));
   sel.value = value;
 }
-function openView(id) { view = id; studyDay = today(); summaryBack = 0; resetStudy(); $('search').value = ''; render(); }
+function openView(id) { view = id; studyDay = today(); summaryBack = 0; resetStudy(); resetTopic(); examOpen = false; $('search').value = ''; render(); }
 $('back').onclick = () => openView('courses');
 // Dersler sayfasında arama kutusuna yazılınca kartların yerine sonuçlar çıkar
 const searching = () => view === 'courses' && !!norm($('search').value);
@@ -644,7 +802,7 @@ function render() {
   const course = state.courses.find(c => c.id === view), inCourse = !PAGES[view];
   const tab = (id, n) => el('button', { className: 'tab', onclick: () => openView(id), 'aria-current': String(view === id || (id === 'courses' && inCourse)) },
     el('span', { textContent: pageName(id) }), el('span', { className: 'n', textContent: n }));
-  $('nav').replaceChildren(tab('today', ''), tab('study', studyOn(today()).filter(t => !t.done.includes(today())).length || ''), tab('summary', ''), tab('events', state.events.filter(v => !finished(v)).length || ''),
+  $('nav').replaceChildren(tab('today', ''), tab('study', studyOn(today()).filter(t => !t.done.includes(today())).length || ''), tab('summary', ''), tab('events', state.events.filter(v => !finished(v)).length || ''), tab('exams', ''),
     tab('program', ''), tab('courses', state.courses.length || ''), tab('home', ''));
   $('title').textContent = pageName(view) ||(course ? course.name : view === 'none' ? 'Dersi belli olmayanlar' : 'Tümü');
   $('back').hidden = !inCourse;
@@ -653,13 +811,15 @@ function render() {
   $('list').hidden = $('hideWrap').hidden = !inCourse && !searching();
   $('eventForm').hidden = view !== 'events';
   $('slotMore').hidden = view !== 'program';
-  $('studyForm').hidden = $('dayNav').hidden = view !== 'study';
+  $('studyForm').hidden = $('dayNav').hidden = $('topicSec').hidden = view !== 'study';
+  $('examForm').hidden = view !== 'exams' || !examOpen;
   const keep = [$('eCourse').value, $('sCourse').value, $('tCourse').value].map(v => state.courses.some(c => c.id === v) ? v : '');
   fillCourses($('eCourse'), keep[0], [['', 'Otomatik bul']]);
   fillCourses($('tCourse'), keep[2], [['', 'Ders seç']]);
   fillCourses($('sCourse'), keep[1], [['', state.courses.length ? 'Ders seç' : 'Önce ders ekle']]);
   renderBuddy();
   renderPage();
+  renderTopics();
   renderHome();
   $('editCourse').hidden = !course;
   fillCourses($('target'), course ? view : 'auto', [['auto', 'Dersi otomatik bul']]);
@@ -711,6 +871,8 @@ function renderPage() {
     if (!slots.length) out.push(empty(state.slots.length ? 'Bugün dersin yok.' : 'Ders programını girersen bugünkü derslerin burada görünür.'));
     out.push(h2('Bugünkü çalışma planı'), ...studyList(today()));
     out.push(el('button', { textContent: studyOn(today()).length ? 'Planı düzenle' : 'Plan yap', className: studyOn(today()).length ? '' : 'primary', onclick() { view = 'study'; studyDay = today(); render(); } }));
+    const again = dueTopics();
+    if (again.length) out.push(h2('Bugün tekrar et'), ...again.map(t => topicRow(t)));
     const near = open.filter(v => daysLeft(v) <= 14);
     out.push(h2('Yaklaşan ödev ve sınavlar'), ...near.map(eventRow));
     if (!near.length) out.push(empty('Önümüzdeki 14 günde ödev veya sınav yok.'));
@@ -726,6 +888,8 @@ function renderPage() {
     out.push(...homePage());
   } else if (view === 'summary') {
     out.push(...summaryPage());
+  } else if (view === 'exams') {
+    out.push(...examsPage());
   } else if (view === 'events') {
     const old = state.events.filter(finished).sort(byDate).reverse();
     out.push(...open.map(eventRow));
@@ -794,6 +958,7 @@ const MOODS = ['ready', 'kolonya', 'happy', 'party', 'sleepy', 'watch', 'worried
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const buddyName = () => typeof prefs.buddyName === 'string' && prefs.buddyName || 'Susam';
 let greeting = false, buddyKey = '', buddyTimer;
+let farewell = 0, farewellTimer; // ders bitince ikram: çalışılan dakika, 0 ise yok
 
 // [hal, büyük yazı, küçük yazı]
 function buddyMood(hour = new Date().getHours()) {
@@ -819,47 +984,50 @@ function greetText() {
 }
 
 const FUR = '#d6aa6c', FUR_DARK = '#a97c45', CREAM = '#f8ead0', ARM = '#c4965a';
-const ink = d => `<path class="ink" d="${d}"/>`;
+const ink = (d, cls = '') => `<path class="ink${cls}" d="${d}"/>`;
 const mirror = s => `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
 const both = s => s + mirror(s);
 function catHead(mood, extra = '') {
   const ear = `<path d="M54 58L52 26q1-9 9-5l28 17z" fill="${FUR}" stroke="${FUR}" stroke-width="6" stroke-linejoin="round"/><path d="M60 47l-1-18 16 11z" fill="#efb9b4" stroke="#efb9b4" stroke-width="3" stroke-linejoin="round"/>`;
   const eye = (r = 7, y = 70) => both(`<circle cx="77" cy="70" r="11.500" fill="#ffd84f" stroke="#8a6230" stroke-width="1.500"/><circle cx="77" cy="${y}" r="${r}" fill="#3b2d28"/>`) + '<circle cx="80" cy="66.500" r="2.800" fill="#fff"/><circle cx="126" cy="66.500" r="2.800" fill="#fff"/>';
-  const smile = ink('M100 88q-5 8-12 4M100 88q5 8 12 4');
+  const smile = ink('M100 88q-5 8-12 4M100 88q5 8 12 4', ' mouth');
   const laugh = ink('M67 72q10-12 20 0M113 72q10-12 20 0') + '<path d="M89 90q11 5 22 0q-1 15-11 15t-11-15z" fill="#8c3b45"/><path d="M94 101q6-5 12 0q-6 6-12 0z" fill="#f29a9f"/>';
   const face = {
     happy: laugh, party: laugh,
     sleepy: ink('M67 69q10 9 20 0M113 69q10 9 20 0') + '<ellipse cx="100" cy="94" rx="4" ry="4.500" fill="#8c3b45"/>',
-    worried: eye(4.5, 71) + ink('M64 55l16-7M136 55l-16-7') + ink('M88 95q3-5 6 0t6 0t6 0t6 0') + '<path class="drop" d="M146 40q9 13 0 17q-9-4 0-17z" fill="#8cc9ee"/>',
+    worried: eye(4.5, 71) + ink('M64 55l16-7M136 55l-16-7') + ink('M88 95q3-5 6 0t6 0t6 0t6 0', ' mouth') + '<path class="drop" d="M146 40q9 13 0 17q-9-4 0-17z" fill="#8cc9ee"/>',
     fal: eye(6, 76) + smile,
-    watch: eye(6, 73)+ both(`<path d="M63 71a14 14 0 0 1 28 0z" fill="${FUR}"/>`) + ink('M65 70h24M111 70h24M66 56l18 3M134 52l-18 4') + ink('M91 96q9-6 18 0'),
+    study: both('<circle cx="77" cy="70" r="11.500" fill="#ffd84f" stroke="#8a6230" stroke-width="1.500"/><circle cx="77" cy="74.500" r="6.500" fill="#3b2d28"/>') + '<circle cx="79.500" cy="73" r="2" fill="#fff"/><circle cx="125.500" cy="73" r="2" fill="#fff"/>' + ink('M92 90q8 7 16 0', ' mouth'),
+    relax: ink('M67 72q10-9 20 0M113 72q10-9 20 0') + smile,
+    watch: eye(6, 73)+ both(`<path d="M63 71a14 14 0 0 1 28 0z" fill="${FUR}"/>`) + ink('M65 70h24M111 70h24M66 56l18 3M134 52l-18 4') + ink('M91 96q9-6 18 0', ' mouth'),
   }[mood] || eye() + smile;
   return `<g class="head">${both(ear)}<ellipse cx="100" cy="74" rx="55" ry="44" fill="${FUR}"/><ellipse cx="100" cy="86" rx="59" ry="31" fill="${FUR}"/>
-    <path d="M100 32v13M89 34v9M111 34v9" stroke="${FUR_DARK}" stroke-width="5" stroke-linecap="round"/>
-    ${both(`<path d="M47 74l12 2M48 86l11-1" stroke="${FUR_DARK}" stroke-width="4" stroke-linecap="round"/><ellipse cx="64" cy="87" rx="7" ry="4.500" fill="#efa79d" opacity=".75"/><ellipse cx="89" cy="92" rx="15" ry="12" fill="${CREAM}"/>`)}
+    <path class="stripe" d="M100 32v13M89 34v9M111 34v9" stroke="${FUR_DARK}" stroke-width="5" stroke-linecap="round"/>
+    ${both(`<path class="stripe" d="M47 74l12 2M48 86l11-1" stroke="${FUR_DARK}" stroke-width="4" stroke-linecap="round"/><ellipse cx="64" cy="87" rx="7" ry="4.500" fill="#efa79d" opacity=".75"/><ellipse cx="89" cy="92" rx="15" ry="12" fill="${CREAM}"/>`)}
     ${face}<path d="M94 81h12q-1 7-6 7t-6-7z" fill="#d98582"/>
-    ${both('<path d="M60 92l-22-3M61 98l-21 4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>')}${extra}</g>`;
+    ${both('<path class="whisk" d="M60 92l-22-3M61 98l-21 4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>')}${extra}</g>`;
 }
-const arm = d => `<path class="arm" d="${d}"/>`;
+const arm = d => `<path class="arm" d="${d}"/><path class="arm tip" pathLength="100" d="${d}"/>`;
 // İnce belli: bardak ve buhar ayrı, tabak ayrı
 const GLASS = '<path class="steam" d="M5-6q-5-6 0-12t0-12M14-6q-5-6 0-12t0-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M0 0h19q-4 9-4 14t4 14q-1 6-9.500 6t-9.500-6q4-9 4-14t-4-14z" fill="#fff" opacity=".7"/><path d="M2 5h15q-3 6-3 10t3 13q-1 4-7.500 4t-7.500-4q3-9 3-13t-3-10z" fill="#c9603a"/>';
 const SAUCER = '<ellipse cx="9.500" cy="36" rx="17" ry="4" fill="#fff"/><path d="M-3 36h25" stroke="#e58c8c" stroke-width="2"/>';
 // Kuyruk, gövde, kafa ve tasma; öndeki patiler dışarıdan verilir
 const catBody = (mood, front) => `<g class="cat"><path class="tail" d="M138 168q46 4 40-30q-3-15-15-11" fill="none" stroke="${FUR_DARK}" stroke-width="17" stroke-linecap="round"/>
     <ellipse cx="100" cy="146" rx="65" ry="43" fill="${FUR}"/><ellipse cx="100" cy="155" rx="42" ry="32" fill="${CREAM}"/>
-    ${both(`<ellipse cx="74" cy="183" rx="21" ry="10" fill="${FUR}"/><path d="M67 184v5M75 185v5" stroke="${FUR_DARK}" stroke-width="2.500" stroke-linecap="round"/>`)}
+    ${both(`<ellipse class="foot" cx="74" cy="183" rx="21" ry="10" fill="${FUR}"/><path class="toe" d="M67 184v5M75 185v5" stroke="${FUR_DARK}" stroke-width="2.500" stroke-linecap="round"/>`)}
     ${catHead(mood)}<path d="M66 113q34 17 68 0" fill="none" stroke="#e58c8c" stroke-width="7" stroke-linecap="round"/>
     <circle cx="100" cy="128" r="9" fill="#3567b0"/><circle cx="100" cy="128" r="5.500" fill="#fff"/><circle cx="100" cy="128" r="3.500" fill="#86c5ec"/><circle cx="100" cy="128" r="1.700" fill="#26303f"/>
     ${front}</g>`;
 function catSvg(mood) {
   const tea = `<g transform="translate(166 74)">${GLASS}${SAUCER}</g>`;
-  const bottle = '<g transform="translate(180 88) rotate(118)"><rect x="-11" y="-8" width="22" height="40" rx="6" fill="#fff" opacity=".75"/><rect x="-8" y="4" width="16" height="25" rx="4" fill="#f3e28b"/><rect x="-5" y="-17" width="10" height="10" fill="#fff"/><rect x="-7" y="-21" width="14" height="6" rx="2" fill="#7fb79a"/><circle cx="0" cy="16" r="6" fill="#ffd84d"/><path d="M0 10q5-5 8-2q-3 4-8 2z" fill="#7fb79a"/></g>'
-    + ['203 106', '209 110', '199 112'].map(p => `<g transform="translate(${p})"><path class="drop" d="M0 0q5 7 0 10q-5-3 0-10z" fill="#e2c94a"/></g>`).join('');
+  const bottle = '<g transform="translate(196 117) rotate(112) scale(1.15)"><rect x="-11" y="-8" width="22" height="40" rx="6" fill="#fff" opacity=".75"/><rect x="-8" y="4" width="16" height="25" rx="4" fill="#f3e28b"/><rect x="-5" y="-17" width="10" height="10" fill="#fff"/><rect x="-7" y="-21" width="14" height="6" rx="2" fill="#7fb79a"/><circle cx="0" cy="16" r="6" fill="#ffd84d"/><path d="M0 10q5-5 8-2q-3 4-8 2z" fill="#7fb79a"/></g>'
+    + ['221 131', '228 136', '217 141'].map((p, i) => `<g transform="translate(${p})"><path class="drop" style="animation-delay:${i * .4}s" d="M0 0q5 7 0 10q-5-3 0-10z" fill="#e2c94a"/></g>`).join('');
   const down = arm('M60 128q-7 22 7 42');
   // Kafanın arkasında kalan ve önüne gelen patiler
   const front = {
     ready: down + arm('M142 130q26 6 32-14') + tea,
-    kolonya: down + arm('M142 130q24 2 34-26') + bottle,
+    // Patiyi şişeyle birlikte ileri uzatır: ikram
+    kolonya: down + '<g class="offer">' + arm('M140 134q24 10 47-14') + bottle + '</g>',
     happy: both(arm('M56 132q-28-8-30-38')),
     party: arm('M58 130q-20 12 2 26') + '<g class="wave"><path d="M168 82l-4-30l30 4l6 24z" fill="#f2a0a6"/><path d="M174 74l-2-13l14 2l3 10z" fill="none" stroke="#fff" stroke-width="2"/></g>' + arm('M144 130q28-10 28-46'),
     worried: both(arm('M62 146q-24-12-8-44')),
@@ -884,20 +1052,22 @@ const roadSign = (x, y, name) => {
   const w = name.length > 9 ? 104 : 78, left = x > 180 ? x + 78 - w : x, fit = name.length > 12 ? ` textLength="${w - 10}" lengthAdjust="spacingAndGlyphs"` : '';
   return `<g class="sign" transform="translate(${left} ${y})"><path d="M${w / 2} 22v${170 - y - 22}" stroke="#8d8793" stroke-width="5"/><rect width="${w}" height="23" rx="5" fill="#2f7d5c" stroke="#fff" stroke-width="2"/><text x="${w / 2}" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700"${fit}>${name}</text></g>`;
 };
+// Sürüşteki kol ve bacak; ikinci çizgi yalnızca beyaz patili renkte görünür
+const limb = (d, w) => ['', ' tip'].map(t => `<path class="limb${t}" d="${d}" pathLength="100" fill="none" stroke="${ARM}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 function rideSvg(city) {
   return `<svg class="ride" viewBox="0 0 360 190" aria-hidden="true">${scenery()}${roadSign(278, 78, city)}
     <circle class="puff" cx="72" cy="150" r="7" fill="#fff"/><circle class="puff" cx="66" cy="146" r="5" fill="#fff"/>${wheel(116)}${wheel(252)}
-    <g class="rider"><path d="M112 108q-30 4-30-22" fill="none" stroke="${FUR_DARK}" stroke-width="12" stroke-linecap="round"/>
+    <g class="rider"><path class="rtail" d="M112 108q-30 4-30-22" fill="none" stroke="${FUR_DARK}" stroke-width="12" stroke-linecap="round"/>
     ${BIKE}
-    <ellipse cx="150" cy="92" rx="34" ry="28" fill="${FUR}"/><ellipse cx="160" cy="96" rx="19" ry="19" fill="${CREAM}"/><path d="M152 112q24 0 26 24h12" fill="none" stroke="${ARM}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="150" cy="92" rx="34" ry="28" fill="${FUR}"/><ellipse cx="160" cy="96" rx="19" ry="19" fill="${CREAM}"/>${limb('M152 112q24 0 26 24h12', 13)}
     <g transform="translate(80 -2) scale(.76)">${catHead('ready', HELMET)}</g>
-    <path d="M168 90q20 4 36-8" fill="none" stroke="${ARM}" stroke-width="12" stroke-linecap="round"/></g></svg>`;
+    ${limb('M168 90q20 4 36-8', 12)}</g></svg>`;
 }
 // Mola sahnesinin parçaları (kedinin ölçülerine göre; eksi x kedinin solundaki yer)
 const steamAt = (x, y) => `<path class="steam" d="M${x} ${y}q-6-7 0-14t0-14M${x + 11} ${y}q-6-7 0-14t0-14" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`;
 const TABLE = '<path d="M-44 164l-4 24M8 164l4 24" stroke="#a5754c" stroke-width="6" stroke-linecap="round"/><rect x="-58" y="157" width="82" height="9" rx="4" fill="#c79a6b"/>';
 const STOVE = '<rect x="-42" y="165" width="52" height="23" rx="5" fill="#8d8793"/><circle cx="-28" cy="177" r="3.500" fill="#fff"/><path d="M-38 165h44" stroke="#5d5560" stroke-width="5" stroke-linecap="round"/><g class="flame"><path d="M-34 163q-4-8 3-14q0 7 6 7q-2-9 6-13q0 9 6 11q3-2 3-6q8 8 2 15z" fill="#ff9d3c"/><path d="M-22 163q-3-6 4-11q6 6 3 11z" fill="#ffe27a"/></g>';
-const sipping = cup => `<g class="sip-arm">${arm('M142 134h37.600')}</g><g class="sip-glass"><g transform="translate(168.500 94)">${cup}<circle cx="16" cy="25" r="7.500" fill="${ARM}"/></g></g>`;
+const sipping = cup => `<g class="sip-arm">${arm('M142 134h37.600')}</g><g class="sip-glass"><g transform="translate(168.500 94)">${cup}<circle class="paw" cx="16" cy="25" r="7.500" fill="${ARM}"/></g></g>`;
 const FINCAN = steamAt(5, -4) + '<path d="M23 8q13 1-1 14" fill="none" stroke="#b8606c" stroke-width="3.500"/><path d="M-3 3h28q-1 25-14 25t-14-25z" fill="#fff" stroke="#b8606c" stroke-width="2"/><path d="M0 12h22" stroke="#e58c8c" stroke-width="4"/><ellipse cx="11" cy="3" rx="14" ry="4" fill="#4a2b1f" stroke="#b8606c" stroke-width="2"/>';
 const restArm = () => arm('M60 128q-7 22 7 42'), otherArm = () => arm('M140 128q8 22-6 42'); // boşta duran patiler
 function pot() {
@@ -949,6 +1119,16 @@ const FORTUNES = ['Fincanında bir yol görünüyor. Sonunda da güzel bir not v
   'Balık çıktı. Aklında tutacağın bilgiler bol olsun!', 'Bir merdiven var. Her tekrar bir basamak demek.', 'Fincanın dibi tertemiz. Yeni bir sayfa açmanın tam zamanı!'];
 let asking = false, refusal = '', refusalTimer, choice = {}; // choice: henüz yola çıkmadan yapılan seçimler
 
+// Haftada bir yedek hatırlatması: kayıt varsa, son yedekten (hiç yoksa ilk fark edişten) 7 gün sonra
+const isDay = v => /^\d{4}-\d\d-\d\d$/.test(v);
+function backupDue() {
+  if (timer || !['courses', 'items', 'events', 'study', 'exams', 'topics'].some(k => state[k].length)) return '';
+  const last = isDay(prefs.lastBackup) ? prefs.lastBackup : '';
+  if (!last && !isDay(prefs.backupSeen)) setPref('backupSeen', today());
+  if (prefs.backupLater === today() || daysBetween(last || prefs.backupSeen, today()) < 7) return '';
+  return last ? 'Bu hafta yedek almadın, alalım mı?' : 'Hiç yedek almadın, alalım mı?';
+}
+const backupLater = () => el('button', { type: 'button', className: 'later', textContent: 'Sonra', onclick() { setPref('backupLater', today()); renderBuddy(); } });
 // Yaklaşan (14 gün) ve gecikmiş işler, en yakın tarih önce
 const reminders = () => state.events.filter(v => !finished(v) && daysLeft(v) <= 14).sort(byDate);
 function reminderText(v) {
@@ -984,11 +1164,19 @@ function askBreak(r) {
 
 function renderBuddy() {
   const box = $('buddy');
-  if (!timer && !(view === 'today' || (view === 'study' && studyDay === today()))) { box.replaceChildren(); buddyKey = ''; return; }
-  const mood = greeting ? greetText() : buddyMood(), d = today(), tasks = studyOn(d).filter(t => !t.done.includes(d));
-  const due = timer || prefs.buddyOff ? [] : reminders(), bubble = due.length ? [reminderText(due[0]), due.length - 1] : null;
+  // Sayaç başlayınca (geri alınca da) ya da karakter gizlenince veda biter
+  if (farewell && (timer || prefs.buddyOff)) { farewell = 0; clearTimeout(farewellTimer); }
+  const usual = view === 'today' || (view === 'study' && studyDay === today());
+  if (!timer && !usual && !farewell) { box.replaceChildren(); buddyKey = ''; return; }
+  const mood = farewell ? ['kolonya', 'Eline sağlık!', `${minText(farewell)} çalıştın. Buyur, bir kolonya ikram edeyim, ferahla!`] : greeting ? greetText() : buddyMood(), d = today(), tasks = studyOn(d).filter(t => !t.done.includes(d));
+  const due = timer || prefs.buddyOff || !usual ? [] : reminders(), ask = usual ? backupDue() : '';
+  // Önce ödev ve sınav, sonra konu tekrarı; yedek hatırlatması bunların altında ayrı satır olur
+  const again = timer || prefs.buddyOff || !usual || due.length ? [] : dueTopics();
+  const bubble = due.length ? [reminderText(due[0]), due.length - 1, 'events'] : again.length ? [`“${again[0].title}” konusunu bir tekrar edelim mi?`, again.length - 1, 'topics'] : null;
+  const askLine = prefs.buddyOff && view === 'today' ? ask : '';
+  const askRow = text => el('p', { className: 'backup-line' }, text, el('button', { type: 'button', textContent: 'Yedek al', onclick: () => $('export').click() }), backupLater());
   // Değişen bir şey yoksa yeniden çizme, yoksa hareketler baştan başlar
-  const key = JSON.stringify([timer && [!!timer.from, timer.task, timer.course, timer.target, timer.arrived, timer.fromCity, timer.toCity, timer.reason, timer.fortune, asking, refusal], timer ? 0 : [mood, tasks.map(t => [t.id, t.title, t.minutes]), bubble], state.city, state.courses.map(c => c.id + c.name), buddyName(), prefs.buddyOff]);
+  const key = JSON.stringify([timer && [!!timer.from, timer.task, timer.course, timer.target, timer.arrived, timer.fromCity, timer.toCity, timer.reason, timer.fortune, asking, refusal], timer ? 0 : [farewell, usual, mood, tasks.map(t => [t.id, t.title, t.minutes]), bubble, ask, askLine], state.city, state.courses.map(c => c.id + c.name), buddyName(), prefs.buddyOff]);
   if (key === buddyKey) return;
   buddyKey = key;
   clearTimeout(buddyTimer);
@@ -1015,11 +1203,13 @@ function renderBuddy() {
       // Tıklayınca sıradaki halini gösterir, biraz sonra gerçek haline döner
       pic.onclick = () => { clearTimeout(buddyTimer); draw(MOODS[(MOODS.indexOf(shown) + 1) % MOODS.length]); buddyTimer = setTimeout(() => draw(mood[0]), 5000); };
       out.prepend(pic);
-      if (bubble) say.append(el('button', { type: 'button', className: 'bubble', onclick() { view = 'events'; render(); } },
-        el('span', { textContent: bubble[0] }), ...(bubble[1] ? [el('small', { textContent: `ve ${bubble[1]} tane daha var` })] : [])));
+      if (bubble) say.append(el('button', { type: 'button', className: 'bubble', onclick() { if (bubble[2] === 'topics') showTopics(); else { view = 'events'; render(); } } },
+        el('span', { textContent: bubble[0] }), ...(bubble[1] ? [el('small', { textContent: `ve ${bubble[1]} tane daha var` })] : [])), ...(ask ? [askRow(ask)] : []));
+      else if (ask) say.append(el('div', { className: 'bubble' }, el('button', { type: 'button', className: 'ask', textContent: ask, onclick: () => $('export').click() }), backupLater()));
       say.append(el('p', { className: 'name', textContent: buddyName() }), el('p', { className: 'big', textContent: mood[1] }), el('p', { textContent: mood[2] }));
     }
-    say.append(startForm(tasks));
+    if (askLine) say.append(askRow(askLine));
+    if (usual) say.append(startForm(tasks));
   }
   box.replaceChildren(out);
   if (timer) drawClock();
@@ -1105,7 +1295,7 @@ function loadTimer() {
   } catch {}
 }
 // Sayaç durumu değişince açık sebep listesi ve kedinin cevabı kapanır
-function setTimer(t) { timer = t; asking = false; refusal = ''; clearTimeout(refusalTimer); saveTimer(); if (!t) document.title = 'Ders Linkleri'; render(); }
+function setTimer(t) { timer = t; asking = false; refusal = ''; clearTimeout(refusalTimer); saveTimer(); if (!t) document.title = 'Demli Ders'; render(); }
 function startTimer(task, course, target = 0, to = '') {
   const fromCity = target ? here() : '', toCity = !target ? '' : isCity(to) && to !== fromCity ? to : nearCity(fromCity, target);
   greeting = false; choice = {};
@@ -1128,6 +1318,9 @@ function finishTimer() {
   if (arrived) { state.trips += 1; state.city = leg.to; }
   if (fresh) state.visited.push(leg.to);
   if (!save()) { state = old; render(); return; }
+  if (fresh) setPref('mapPop', leg.to); // haritada bir kez canlanacak
+  greeting = false;
+  if (!prefs.buddyOff) { farewell = min; clearTimeout(farewellTimer); farewellTimer = setTimeout(() => { farewell = 0; renderBuddy(); }, 10000); }
   setTimer(null);
   toast(!target ? `${minText(min)} çalıştın, ${min} km yol gittin. Eline sağlık!`
     : arrived ? `${minText(min)} çalıştın, ${leg.toward} vardın. Eline sağlık!${fresh ? ` Buzdolabına yeni magnet: ${leg.to}!` : ''}`
@@ -1175,11 +1368,12 @@ setInterval(() => {
     if (!timer.target && !timer.goal && timerGoal() && elapsed() >= timerGoal() * 60000) { timer.goal = true; saveTimer(); toast('Hedefe vardın! İstersen bitir, istersen yola devam.'); confetti(60); }
     drawClock();
   }
+  markNight();
   // Akşam teması saati gelince kendiliğinden değişir (arka planda seyrekleşen sayaç için her turda bakılır)
   if (prefs.theme === 'night' && nightNow() !== document.documentElement.hasAttribute('data-dark')) { applyTheme(); renderHome(); }
   if (++ticks % 60 === 0) { if (!$('buddy').contains(document.activeElement)) renderBuddy(); renderHome(); }
 }, 1000);
-addEventListener('storage', e => { if (e.key === TIMER_KEY) { loadTimer(); if (!timer) document.title = 'Ders Linkleri'; render(); } });
+addEventListener('storage', e => { if (e.key === TIMER_KEY) { loadTimer(); if (!timer) document.title = 'Demli Ders'; render(); } });
 // Günün ilk açılışında kolonya ikram eder, bir önceki geliş gününü de hatırlar
 function welcome() {
   loadTimer();
@@ -1345,45 +1539,76 @@ function catDay(hour) {
   const cookie = p => `<g transform="translate(${p})">${dot(0, 0, 8, '#dca45c')}${line('M-3-2h1M3 1h1M-1 4h1', '#6b4230', 3)}</g>`;
   return ['cookies', 'çay ve bisküvi keyfi yapıyor', 'happy', TABLE + '<ellipse cx="-26" cy="155" rx="28" ry="6" fill="#fff" stroke="#c9d3de" stroke-width="2"/>' + ['-40 150', '-22 148', '-10 153'].map(cookie).join('') + restArm() + sipping(GLASS)];
 }
+// Çalışma masası (kedi ölçülerinde): 'study' açık kitap ve kalem, 'break' kapalı kitap ve elde çay
+function deskArt(x, s, foot, desk, cat, id) {
+  const study = desk === 'study', glass = GLASS.replace(/<path class="steam"[^>]*\/>/, '') + SAUCER;
+  const books = [[-28, 139, 46, '#8ec3e8'], [-23, 131, 40, '#f2a0a6'], [-26, 123, 42, '#9ccfae']].map(([a, b, w, c]) => box(a, b, w, 9, c, 2) + box(a + 5, b + 3, w - 8, 3, '#fff', 1)).join('');
+  const page = d => shape(d, '#fff', 'stroke="#c9a57a" stroke-width="1.500" stroke-linejoin="round"');
+  const book = study ? page('M100 153L58 149l11-24q17-5 31 4z') + page('M100 153l42-4l-11-24q-17-5-31 4z') + line('M73 132l19 3M70 138l23 3M68 144l18 2M108 135l19-3M107 141l23-3', '#b7a596')
+    : box(128, 138, 50, 11, '#8457c5', 2) + box(133, 141, 45, 5, '#fff', 1);
+  const pencil = d => line(d, '#f2b32e', 6) + line(d.replace(/L.*/, 'l3-4'), '#4a3a33', 5);
+  const paws = !cat ? (study ? pencil('M138 146L166 144') : '') : study
+    ? arm('M58 128q-12 22 20 17') + `<g class="write">${arm('M142 128q12 22-18 15')}${pencil('M112 150L137 120')}<circle class="paw" cx="123" cy="139" r="6" fill="${ARM}"/></g>`
+    : `<g transform="translate(91 110)">${glass}</g>` + both(arm('M60 130q4 24 28 8'));
+  return `<g class="desk" transform="translate(${x - 100 * s} ${foot - 188 * s}) scale(${s})"><ellipse cx="92" cy="189" rx="128" ry="6" opacity=".12"/>${cat ? box(26, 98, 148, 80, '#b79be4', 30) : ''}
+    ${cat ? catBody(study ? 'study' : 'relax', '') : ''}${box(-22, 156, 228, 24, '#d9ae7c', 3)}${box(-22, 156, 10, 33, '#a5754c', 2)}${box(196, 156, 10, 33, '#a5754c', 2)}${line('M16 168h18M150 168h18', '#a5754c', 4)}${box(-34, 148, 250, 10, '#c79a6b', 4)}
+    ${books}${book}${study ? `<g transform="translate(150 118) scale(.82)">${glass}</g>` : ''}
+    <radialGradient id="${id}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient><ellipse cx="160" cy="134" rx="62" ry="44" fill="url(#${id})" pointer-events="none"/>
+    <ellipse cx="196" cy="147" rx="15" ry="5" fill="#2f7d5c"/>${line('M197 145L212 112L194 88', '#2f7d5c', 5)}${dot(181, 99, 8, '#fff1b0')}${shape('M198 79q-22-6-31 17l29 11q14-12 2-28z', '#3f9b74')}
+    ${paws}</g>`;
+}
+// Atatürk fotoğrafı (1936): kamu malı, Wikimedia Commons; yalnızca kırpılıp küçültüldü (160x200)
+const ATATURK = 'data:image/jpeg;base64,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';
+// Ahşap çerçeve, ince beyaz paspartu, 4:5 fotoğraf; cx: orta, y: üst, w: dış genişlik (dik durur, üstüne bir şey gelmez)
+function photoFrame(cx, y, w) {
+  const x = cx - w / 2, pw = w - 10, ph = pw * 1.25;
+  return box(x, y, w, ph + 10, '#8a5f3c', 2) + box(x + 3, y + 3, pw + 4, ph + 4, '#fff', 0) + `<image href="${ATATURK}" x="${x + 5}" y="${y + 5}" width="${pw}" height="${ph}"/>`;
+}
 // Oda çizimi. kind: 'tall' yan menü ve telefon, 'wide' büyük sayfa, 'small' yalnızca pencere ve kedi
-function roomSvg(kind, H, hour, away) {
-  const tod = isDark() ? 'night' : timeOfDay(hour), act = catDay(hour), here = !prefs.buddyOff && !away, asleep = here && act[0] === 'sleep', up = here && !asleep;
+function roomSvg(kind, H, hour, desk) {
+  const tod = timeOfDay(hour), act = catDay(hour), here = !prefs.buddyOff && !desk, asleep = here && act[0] === 'sleep', up = here && !asleep;
   const W = kind === 'wide' ? 720 : 240, floor = H - (kind === 'wide' ? 78 : kind === 'small' ? 34 : 62);
   const cat = (x, s, foot) => up ? `<g class="who" transform="translate(${x - 100 * s} ${foot - 187 * s}) scale(${s})"><ellipse cx="100" cy="188" rx="68" ry="6" opacity=".14"/>${act[0] === 'window' ? box(14, 168, 172, 26, '#b79be4', 13) + box(26, 174, 148, 6, '#d5c3f0', 3) : ''}${catBody(act[2], act[3])}</g>` : '';
   const rug = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .13}" fill="#f2b6c0"/><ellipse cx="${x}" cy="${y}" rx="${rx * .72}" ry="${rx * .08}" fill="#fbdce1"/>`;
   const planks = [14, 34, 58].map(d => floor + d < H ? `M0 ${floor + d}h${W}` : '').join('');
   let art = `<rect class="r-wall" width="${W}" height="${H}"/>` + Array.from({ length: Math.ceil(W / 36) * Math.ceil(floor / 34) }, (_, i) => { const n = Math.ceil(W / 36), row = i / n | 0; return `<circle class="r-dot" cx="${(i % n) * 36 + (row % 2 ? 30 : 12)}" cy="${row * 34 + 16}" r="2"/>`; }).join('')
     + `<rect class="r-floor" y="${floor}" width="${W}" height="${H - floor}"/><path class="r-plank" d="${planks}"/>` + box(0, floor - 4, W, 5, '#fff9');
-  const stage = flowerStage(studyDays());
+  const stage = flowerStage(studyDays()), table = (x, s, foot) => deskArt(x, s, foot, desk, !prefs.buddyOff, 'lamp-' + kind);
   if (kind === 'small') {
     art += windowArt(18, 14, 204, floor - 36, tod) + potPlant(198, floor - 19, stage, .9) + tulips(42, floor - 19, .8) + rug(120, H - 14, 74);
-    art += asleep ? bedArt(56, H - 6, 128, true) : up ? cat(126, .56, H - 8) : bedArt(70, H - 8, 100, false);
+    art += desk ? table(118, .56, H - 6) : asleep ? bedArt(56, H - 6, 128, true) : up ? cat(126, .56, H - 8) : bedArt(70, H - 8, 100, false);
   } else if (kind === 'tall') {
-    const wh = Math.min(floor - 92, 124), top = 16 + Math.max(0, floor - 92 - wh) * .7;
+    let wh = Math.min(floor - 92, 124), top = 16 + Math.max(0, floor - 92 - wh) * .7;
+    // Yer varsa pencerenin üstüne çerçeve asılır: pencere biraz aşağı iner, gerekirse kısalır
+    const frames = floor >= 204;
+    if (frames && top < 58) { top = 58; wh = Math.min(wh, floor - 76 - top); }
     art += windowArt(16, top, 144, wh, tod) + potPlant(38, top + wh + 3, stage, .95) + tulips(134, top + wh + 3, .75);
-    if (top >= 40) art += box(40, 8, 34, top - 30 > 40 ? 30 : 24, '#fff', 3) + box(44, 12, 26, top - 30 > 40 ? 22 : 16, '#ffdbe4', 2) + bloom(57, top - 30 > 40 ? 23 : 20, 4, '#f28cb1') + box(92, 14, 26, 20, '#fff', 3) + box(95, 17, 20, 14, '#d9ecff', 2);
+    if (frames) {
+      const w = top >= 72 ? 44 : 38, h = (w - 10) * 1.25 + 10, y = Math.max(4, (top - 8 - h) / 2), x = 88 - (40 + w) / 2, fy = y + (h - 34) / 2;
+      art += box(x, fy, 30, 34, '#fff', 3) + box(x + 4, fy + 4, 22, 26, '#ffdbe4', 2) + bloom(x + 15, fy + 17, 4, '#f28cb1') + photoFrame(x + 40 + w / 2, y, w);
+    }
     if (H >= 330) art += hanging(202, floor - 168);
     art += fridgeArt(172, floor - 124, 58, 120) + counterArt(8, floor - 36, 64, 38, act[0] !== 'brew' || !up) + rug(112, H - 14, 80);
-    art += asleep ? bedArt(66, H - 5, 144, true) : bedArt(148, H - 7, 86, false) + cat(96, .6, H - 9);
+    art += asleep ? bedArt(66, H - 5, 144, true) : bedArt(148, H - 7, 86, false) + (desk ? table(83, .55, H - 7) : cat(96, .6, H - 9));
   } else {
     art += windowArt(44, 34, 250, floor - 88, tod) + potPlant(88, floor - 51, stage, 1.35) + tulips(252, floor - 51, 1.1)
       + box(332, 36, 116, 84, '#b9875a', 6) + box(338, 42, 104, 72, '#e2bd8c', 3) + [[345, 50, '#fff6c9', -4], [378, 47, '#d9ecff', 3], [411, 52, '#ffdbe4', -2], [360, 80, '#dff3df', 4], [398, 82, '#fff', -3]].map(([x, y, c, t]) => `<g transform="rotate(${t} ${x + 14} ${y + 14})">${box(x, y, 27, 26, c, 1)}${line(`M${x + 5} ${y + 10}h17M${x + 5} ${y + 16}h13`, '#9a8677', 1.5)}${dot(x + 13, y + 2, 2.5, '#e4606a')}</g>`).join('')
-      + box(480, 104, 100, 7, '#b9875a', 3) + [488, 512].map(x => shape(`M${x} 88h16v10q0 6-8 6t-8-6z`, x < 500 ? '#f2a0a6' : '#8ec3e8') + line(`M${x + 16} 91q7 1 0 8`, x < 500 ? '#f2a0a6' : '#8ec3e8', 2.5)).join('') + potPlant(558, 104, 4, .8)
+      + photoFrame(504, 18, 58) + box(480, 112, 100, 7, '#b9875a', 3) + [488, 512].map(x => shape(`M${x} 96h16v10q0 6-8 6t-8-6z`, x < 500 ? '#f2a0a6' : '#8ec3e8') + line(`M${x + 16} 99q7 1 0 8`, x < 500 ? '#f2a0a6' : '#8ec3e8', 2.5)).join('') + potPlant(558, 112, 4, .8)
       + hanging(590, 52) + counterArt(462, floor - 56, 110, 58, act[0] !== 'brew' || !up) + fridgeArt(612, floor - 188, 86, 186) + rug(245, H - 24, 150);
-    art += asleep ? bedArt(284, H - 8, 172, true) + tulips(560, H - 14, 1.6) + tulips(596, H - 10, 1.2) : bedArt(470, H - 10, 160, false) + cat(235, .9, H - 14);
+    art += asleep ? bedArt(284, H - 8, 172, true) + tulips(560, H - 14, 1.6) + tulips(596, H - 10, 1.2) : bedArt(470, H - 10, 160, false) + (desk ? table(238, .86, H - 10) : cat(235, .9, H - 14));
   }
   if (tod === 'night') art += `<rect width="${W}" height="${H}" fill="#101a44" opacity=".14" pointer-events="none"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" data-kind="${kind}" data-act="${up || asleep ? act[0] : away ? 'away' : 'none'}" aria-hidden="true">${art}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" ${desk ? 'class="calm" ' : ''}data-kind="${kind}" data-act="${desk || (up || asleep ? act[0] : 'none')}" aria-hidden="true">${art}</svg>`;
 }
-const AWAY = 'Yoldayım, birazdan gelirim!';
+// Sayaç çalışırken Susam masada ders çalışır, durunca (mola, varış) masada çay içer
+const deskState = () => !timer ? '' : timer.from ? 'study' : 'break';
 function fillRoom(node, kind, H, width) {
-  const hour = new Date().getHours(), away = !!timer;
-  const key = JSON.stringify([kind, H, width, hour, away, sceneryId(), !!prefs.buddyOff, state.visited.slice(-6), flowerStage(studyDays()), isDark()]);
+  const hour = new Date().getHours(), desk = deskState();
+  const key = JSON.stringify([kind, H, width, hour, desk, sceneryId(), !!prefs.buddyOff, state.visited.slice(-6), flowerStage(studyDays())]);
   if (node.roomKey === key) return;
   node.roomKey = key;
-  node.innerHTML = roomSvg(kind, H, hour, away);
+  node.innerHTML = roomSvg(kind, H, hour, desk);
   if (width) { node.firstChild.setAttribute('width', width); node.firstChild.setAttribute('height', Math.round(width * H / 240)); }
-  if (away && !prefs.buddyOff) node.append(el('span', { className: 'away', textContent: AWAY }));
 }
 
 // Günün sözü: yalnızca doğrulanmış liste [söz, yazar, eser]
@@ -1465,9 +1690,74 @@ function sceneryChooser() {
   };
   return group;
 }
+// Türkiye haritam: ev sayfası ilk açıldığında bir kez kurulur, sonra yalnızca renkler ve işaretler değişir
+const cityXY = name => { const [lat, lon] = CITIES[name]; return [6 + (lon - 25.6654) * .777146 * 66.3797, 6 + (42.1048 - lat) * 66.3797]; };
+let trMap = null, trPicked = '', trSeen = false;
+function buildMap() {
+  const names = Object.keys(CITIES), box = el('section', { className: 'trmap' });
+  const lands = TR_MAP.split(';').map(part => { const [name, d] = part.split('|'); return `<path data-il="${name}" class="t${TR_TONES[names.indexOf(name)]}" d="${d}"><title>${name}</title></path>`; });
+  box.innerHTML = `<h2></h2><p class="meta"></p><svg viewBox="0 0 1000 431" role="img"><g class="lands">${lands.join('')}</g><g class="over"><path class="sel"/><g class="marks"></g></g></svg>`;
+  const select = el('select', { onchange() { pickCity(this.value); } }, el('option', { value: '', textContent: 'İl seç' }), ...names.map(n => el('option', { value: n, textContent: n })));
+  const go = el('button', { type: 'button', className: 'primary', textContent: 'Buraya gidelim', hidden: true,
+    onclick() {
+      choice.city = trPicked; choice.min = suggested(distance(here(), trPicked)); // yalnızca hazırlar, sayacı başlatmaz
+      openView('today'); scrollTo(0, 0);
+      [...$('buddy').querySelectorAll('button')].find(b => b.textContent === 'Yolculuğa çık')?.focus({ preventScroll: true });
+    } });
+  const link = (textContent, href) => el('a', { textContent, href, target: '_blank', rel: 'noopener' });
+  box.append(el('label', { className: 'pick' }, 'İl seç', select), el('p', { role: 'status' }), go,
+    el('p', { className: 'meta credit' }, 'Harita verisi © ', link('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' katkıda bulunanlar (ODbL), ',
+      link('geoBoundaries', 'https://www.geoboundaries.org/'), ' (CC BY-SA 2.0), sadeleştirildi'));
+  box.querySelector('.lands').onclick = e => { const name = e.target.closest('path')?.dataset.il; if (name) pickCity(name); };
+  new IntersectionObserver(list => { trSeen = list.at(-1).isIntersecting; popCity(); }, { threshold: .4 }).observe(box.querySelector('svg'));
+  return box;
+}
+const landOf = name => trMap.querySelector(`[data-il="${name}"]`);
+function pickCity(name) { trPicked = isCity(name) ? name : ''; showPicked(); }
+function showPicked() {
+  const name = trPicked, status = trMap.querySelector('[role=status]'), order = state.visited.indexOf(name) + 1, at = name === here();
+  trMap.querySelector('select').value = name;
+  trMap.querySelector('.sel').setAttribute('d', name ? landOf(name).getAttribute('d') : '');
+  const text = !name ? 'Bilgi için haritada bir ile dokun ya da listeden seç.' : [name + ':', order ? `Gezdin, ${order}. durağın.` : 'Henüz gitmedin.',
+    at ? (prefs.buddyOff ? 'Şu an buradasın.' : `${buddyName()} şu an burada.`) : `${here()} → ${name}, yaklaşık ${distance(here(), name)} km`].join(' ');
+  if (status.textContent !== text) status.textContent = text; // aynı yazı yeniden okunmasın
+  trMap.querySelector('button').hidden = !name || !!order || at || !!timer;
+}
+// Yeni varılan il, harita ilk görüldüğünde bir kez canlanır
+function popCity() {
+  const name = prefs.mapPop;
+  if (!trSeen || !trMap?.isConnected || !state.visited.includes(name)) return;
+  setPref('mapPop', '');
+  const land = landOf(name);
+  land.parentNode.append(land); // komşuların üstünde büyüsün
+  land.classList.add('pop'); land.onanimationend = () => land.classList.remove('pop');
+}
+function updateMap() {
+  if (!trMap?.isConnected) return;
+  const n = state.visited.length, all = Object.keys(CITIES).length;
+  trMap.querySelector('h2').textContent = `Türkiye haritam: ${n} / ${all} il`;
+  trMap.querySelector('.meta').textContent = !n ? 'Vardığın iller burada boyanacak. İlk yolculuğuna çık!' : n >= all ? '🎉 Bütün Türkiye’yi gezdin! Seninle gurur duyuyorum.'
+    : n * 2 < all ? `Harita renklenmeye başladı. Keşfedilecek ${all - n} il daha var.` : `Yarıyı geçtin! Geriye ${all - n} il kaldı.`;
+  trMap.querySelector('svg').setAttribute('aria-label', `Türkiye haritası, ${n} il gezildi. Ayrıntı için alttaki listeden il seç.`);
+  for (const land of trMap.querySelectorAll('.lands path')) land.classList.toggle('on', state.visited.includes(land.dataset.il));
+  // İşaretler: gidilen illere tik, bulunulan yere kedi (karakter gizliyse iğne), yoldayken çizgi ve hedef
+  const at = ([x, y], inner, cls = '') => `<g class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="grow">${inner}</g></g>`;
+  const pin = '<path d="M0 0C-3-7-8-10-8-16a8 8 0 1 1 16 0C8-10 3-7 0 0z"/><circle cy="-16" r="3"/>';
+  let marks = state.visited.filter(isCity).map(c => at(cityXY(c), '<path class="tick" d="M-5 0l3.500 3.500 6.500-7"/>')).join('');
+  let spot = cityXY(here());
+  if (timer?.target) {
+    const a = cityXY(timer.fromCity), b = cityXY(timer.toCity), p = Math.min(elapsed() / (timer.target * 60000), 1);
+    marks += `<path class="way" d="M${a}L${b}"/>` + at(b, pin, 'pin');
+    spot = a.map((v, i) => v + (b[i] - v) * p);
+  }
+  marks += at(spot, prefs.buddyOff ? pin : `<g transform="translate(-29 -36) scale(.29)">${catHead('ready')}</g><circle r="3.500" fill="#3567b0" stroke="#fff" stroke-width="1.500"/>`, prefs.buddyOff ? 'pin me' : 'cat-mark');
+  trMap.querySelector('.marks').innerHTML = marks;
+  showPicked();
+  popCity();
+}
 function homePage() {
   return [el('div', { className: 'room big', id: 'bigRoom' }), el('p', { className: 'meta', id: 'doing' }), el('p', { className: 'meta', id: 'flower', textContent: flowerText() }),
-    el('div', { className: 'board big', id: 'bigQuote' }), h2('Manzara'), sceneryChooser(),
+    el('div', { className: 'board big', id: 'bigQuote' }), trMap ||= buildMap(), h2('Manzara'), sceneryChooser(),
     h2(state.visited.length ? `Buzdolabı: ${state.visited.length} / ${Object.keys(CITIES).length} şehir` : 'Buzdolabı'), fridgeDoor()];
 }
 
@@ -1497,10 +1787,11 @@ function renderHome() {
   const hour = new Date().getHours();
   fillRoom($('bigRoom'), narrow.matches ? 'tall' : 'wide', narrow.matches ? 320 : 340);
   const name = buddyName();
-  $('doing').textContent = prefs.buddyOff ? '' : timer ? `${name} şu an yolda.` : `${name} şu an ${catDay(hour)[1]}.`;
+  $('doing').textContent = prefs.buddyOff ? '' : timer ? `${name} ${timer.from ? 'seninle birlikte ders çalışıyor' : 'çalışma masasında mola veriyor'}.` : `${name} şu an ${catDay(hour)[1]}.`;
   $('doing').hidden = !!prefs.buddyOff;
   const q = quoteOf(today()), meanings = MEANINGS.filter(([w]) => q.text.includes(w)).map(m => m[1]);
   $('bigQuote').replaceChildren(el('small', { textContent: q.label || 'Günün sözü' }), ...boardParts({ ...q, label: '' }), ...(meanings.length ? [el('b', { className: 'explain', textContent: meanings.join(' · ') })] : []));
+  updateMap();
 }
 new ResizeObserver(() => renderSide()).observe($('sideRoom'));
 narrow.onchange = () => renderHome();
@@ -1716,15 +2007,30 @@ setInterval(() => { if (view === 'today' && !document.querySelector('dialog[open
 const ACCENTS = [['Gökyüzü', '#3a64a3', '#b5d0f7', '#d9e8fb', '#2d3c55', '#b3d1f5'], ['Lavanta', '#6d55a0', '#d2c4f5', '#e8e0fa', '#3d3556', '#cfc0f2'], ['Nane', '#2b6b56', '#b0e2cf', '#d7f1e6', '#2a453c', '#aee3cc'],
   ['Çilek', '#97425f', '#f5c0d1', '#fbe0e8', '#4d333e', '#f6bdd0'], ['Şeftali', '#8f4c2a', '#f8cbb0', '#fde4d5', '#4d392e', '#f9c7a8'], ['Vanilya', '#6f5311', '#f2dfa0', '#fbf0cb', '#463d25', '#f3dc93']];
 const FONTS = [['Düz', ''], ['Yumuşak', '"Trebuchet MS",sans-serif'], ['Kitap', 'Georgia,serif'], ['El yazısı gibi', '"Comic Sans MS","Comic Sans",cursive']];
+// Kedi renkleri: her değer --k- ile başlayan CSS değişkenine gider; 'sari' çizimlerin kendi rengidir
+const COAT_KEYS = 'fur dark light arm paw foot ear ink mouth whisk tail toe maw stripe tip glow glow-dark'.split(' ');
+const RIM = 'drop-shadow(0 0 2px #ded8f0b0)';
+const COATS = {
+  sari: ['Sarı', '#d6aa6c', '#a97c45', '#f8ead0', '#c4965a', '#c4965a', '#d6aa6c', '#efb9b4', '#4a3a33', '#4a3a33', '#fff', '#a97c45', '#a97c45', '#8c3b45', 1, 'none', 'none', 'none'],
+  kahve: ['Kahverengi', '#9c6a45', '#6b4128', '#eed8bc', '#8b5c3a', '#8b5c3a', '#9c6a45', '#e3a49c', '#24160e', '#3a2316', '#fff', '#6b4128', '#5c3720', '#8c3b45', 1, 'none', 'none', 'none'],
+  siyah: ['Siyah', '#45414b', '#2b282f', '#6b6673', '#58535f', '#58535f', '#58535f', '#b07983', '#f1edf5', '#f1edf5', '#ddd7e5', '#45414b', '#aaa4b4', '#c4606c', 0, 'none', 'none', RIM],
+  smokin: ['Siyah beyaz', '#38353d', '#2b282f', '#fff', '#4b4752', '#fff', '#fff', '#e9a7ac', '#f1edf5', '#4a3a33', '#fff', '#38353d', '#a7a2ae', '#8c3b45', 0, 'inline', 'none', RIM],
+  gri: ['Gri', '#a5a8b1', '#6c6f7a', '#eef0f3', '#9396a0', '#9396a0', '#a5a8b1', '#e8b0b2', '#32313a', '#32313a', '#fff', '#6c6f7a', '#666973', '#8c3b45', 1, 'none', 'none', 'none'],
+  beyaz: ['Beyaz', '#fbf9f6', '#d8d2ca', '#fff', '#ece7e0', '#ece7e0', '#fbf9f6', '#f4bdc2', '#4a3a33', '#4a3a33', '#a39a90', '#ece7e0', '#b5aca2', '#8c3b45', 0, 'none', 'drop-shadow(0 0 1.5px #6e5f50b0)', 'none'] };
+const coatId = () => Object.hasOwn(COATS, prefs.coat) ? prefs.coat : 'sari';
+const coatVars = (style, id) => COAT_KEYS.forEach((k, i) => style.setProperty('--k-' + k, COATS[id][i + 1]));
 let prefs = {};
 // Tema: '' bilgisayarla aynı, 'light', 'dark', 'night' (19.00 - 07.00 arası karanlık)
 const darkQuery = matchMedia('(prefers-color-scheme:dark)');
 const nightNow = () => { const h = new Date().getHours(); return h >= 19 || h < 7; };
 const isDark = () => prefs.theme === 'dark' || prefs.theme !== 'light' && (prefs.theme === 'night' ? nightNow() : darkQuery.matches);
+// Resimlerdeki gece yalnızca saate bakar, temaya bakmaz
+const markNight = () => document.documentElement.toggleAttribute('data-night', timeOfDay(new Date().getHours()) === 'night');
 function applyTheme() {
   const dark = isDark(), root = document.documentElement;
   root.style.colorScheme = ['light', 'dark', 'night'].includes(prefs.theme) ? dark ? 'dark' : 'light' : '';
   root.toggleAttribute('data-dark', dark);
+  markNight();
   $('themeBtn').textContent = dark ? '☀️ Aydınlık mod' : '🌙 Karanlık mod';
 }
 function setTheme(v) { setPref('theme', v); renderHome(); }
@@ -1732,6 +2038,7 @@ darkQuery.onchange = () => { applyTheme(); renderHome(); };
 function applyPrefs() {
   const s = document.documentElement.style, a = ACCENTS[prefs.accent] || ACCENTS[0], f = FONTS[prefs.font]?.[1];
   applyTheme();
+  coatId() === 'sari' ? COAT_KEYS.forEach(k => s.removeProperty('--k-' + k)) : coatVars(s, coatId());
   s.setProperty('--al', a[1]); s.setProperty('--ad', a[2]); s.setProperty('--hl', a[3]); s.setProperty('--hd', a[4]); s.setProperty('--fl', a[5]);
   f ? s.setProperty('--font', f) : s.removeProperty('--font');
   $('hideDone').checked = prefs.hideDone === true;
@@ -1740,6 +2047,13 @@ function setPref(k, v) { prefs[k] = v; try { localStorage.setItem(KEY + '-gorunu
 try { prefs = JSON.parse(localStorage.getItem(KEY + '-gorunum')) || {}; } catch {}
 $('lFont').append(...FONTS.map(([n], i) => el('option', { value: i, textContent: n })));
 $('lColors').append(...ACCENTS.map(([n, c], i) => { const r = el('input', { type: 'radio', name: 'accent', value: i, title: n, 'aria-label': n, onchange() { setPref('accent', i); } }); r.style.setProperty('--c', ACCENTS[i][5]); return r; }));
+$('lCoats').append(...Object.entries(COATS).map(([id, [name]]) => {
+  const label = el('label', { className: 'coat' });
+  coatVars(label.style, id);
+  label.innerHTML = `<svg viewBox="34 14 132 108" aria-hidden="true">${catHead('ready')}</svg>`;
+  label.append(el('span', {}, el('input', { type: 'radio', name: 'coat', value: id, onchange() { setPref('coat', id); } }), name));
+  return label;
+}));
 $('lTheme').onchange = () => setTheme($('lTheme').value);
 $('themeBtn').onclick = () => setTheme(isDark() ? 'light' : 'dark');
 $('lFont').onchange = () => setPref('font', Number($('lFont').value));
@@ -1750,9 +2064,309 @@ $('look').onclick = () => {
   $('lName').value = typeof prefs.buddyName === 'string' ? prefs.buddyName : ''; $('lBuddy').checked = !prefs.buddyOff;
   $('lTheme').value = prefs.theme || ''; $('lFont').value = prefs.font || 0;
   document.querySelectorAll('[name=accent]').forEach((r, i) => r.checked = i === (prefs.accent || 0));
+  document.querySelectorAll('[name=coat]').forEach(r => r.checked = r.value === coatId());
   $('lookDlg').showModal();
 };
 applyPrefs();
+
+// Denemeler: net = doğru - yanlış / kural
+let examOpen = false, examId = null, ruleTouched = false, chartGroup = '', chartSubject = '';
+const netOf = (r, rule) => r.right - (rule ? r.wrong / rule : 0);
+const netText = n => (Math.round(n * 100) / 100 + 0).toLocaleString('tr', { maximumFractionDigits: 2 });
+const examNet = x => x.rows.reduce((n, r) => n + netOf(r, x.rule), 0);
+const examOrder = (a, b) => a.date.localeCompare(b.date) || a.at - b.at;
+const dayText = (d, more = {}) => new Date(d + 'T12:00').toLocaleDateString('tr', { day: 'numeric', month: 'long', ...more });
+const typeText = x => EXAM_TYPES[x.type] + (x.field ? ` ${AYT_FIELDS[x.field][0]}` : '');
+const presetRows = (type, field) => type === 'ders' || type === 'diger' ? [{ name: '', count: '' }]
+  : ((type === 'ayt' ? AYT_FIELDS[field]?.[1] : PRESETS[type])?.split(',') || []).map(s => { const at = s.lastIndexOf(' '); return { name: s.slice(0, at), count: s.slice(at + 1) }; });
+
+function examRow(v = {}) {
+  const row = el('div', { className: 'xrow' }), out = el('output'), err = el('p', { className: 'err', role: 'alert', hidden: true });
+  const input = (label, value, props = {}) => {
+    const i = el('input', { value: value ?? '', autocomplete: 'off', oninput: drawExamTotal, ...props });
+    row.append(el('label', { className: props.inputMode ? '' : 'wide' }, label, i));
+    return i;
+  };
+  const num = { inputMode: 'numeric', maxLength: 4 };
+  const name = input('Ders', v.name, { maxLength: 60 });
+  name.setAttribute('list', 'xSubjects');
+  row.f = { name, count: input('Soru', v.count || '', num), right: input('Doğru', v.right, num), wrong: input('Yanlış', v.wrong, num) };
+  row.out = out; row.err = err;
+  row.append(out, el('button', { type: 'button', textContent: 'Çıkar', 'aria-label': 'Satırı çıkar', onclick() { row.remove(); drawExamTotal(); $('xAdd').focus(); } }), err);
+  return row;
+}
+// Satırı okur: boşsa sayılmaz, hatalıysa sebebini söyler
+function readRow(row) {
+  const v = Object.fromEntries(Object.entries(row.f).map(([k, i]) => [k, i.value.trim()]));
+  if (!v.right && !v.wrong) return { empty: true, ...v };
+  const whole = s => !s || /^\d{1,4}$/.test(s);
+  const r = { name: v.name, count: Number(v.count) || 0, right: Number(v.right) || 0, wrong: Number(v.wrong) || 0 };
+  r.error = ![v.count, v.right, v.wrong].every(whole) ? 'Buraya yalnızca 0 veya daha büyük tam sayı yaz.'
+    : !v.name ? 'Bu satıra dersin adını yaz.'
+    : r.count && r.right + r.wrong > r.count ? `Doğru ve yanlış toplamı ${r.right + r.wrong}, soru sayısı ${r.count}. Birini düzelt.` : '';
+  return r;
+}
+function drawExamTotal() {
+  const rule = Number($('xRule').value), seen = new Set(), rows = [];
+  let bad = false;
+  for (const row of $('xRows').children) {
+    const r = readRow(row);
+    if (!r.empty && !r.error && seen.has(norm(r.name))) r.error = 'Bu ders iki kez yazılmış.';
+    row.err.textContent = r.error || ''; row.err.hidden = !r.error;
+    if (r.error) bad = true;
+    if (r.empty || r.error) { row.out.replaceChildren(); continue; }
+    seen.add(norm(r.name)); rows.push(r);
+    row.out.replaceChildren(el('b', { textContent: `Net ${netText(netOf(r, rule))}` }), r.count ? `Boş ${r.count - r.right - r.wrong}` : '');
+  }
+  $('xTotal').textContent = rows.length && !bad ? `Toplam net: ${netText(rows.reduce((n, r) => n + netOf(r, rule), 0))}` : '';
+  $('xError').hidden = true;
+  return { rows, bad, rule };
+}
+function fillSubjects() {
+  const names = [...state.courses.map(c => c.name), ...state.exams.flatMap(x => x.rows.map(r => r.name))];
+  $('xSubjects').replaceChildren(...[...new Set(names)].map(value => el('option', { value })));
+}
+function openExam(x) {
+  examOpen = true; examId = x?.id || null; ruleTouched = !!x;
+  $('xHeading').textContent = x ? 'Denemeyi düzenle' : 'Deneme ekle';
+  $('xDate').value = x ? x.date : today(); $('xDate').max = today();
+  const last = [...state.exams].sort(examOrder).at(-1);
+  $('xName').value = x ? x.name : '';
+  $('xType').value = x ? x.type : last?.type || 'tyt';
+  $('xField').value = x ? x.field : [...state.exams].sort(examOrder).filter(e => e.field).at(-1)?.field || '';
+  $('xRule').value = x ? x.rule : $('xType').value === 'lgs' ? 3 : 4;
+  $('xFieldRow').hidden = $('xType').value !== 'ayt';
+  $('xRows').replaceChildren(...(x ? x.rows : presetRows($('xType').value, $('xField').value)).map(examRow));
+  fillSubjects(); drawExamTotal(); render();
+  $('examForm').scrollIntoView({ block: 'start' }); $('xName').focus({ preventScroll: true });
+}
+function closeExam() { examOpen = false; examId = null; render(); $('addExam')?.focus(); }
+// Tür değişince hazır satırlar gelir, yazılmış sayılar kaybolmaz
+function changeExamType() {
+  const type = $('xType').value, typed = [...$('xRows').children].map(readRow).filter(r => !r.empty).map(r => r.name);
+  const old = [...$('xRows').children].map(row => Object.fromEntries(Object.entries(row.f).map(([k, i]) => [k, i.value]))).filter(v => v.right || v.wrong);
+  const next = presetRows(type, $('xField').value).map(p => {
+    const i = typed.length ? old.findIndex(v => v.name && norm(v.name) === norm(p.name)) : -1;
+    return i < 0 ? p : { ...old.splice(i, 1)[0], count: p.count };
+  }).filter(p => p.name || !old.length);
+  $('xRows').replaceChildren(...[...next, ...old].map(examRow));
+  $('xFieldRow').hidden = type !== 'ayt';
+  if (!ruleTouched) $('xRule').value = type === 'lgs' ? 3 : 4;
+  drawExamTotal();
+}
+$('xType').append(...Object.entries(EXAM_TYPES).map(([value, textContent]) => el('option', { value, textContent })));
+$('xField').append(el('option', { value: '', textContent: 'Alanını seç' }), ...Object.entries(AYT_FIELDS).map(([value, [textContent]]) => el('option', { value, textContent })));
+$('xType').onchange = $('xField').onchange = changeExamType;
+$('xRule').onchange = () => { ruleTouched = true; drawExamTotal(); };
+$('xName').oninput = $('xDate').oninput = () => $('xError').hidden = true;
+$('xAdd').onclick = () => { const row = examRow(); $('xRows').append(row); row.f.name.focus(); };
+$('xCancel').onclick = closeExam;
+$('examForm').onsubmit = e => {
+  e.preventDefault();
+  const { rows, bad, rule } = drawExamTotal(), date = $('xDate').value, name = $('xName').value.trim(), type = $('xType').value, field = type === 'ayt' ? $('xField').value : '';
+  const fail = (text, at) => { $('xError').textContent = text; $('xError').hidden = false; at?.focus(); };
+  if (!date) return fail('Denemeyi çözdüğün günü seç.', $('xDate'));
+  if (date > today()) return fail('İleri bir gün seçilemez.', $('xDate'));
+  if (!name) return fail('Denemeye bir ad yaz.', $('xName'));
+  if (type === 'ayt' && !field) return fail('AYT için alanını seç.', $('xField'));
+  if (bad) return fail('Kırmızı yazılı satırı düzelt.', $('xRows').querySelector('.err:not([hidden])')?.parentNode.querySelector('input'));
+  if (!rows.length) return fail('En az bir derse doğru veya yanlış sayısı yaz.', $('xRows').querySelector('input'));
+  const old = state.exams.find(x => x.id === examId);
+  const data = { id: old?.id || uid(), date, name, type, field, rule, at: old?.at || Date.now(), rows: rows.map(({ error, ...r }) => r) };
+  chartGroup = groupsOf(data)[0]; chartSubject = '';
+  examOpen = false; examId = null;
+  change(() => state.exams = old ? state.exams.map(x => x === old ? data : x) : [...state.exams, data], 'Deneme kaydedildi.');
+  $('addExam')?.focus();
+};
+
+// Grafik grupları: türler karışmaz, AYT alana, ders denemesi derse göre ayrılır
+const groupsOf = x => x.type === 'ders' ? x.rows.map(r => 'ders|' + norm(r.name)) : [x.type + '|' + x.field];
+function groupName(key) {
+  const [type, rest] = key.split('|');
+  if (type !== 'ders') return EXAM_TYPES[type] + (rest ? ` ${AYT_FIELDS[rest][0]}` : '');
+  return 'Ders: ' + state.exams.filter(x => x.type === 'ders').flatMap(x => x.rows).find(r => norm(r.name) === rest).name;
+}
+// Seçili grup ve dersin noktaları, eskiden yeniye
+function series(key, subject) {
+  const ders = key.startsWith('ders|'), want = ders ? key.slice(5) : subject;
+  return state.exams.filter(x => groupsOf(x).includes(key)).sort(examOrder).flatMap(x => {
+    const rows = want ? x.rows.filter(r => norm(r.name) === want) : x.rows;
+    return rows.length ? [{ x, rows, v: rows.reduce((n, r) => n + netOf(r, x.rule), 0) }] : [];
+  });
+}
+// Son denemeyi aynı kuraldaki bir öncekiyle karşılaştırır
+function compareText(points) {
+  const b = points.at(-1), a = points.slice(0, -1).filter(p => p.x.rule === b.x.rule).at(-1);
+  if (!a) return points.length > 1 ? 'Son denemende yanlış kuralı farklı, o yüzden öncekilerle karşılaştırmadım.' : '';
+  const shape = p => p.rows.map(r => norm(r.name) + ' ' + r.count).sort().join();
+  if (shape(a) !== shape(b)) return 'Son iki denemede dersler veya soru sayıları farklı, o yüzden karşılaştırmadım.';
+  const diff = Math.round((b.v - a.v) * 100) / 100;
+  if (!diff) return 'Son denemen bir öncekiyle aynı.';
+  if (diff > 0) return `Son denemende ${netText(diff)} net arttın.`;
+  const drops = b.rows.map(r => [r.name, netOf(r, b.x.rule) - netOf(a.rows.find(o => norm(o.name) === norm(r.name)), a.x.rule)]).sort((p, q) => p[1] - q[1]);
+  return `Son denemen bir öncekinden ${netText(-diff)} net düşük.` + (b.rows.length > 1 ? ` En çok fark: ${drops[0][0]}.` : '');
+}
+function svgEl(tag, attrs = {}, ...kids) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids);
+  return n;
+}
+function lineChart(points, width, label) {
+  const H = 220, L = 34, R = 26, T = 22, B = 28, vals = points.map(p => p.v);
+  const min = Math.min(0, ...vals), max = Math.max(0, ...vals), raw = (max - min || 4) / 4, base = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].find(m => m * base >= raw) * base, lo = Math.floor(min / step) * step, hi = Math.ceil((max || (min ? 0 : 4)) / step) * step;
+  const gap = (width - L - R - 24) / (points.length - 1), x = i => L + 12 + i * gap, y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const out = [], text = (tx, ty, s, more = {}) => svgEl('text', { x: tx, y: ty, 'text-anchor': 'middle', ...more }, s);
+  for (let k = Math.round(lo / step); k <= Math.round(hi / step); k++) {
+    const v = k * step;
+    out.push(svgEl('line', { class: k ? 'grid' : 'zero', x1: L, x2: width - R + 8, y1: y(v), y2: y(v) }), text(L - 6, y(v) + 4, netText(v), { 'text-anchor': 'end' }));
+  }
+  // Tarih yazıları üst üste binmesin: aralıklı yazılır, ilk ve son her zaman görünür
+  const every = Math.ceil(58 / gap), last = points.length - 1;
+  points.forEach((p, i) => { if (i === last || i % every === 0 && (last - i) * gap >= 58) out.push(text(x(i), H - 8, dayText(p.x.date, { month: 'short' }))); });
+  out.push(svgEl('path', { class: 'way', d: 'M' + points.map((p, i) => `${x(i)} ${y(p.v)}`).join('L') }));
+  // Son, en yüksek ve ilk değer yazılır; çakışırsa altına alınır
+  const placed = [];
+  for (const i of new Set([last, vals.indexOf(Math.max(...vals)), 0])) {
+    const s = netText(vals[i]), half = s.length * 4 + 3, cx = x(i);
+    const free = ty => !placed.some(q => Math.abs(q[0] - cx) < q[2] + half && Math.abs(q[1] - ty) < 14);
+    const ty = [y(vals[i]) - 10, y(vals[i]) + 19, y(vals[i]) - 25].find(free);
+    if (ty === undefined) continue;
+    placed.push([cx, ty, half]); out.push(text(cx, ty, s, { class: 'val' }));
+  }
+  const info = el('p', { className: 'meta', role: 'status' });
+  const about = p => `${p.x.name}, ${dayText(p.x.date)}: ${netText(p.v)} net`;
+  points.forEach((p, i) => {
+    const show = () => info.textContent = about(p);
+    const g = svgEl('g', { class: 'pt', tabindex: 0, role: 'img', 'aria-label': about(p) }, svgEl('title', {}, about(p)),
+      svgEl('circle', { class: 'hit', cx: x(i), cy: y(p.v), r: Math.max(6, Math.min(12, gap / 2)) }), svgEl('circle', { cx: x(i), cy: y(p.v), r: 4.5 }));
+    g.onfocus = g.onpointerenter = g.onclick = show;
+    out.push(g);
+  });
+  info.textContent = 'Bir noktaya dokunursan hangi deneme olduğunu yazar.';
+  return [svgEl('svg', { width, height: H, viewBox: `0 0 ${width} ${H}`, role: 'group', 'aria-label': label }, ...out), info];
+}
+function drawProgress() {
+  const box = $('chart');
+  if (!box) return;
+  const points = series(chartGroup, chartSubject), name = groupName(chartGroup) + (chartSubject ? ', ' + $('chartSubject').selectedOptions[0].textContent : '');
+  if (points.length < 2) {
+    box.replaceChildren(el('p', { className: 'meta', textContent: `Grafik için bu türde bir deneme daha ekle.${points.length ? ` Şimdiki netin: ${netText(points[0].v)}.` : ''}` }));
+    return;
+  }
+  const mixed = new Set(points.map(p => p.x.rule)).size > 1, said = compareText(points);
+  box.replaceChildren(...(said ? [el('p', {}, el('strong', { textContent: said }))] : []),
+    ...lineChart(points, Math.max(260, Math.min(box.clientWidth || 600, 720)), `${name} net grafiği, ${points.length} deneme`),
+    ...(mixed ? [el('p', { className: 'hint', textContent: 'Bu grafikte yanlış kuralı farklı denemeler var.' })] : []));
+}
+addEventListener('resize', () => { if (view === 'exams') drawProgress(); });
+function examItem(x) {
+  const cell = (tag, textContent) => el(tag, { textContent });
+  const table = el('table', {}, el('thead', {}, el('tr', {}, ...['Ders', 'Doğru', 'Yanlış', 'Boş', 'Net'].map(t => cell('th', t)))),
+    el('tbody', {}, ...x.rows.map(r => el('tr', {}, ...[r.name, r.right, r.wrong, r.count ? r.count - r.right - r.wrong : '–', netText(netOf(r, x.rule))].map(t => cell('td', String(t)))))));
+  return el('div', { className: 'xitem' }, el('div', { className: 'xhead' },
+    el('div', {}, el('strong', { textContent: x.name || typeText(x) }), el('div', { className: 'meta', textContent: [dayText(x.date, { year: 'numeric' }), typeText(x), x.rule ? `${x.rule} yanlış 1 doğru` : 'yanlış götürmez'].join(', ') })),
+    el('span', { className: 'xnet', textContent: `${netText(examNet(x))} net` }),
+    el('div', { className: 'acts' }, el('button', { textContent: 'Düzenle', 'aria-label': 'Düzenle: ' + x.name, onclick: () => openExam(x) }),
+      el('button', { textContent: 'Sil', 'aria-label': 'Sil: ' + x.name, onclick() { if (examId === x.id) examOpen = false; change(() => state.exams = state.exams.filter(e => e.id !== x.id), 'Deneme silindi.'); } }))),
+    el('details', {}, el('summary', { textContent: 'Ders ders bak' }), table));
+}
+function examsPage() {
+  const add = text => el('button', { type: 'button', id: 'addExam', className: 'primary', textContent: text, hidden: examOpen, onclick: () => openExam() });
+  if (!state.exams.length) return examOpen ? [] : [empty('Deneme sonuçlarını yaz, netlerin nasıl değiştiğini birlikte görelim.'), add('İlk denemeni ekle')];
+  const sorted = [...state.exams].sort(examOrder).reverse(), keys = [...new Set(sorted.flatMap(groupsOf))];
+  if (!keys.includes(chartGroup)) { chartGroup = keys[0]; chartSubject = ''; }
+  const group = el('select', { onchange() { chartGroup = group.value; chartSubject = ''; fillSubject(); drawProgress(); } }, ...keys.map(value => el('option', { value, textContent: groupName(value) })));
+  group.value = chartGroup;
+  const subject = el('select', { id: 'chartSubject', onchange() { chartSubject = subject.value; drawProgress(); } }), subjectRow = el('label', {}, 'Neyi göster', subject);
+  const fillSubject = () => {
+    const names = new Map(series(chartGroup, '').flatMap(p => p.rows).map(r => [norm(r.name), r.name]));
+    subject.replaceChildren(el('option', { value: '', textContent: 'Toplam' }), ...[...names].map(([value, textContent]) => el('option', { value, textContent })));
+    if (!names.has(chartSubject)) chartSubject = '';
+    subject.value = chartSubject;
+    subjectRow.hidden = chartGroup.startsWith('ders|');
+  };
+  fillSubject();
+  // Grafik sayfaya konduktan sonra, genişliği belli olunca çizilir
+  queueMicrotask(drawProgress);
+  return [add('Deneme ekle'), h2('Gelişimin'), el('div', { className: 'xpick' }, el('label', {}, 'Hangi deneme', group), subjectRow), el('div', { className: 'chart', id: 'chart' }),
+    h2('Denemelerin'), ...sorted.map(examItem)];
+}
+
+// Konu tekrarı: bitirdikten 1, 7 ve 30 gün sonra. Geç yapılırsa sonraki tekrar en az 6 ve 23 gün sonraya kayar
+let editingTopic = null, doneOpen = false;
+function nextReview(t) {
+  const n = t.reviews.length;
+  if (n >= 3) return '';
+  const planned = addDays(t.date, [1, 7, 30][n]), least = n ? addDays(t.reviews[n - 1], [0, 6, 23][n]) : '';
+  return planned > least ? planned : least;
+}
+const isDue = t => t.reviews.length < 3 && nextReview(t) <= today();
+const dueTopics = () => state.topics.filter(isDue).sort((a, b) => nextReview(a).localeCompare(nextReview(b)));
+function showTopics() {
+  view = 'study'; studyDay = today(); render();
+  $('topicSec').scrollIntoView({ block: 'start' }); $('topicTitle').focus({ preventScroll: true });
+}
+// Sayacı başlatmaz, yalnızca dersi seçili getirir
+function studyTopic(t) {
+  choice.work = 'c:' + t.course; buddyKey = '';
+  openView('today'); scrollTo(0, 0);
+  $('buddy').querySelector('.go select')?.focus({ preventScroll: true });
+}
+function topicRow(t) {
+  const c = courseOf(t.course), name = c?.name || t.courseName, n = t.reviews.length, next = nextReview(t), late = next ? daysBetween(next, today()) : 0;
+  const when = !next ? 'Tamamlandı' : `${n + 1}. tekrar ` + (late > 0 ? `${late} gündür bekliyor` : late === 0 ? 'bugün' : late === -1 ? 'yarın' : dayText(next));
+  const button = (textContent, onclick, className = '') => el('button', { type: 'button', textContent, className, 'aria-label': `${textContent}: ${t.title}`, onclick });
+  const acts = el('div', { className: 'acts' });
+  if (isDue(t)) acts.append(button('Tekrar ettim', () => { change(() => t.reviews.push(today()), t.reviews.length === 2 ? 'Üç tekrar da bitti, eline sağlık!' : 'Tekrar edildi, eline sağlık!'); confetti(40); }, 'primary'),
+    ...(c && !timer ? [button('Şimdi çalış', () => studyTopic(t))] : []));
+  if (!next) acts.append(button('Baştan başlat', () => change(() => { t.date = today(); t.reviews = []; }, 'Tekrarlar baştan başladı.')));
+  if (view === 'study') acts.append(button('Düzenle', () => editTopic(t)),
+    button('Sil', () => { if (editingTopic === t.id) resetTopic(); change(() => state.topics = state.topics.filter(x => x.id !== t.id), 'Konu silindi.'); }));
+  const title = el('strong', { textContent: t.title }), row = el('div', { className: 'lesson topic' },
+    el('div', {}, title, el('div', { className: 'meta', textContent: [name, `${dayText(t.date)} günü bitti`, when].filter(Boolean).join(', ') })), acts);
+  row.style.setProperty('--c', c?.color || 'var(--line)');
+  return row;
+}
+function renderTopics() {
+  fillCourses($('kCourse'), courseOf($('kCourse').value) ? $('kCourse').value : '', [['', 'Ders seç']]);
+  $('kDate').max = today();
+  if (!$('kDate').value) $('kDate').value = today();
+  if (view !== 'study') return;
+  const open = state.topics.filter(t => t.reviews.length < 3).sort((a, b) => nextReview(a).localeCompare(nextReview(b))), done = state.topics.filter(t => t.reviews.length >= 3);
+  const out = open.map(topicRow);
+  if (!state.topics.length) out.push(empty('Henüz konu eklemedin.'));
+  if (done.length) out.push(el('details', { open: doneOpen, ontoggle() { doneOpen = this.open; } }, el('summary', { textContent: `Tamamlananlar (${done.length})` }), ...done.map(topicRow)));
+  $('topicList').replaceChildren(...out);
+}
+function resetTopic() {
+  editingTopic = null; $('kTitle').value = ''; $('kCourse').value = ''; $('kDate').value = today(); $('kTitle').setCustomValidity('');
+  $('kSubmit').textContent = 'Konu ekle'; $('kCancel').hidden = true;
+}
+function editTopic(t) {
+  editingTopic = t.id;
+  $('kTitle').value = t.title; $('kCourse').value = t.course; $('kDate').value = t.date;
+  $('kSubmit').textContent = 'Kaydet'; $('kCancel').hidden = false;
+  $('topicForm').scrollIntoView({ block: 'center' }); $('kTitle').focus();
+}
+$('kCancel').onclick = resetTopic;
+$('kTitle').oninput = () => $('kTitle').setCustomValidity('');
+$('kDate').oninput = () => $('kDate').setCustomValidity('');
+$('topicForm').onsubmit = e => {
+  e.preventDefault();
+  const title = $('kTitle').value.trim(), date = $('kDate').value, course = $('kCourse').value || (editingTopic ? '' : detect(title));
+  if (!title) { $('kTitle').setCustomValidity('Konunun adını yaz.'); $('kTitle').reportValidity(); return; }
+  if (!date || date > today()) { $('kDate').setCustomValidity('Bugünü ya da geçmiş bir günü seç.'); $('kDate').reportValidity(); return; }
+  const t = state.topics.find(t => t.id === editingTopic);
+  // Ders silinmişse kayıtlı adı korunur
+  const data = { title, date, course, courseName: courseOf(course)?.name || (t && !t.course ? t.courseName : '') };
+  resetTopic();
+  change(() => {
+    if (!t) state.topics.push({ id: uid(), reviews: [], ...data });
+    else Object.assign(t, data, t.reviews[0] < date ? { reviews: [] } : {});
+  }, t ? 'Kaydedildi.' : 'Konu eklendi.');
+};
 
 function renderMode() {
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
@@ -1920,6 +2534,8 @@ $('courseDlg').firstElementChild.onsubmit = e => {
 };
 $('cDelete').onclick = () => {
   const old = snapshot();
+  const gone = courseOf(editing);
+  state.topics.forEach(t => { if (t.course === editing) { t.course = ''; t.courseName = gone.name; } });
   state.courses = state.courses.filter(c => c.id !== editing);
   [...state.items, ...state.events, ...state.study].forEach(i => { if (i.course === editing) i.course = ''; });
   state.slots = state.slots.filter(s => s.course !== editing);
@@ -1960,8 +2576,9 @@ $('export').onclick = async () => {
   $('export').disabled = true;
   try {
     const { blob, missing } = await backup();
-    const a = el('a', { href: URL.createObjectURL(blob), download: `ders-linkleri-${new Date().toLocaleDateString('sv')}.json` });
+    const a = el('a', { href: URL.createObjectURL(blob), download: `demli-ders-${new Date().toLocaleDateString('sv')}.json` });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    setPref('lastBackup', today()); renderBuddy();
     if (missing) toast(`${missing} dosya bu tarayıcıda bulunamadığı için yedeğe girmedi.`);
   } catch { toast('Yedek alınamadı: dosyalar okunamadı.'); }
   finally { $('export').disabled = false; }
@@ -1978,7 +2595,7 @@ $('file').onchange = async () => {
       const u = i.type === 'file' && raw.files?.[i.id];
       if (typeof u === 'string' && u.startsWith('data:')) blobs.push({ id: i.id, blob: await (await fetch(u)).blob() });
     }
-  } catch { toast('Bu dosya bir Ders Linkleri yedeği değil.'); return; }
+  } catch { toast('Bu dosya bir Demli Ders yedeği değil.'); return; }
   try {
     if (blobs.length) await putFiles(blobs);
     blobs.forEach(b => urls.delete(b.id));
@@ -1989,13 +2606,13 @@ $('file').onchange = async () => {
     for (const c of d.courses) {
       const same = state.courses.find(x => x.id !== c.id && norm(x.name) === norm(c.name));
       if (!same || state.courses.some(x => x.id === c.id)) continue;
-      for (const x of [...d.items, ...d.events, ...d.slots, ...d.study]) if (x.course === c.id) x.course = same.id;
+      for (const x of [...d.items, ...d.events, ...d.slots, ...d.study, ...d.topics]) if (x.course === c.id) x.course = same.id;
       c.id = same.id;
     }
     // Programda aynı saate denk gelirse yedekteki geçerli olur
     const slots = state.slots.filter(s => !d.slots.some(x => x.day === s.day && x.start < s.end && s.start < x.end));
-    state = { courses: merge(state.courses, d.courses), items: merge(state.items, d.items), events: merge(state.events, d.events), slots: merge(slots, d.slots), study: merge(state.study, d.study), hours: d.hours.length ? d.hours : state.hours, trips: Math.max(state.trips, d.trips), city: state.city || d.city, visited: [...new Set([...state.visited, ...d.visited])] };
-    if (commit()) toast(`Yedek yüklendi: ${d.courses.length} ders, ${d.items.length} kayıt.`, old);
+    state = { courses: merge(state.courses, d.courses), items: merge(state.items, d.items), events: merge(state.events, d.events), slots: merge(slots, d.slots), study: merge(state.study, d.study), exams: merge(state.exams, d.exams), topics: merge(state.topics, d.topics), hours: d.hours.length ? d.hours : state.hours, trips: Math.max(state.trips, d.trips), city: state.city || d.city, visited: [...new Set([...state.visited, ...d.visited])] };
+    if (commit()) { setPref('lastBackup', today()); renderBuddy(); toast(`Yedek yüklendi: ${d.courses.length} ders, ${d.items.length} kayıt.`, old); }
   } catch { toast('Yedekteki dosyalar kaydedilemedi. Depolama alanı dolmuş olabilir.'); }
 };
 addEventListener('storage', e => { if (e.key === KEY) { try { load(); render(); } catch {} } });
